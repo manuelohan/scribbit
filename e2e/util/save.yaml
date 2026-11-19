@@ -1,0 +1,8 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: alive-save
+- extendedWaitUntil:
+    visible:
+      id: sketchbook-home
+    timeout: 20000

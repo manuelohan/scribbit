@@ -45,3 +45,12 @@ Timestamped log, newest last.
 - Alignment (`src/engine/alive/align.ts`): lesson template bbox → detected drawing bbox (scale + translate) so anchors land on the child's drawing; unit-tested.
 - Snap screen: camera permission only after the gate on first use, breathing corner guides that turn mint and pulse when paper is found, 3-2-1 shutter ring, "photo stays on this device", thinking pose, retry with tips, and "Draw it on screen instead" after the second failure (verified with fixtures on the simulator via a dev-only `Documents/qa-photo.jpg` camera stand-in).
 - Android: Kotlin module still a stub (see DECISIONS).
+
+## 2026-11-20 03:10 · M5 It's alive
+- `MeshFigure`: the coloured figure (a `drawAsImage` snapshot with a white paper cut-out edge and soft shadow) as a texture on a 16×16 `Vertices` mesh, deformed per frame on the UI thread by `rig.ts`: tail sway, ear flop, arm wave, fin wiggle, wheel wobble, flame flicker, fish wave, blob jelly, idle breathing; local motion capped at 4% of the figure (unit-tested). Blink lids in paper colour with a pencil closed-eye line, 120 ms every 3–5 s.
+- Intro: lift-off spring 0.9 → 1 with overshoot, hop, 1.2 s confetti, happy sound, "It's alive!" narration, mascot jump. Taps on the figure sparkle and hop it.
+- Dances on a 100 bpm beat: bounce, sway, spin-hop (Reduce Motion: a gentle two-beat pulse), with the dance loop when music is on.
+- Colour mode: region fills via a runtime shader (label map + palette texture, nearest sampling) that spreads radially from the tap in 250 ms with a wiggle; crayon, glitter and rainbow strokes; stickers; undo. Patterns follow Tiny Tints (tool rail, swatches, undo stack) without its brand.
+- Save: the picture is cropped to the drawing on warm paper and written to `Documents/sketchbook/`, lines and regions kept; lesson marked complete; sticker reward (the lesson's own sticker the first time, else a universal one).
+- Sketchbook with 3D page turns (Reduce Motion: cross-fade) and a stamped "New sticker!"; sticker collection screen.
+- Verified on the iPad simulator: fixture photo → lift → alive → fill → dance (screen recording in `QA/M5/ipad-dance.mp4`) → save → sketchbook with sticker; and on-screen ink → flat lift → alive.

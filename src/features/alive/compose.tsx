@@ -1,0 +1,97 @@
+import { drawAsImage, Group, ImageFormat, Path, Rect, Skia, type SkImage } from '@shopify/react-native-skia';
+import { Directory, File, Paths } from 'expo-file-system';
+import React from 'react';
+import { Image as RNImage } from 'react-native';
+
+import { colors } from '../../design/tokens';
+import { INK_WIDTH, inkPaths, type InkStroke } from '../../engine/draw/ink';
+import { FigureLayers, type FillUniforms, type PlacedSticker, type ToolStroke } from '../../engine/alive/FigureLayers';
+
+const imageCache = new Map<string, Promise<SkImage | null>>();
+
+/** Loads a bundled asset (require id) or a file:// URI as a Skia image, cached. */
+export function loadSkImage(src: number | string): Promise<SkImage | null> {
+  const uri = typeof src === 'number' ? RNImage.resolveAssetSource(src).uri : src;
+  let p = imageCache.get(uri);
+  if (!p) {
+    p = Skia.Data.fromURI(uri).then((d) => Skia.Image.MakeImageFromEncoded(d)).catch(() => null);
+    imageCache.set(uri, p);
+  }
+  return p;
+}
+
+export type FigureSnapshot = {
+  width: number;
+  height: number;
+  lines: SkImage;
+  regions: SkImage;
+  palette: SkImage;
+  strokes: ToolStroke[];
+  stickers: PlacedSticker[];
+};
+
+const NO_ANIM: FillUniforms = { animCenter: [0, 0], animRadius: 1e6, animId: -1, animPrev: [0, 0, 0, 0] };
+
+/** The coloured figure with its paper cut-out edge, as one texture for the mesh. */
+export function snapshotFigure(f: FigureSnapshot): Promise<SkImage> {
+  return drawAsImage(
+    <FigureLayers width={f.width} height={f.height} lines={f.lines} regions={f.regions} palette={f.palette}
+      uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} cutout />,
+    { width: f.width, height: f.height },
+  );
+}
+
+function sketchbookDir(): Directory {
+  const d = new Directory(Paths.document, 'sketchbook');
+  d.create({ intermediates: true, idempotent: true });
+  return d;
+}
+
+/** Saves the finished picture (figure on warm paper) and keeps the lifted layers for later. */
+export async function savePicture(
+  entryId: string, f: FigureSnapshot, linesUri: string, regionsUri: string,
+  box: { x: number; y: number; width: number; height: number },
+) {
+  // Crop to the drawing (square page, 14% breathing room), not the whole photographed sheet.
+  const side = Math.round(Math.max(box.width, box.height) * 1.28);
+  const w = side;
+  const h = side;
+  const ox = Math.round(side / 2 - (box.x + box.width / 2));
+  const oy = Math.round(side / 2 - (box.y + box.height / 2));
+  const img = await drawAsImage(
+    <Group>
+      <Rect x={0} y={0} width={w} height={h} color={colors.paperWarm} />
+      <Group transform={[{ translateX: ox }, { translateY: oy }]}>
+        <FigureLayers width={f.width} height={f.height} lines={f.lines} regions={f.regions} palette={f.palette}
+          uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} cutout />
+      </Group>
+    </Group>,
+    { width: w, height: h },
+  );
+  const dir = sketchbookDir();
+  const picture = new File(dir, `${entryId}.png`);
+  picture.write(img.encodeToBytes(ImageFormat.PNG, 100));
+  const lines = new File(dir, `${entryId}-lines.png`);
+  const regions = new File(dir, `${entryId}-regions.png`);
+  try {
+    new File(linesUri).copy(lines);
+    new File(regionsUri).copy(regions);
+  } catch {
+    // The picture is what matters; the layers are only kept for re-colouring.
+  }
+  return { pictureUri: picture.uri, linesUri: lines.uri, regionsUri: regions.uri };
+}
+
+/** On-screen ink as a clean image the lift pipeline can read (flat mode, no paper detection). */
+export async function inkSnapshot(strokes: InkStroke[]): Promise<string> {
+  const img = await drawAsImage(
+    <Group>
+      <Rect x={0} y={0} width={1000} height={1000} color="#FFFFFF" />
+      <Path path={inkPaths(strokes)} style="stroke" strokeWidth={INK_WIDTH} strokeCap="round" strokeJoin="round" color={colors.ink} />
+    </Group>,
+    { width: 1000, height: 1000 },
+  );
+  const f = new File(Paths.cache, `ink-${Date.now()}.png`);
+  f.write(img.encodeToBytes(ImageFormat.PNG, 100));
+  return f.uri;
+}

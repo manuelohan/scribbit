@@ -1,0 +1,32 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: mode-screen
+- swipe:
+    start: 35%, 40%
+    end: 65%, 40%
+    duration: 600
+- swipe:
+    start: 65%, 40%
+    end: 65%, 70%
+    duration: 600
+- swipe:
+    start: 65%, 70%
+    end: 35%, 70%
+    duration: 600
+- swipe:
+    start: 35%, 70%
+    end: 35%, 40%
+    duration: 600
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
+- extendedWaitUntil:
+    visible:
+      id: alive-save
+    timeout: 25000

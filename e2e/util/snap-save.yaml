@@ -1,0 +1,20 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: shutter
+- extendedWaitUntil:
+    visible:
+      id: alive-save
+    timeout: 20000
+- tapOn:
+    id: alive-colour
+- tapOn:
+    id: swatch-3
+- tapOn:
+    point: 48%,33%
+- tapOn:
+    id: alive-save
+- extendedWaitUntil:
+    visible:
+      id: sketchbook-home
+    timeout: 20000

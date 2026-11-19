@@ -30,3 +30,6 @@ One line per decision: date, decision, reason.
 - 2026-11-20 · The lift core is platform-neutral Swift so it is unit-tested on macOS against rendered fixtures (`modules/paper-lift/tests/run.sh`) · an XCTest target inside an Expo module is awkward and slow to run headless.
 - 2026-11-20 · Components touching the paper border and spanning > 60% of it are dropped as paper edges/shadows; lifts with no enclosed region get half confidence · the simulator's Vision returned an off quad on a blank page and its edge was lifted as a "drawing".
 - 2026-11-20 · Android `paper-lift` stays a stub for now: photos fail cleanly (confidence 0 → retry → "Draw it on screen instead") · documented fallback per §3; a Kotlin port of the core is listed as follow-up in HUMAN_TODO.
+- 2026-11-20 · Colour mode shows the live layer stack (no mesh) so taps hit exactly the region the child sees; the mesh, rig and blink run in alive and dance modes from a snapshot texture · fills under a moving mesh would miss their target.
+- 2026-11-20 · On-screen drawings skip the photo confidence gate: any ink comes alive · the child already drew it on the device; there is no bad photo to retry.
+- 2026-11-20 · Saved pictures are square crops around the drawing (28% padding) on warm paper · the full photographed sheet left the drawing tiny in the sketchbook.
