@@ -33,3 +33,4 @@ One line per decision: date, decision, reason.
 - 2026-11-20 · Colour mode shows the live layer stack (no mesh) so taps hit exactly the region the child sees; the mesh, rig and blink run in alive and dance modes from a snapshot texture · fills under a moving mesh would miss their target.
 - 2026-11-20 · On-screen drawings skip the photo confidence gate: any ink comes alive · the child already drew it on the device; there is no bad photo to retry.
 - 2026-11-20 · Saved pictures are square crops around the drawing (28% padding) on warm paper · the full photographed sheet left the drawing tiny in the sketchbook.
+- 2026-11-20 · The mascot rig is built from whole-pose frames with aligned blink/ear frames and transform-based breathing and hops, not separate body/head/ear/arm layers · image generation cannot produce separable parts that stay registered; pixel-aligned frame swaps look identical at kid-app sizes and stay on-model.

@@ -54,3 +54,9 @@ Timestamped log, newest last.
 - Save: the picture is cropped to the drawing on warm paper and written to `Documents/sketchbook/`, lines and regions kept; lesson marked complete; sticker reward (the lesson's own sticker the first time, else a universal one).
 - Sketchbook with 3D page turns (Reduce Motion: cross-fade) and a stamped "New sticker!"; sticker collection screen.
 - Verified on the iPad simulator: fixture photo → lift → alive → fill → dance (screen recording in `QA/M5/ipad-dance.mp4`) → save → sketchbook with sticker; and on-screen ink → flat lift → alive.
+
+## 2026-11-20 03:20 · M6 Mascot
+- Mascot art from Vertex (Nano Banana Pro, `DOCS/scribbit-mascot-sheet.png` as reference): idle, wave, point, think, jump poses on transparent backgrounds, plus pixel-aligned idle-blink, idle-ear, wave-blink and point-blink frames (alignment checked with image differencing).
+- `<Mascot />` is a frame rig: idle breathing (scaleY 1.00 ↔ 1.02, 3 s, from the feet), blink every 4–7 s (120 ms frame swap), ear twitch at most every 15 s, event gestures one at a time (wave on home, point at each new lesson step, think while a photo is processed, jump on "It's alive!" and when dancing starts), frozen while the child draws on screen, pose swaps only under Reduce Motion. It sits in side rails, bubbles or footers and never over the canvas.
+- Splash uses the waving bunny on sun yellow; the icon is direction A.
+- Landscape screenshots were blocked by the simulator refusing to rotate in this session; portrait en/de verified (`QA/M6/`). Landscape is re-checked in M11.

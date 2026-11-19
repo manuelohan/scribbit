@@ -17,7 +17,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: './assets/icon.png',
   newArchEnabled: true,
   splash: {
-    image: './assets/splash-icon.png',
+    image: './assets/brand/splash-bunny.png',
     resizeMode: 'contain',
     backgroundColor: '#FFC93C',
   },
@@ -112,7 +112,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     [
       'expo-splash-screen',
-      { image: './assets/splash-icon.png', imageWidth: 220, backgroundColor: '#FFC93C' },
+      { image: './assets/brand/splash-bunny.png', imageWidth: 220, backgroundColor: '#FFC93C' },
     ],
     [
       'expo-build-properties',

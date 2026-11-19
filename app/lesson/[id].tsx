@@ -116,7 +116,7 @@ export default function LessonScreen() {
 
       {!sideRail && (
         <View style={[styles.bubbleBand, { height: bubbleRowH }]}>
-          <Mascot pose="point" size={L.isTablet ? bubbleRowH : 84} />
+          <Mascot pose="point" eventKey={step} frozen={drawing} size={L.isTablet ? bubbleRowH : 84} />
           <View style={{ flex: 1, marginLeft: space.sm }}>{bubble}</View>
         </View>
       )}
@@ -125,7 +125,7 @@ export default function LessonScreen() {
         {sideRail && (
           <View style={[styles.rail, { width: railW }]}>
             {bubble}
-            <Mascot pose="point" size={Math.min(260, canvas * 0.45)} frozen={drawing} />
+            <Mascot pose="point" eventKey={step} size={Math.min(260, canvas * 0.45)} frozen={drawing} />
           </View>
         )}
         <Sheet style={{ width: canvas, height: canvas, borderRadius: radii.lg, overflow: 'visible' }} seed={7}>

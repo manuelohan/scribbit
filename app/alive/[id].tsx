@@ -227,7 +227,7 @@ export default function AliveScreen() {
           <Txt variant={L.isTablet ? 'display' : 'title'} color="coral">{t('alive.title')}</Txt>
         </Animated.View>
         <View style={styles.mascot} pointerEvents="none">
-          <Mascot pose={dancing ? 'jump' : 'wave'} size={L.isTablet ? 120 : 72} />
+          <Mascot pose="jump" eventKey={`${!!texture}-${dancing}`} size={L.isTablet ? 120 : 72} />
         </View>
       </View>
 
