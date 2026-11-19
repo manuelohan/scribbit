@@ -13,5 +13,5 @@ e2e:          ; npm run e2e
 screenshots:  ; npm run screenshots
 build-dev:    ; npm run build:dev
 build-preview:; npm run build:preview
-precheck:     ; npm run precheck
+precheck:     ; npm run store:check
 check:        ; npm run typecheck && npm run lint && npm test

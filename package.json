@@ -17,9 +17,10 @@
     "screenshots": "bash tools/screenshots.sh",
     "build:dev": "bash tools/build-sim.sh",
     "build:preview": "eas build --profile preview --platform ios",
-    "precheck": "tsx tools/precheck.ts",
     "doctor": "expo-doctor",
-    "tokens": "tsx tools/gen-tokens.ts"
+    "tokens": "tsx tools/gen-tokens.ts",
+    "check": "tsc --noEmit && eslint . --max-warnings=0 && jest --silent",
+    "store:check": "tsx tools/precheck.ts"
   },
   "dependencies": {
     "@expo-google-fonts/noto-sans-jp": "^0.4.4",
