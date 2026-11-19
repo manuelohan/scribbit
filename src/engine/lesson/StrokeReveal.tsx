@@ -39,10 +39,9 @@ type Props = {
  */
 export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = false, onRevealDone }: Props) {
   const reduce = useReducedMotion();
-  const current = lesson.steps[step]?.strokes ?? [];
   const settled = useMemo(() => combined(lesson.steps.slice(0, Math.max(0, step - 1)).flatMap((s) => s.strokes)), [lesson, step]);
   const previous = useMemo(() => combined(step > 0 ? lesson.steps[step - 1]!.strokes : []), [lesson, step]);
-  const data = useMemo(() => current.map(strokeData), [current]);
+  const data = useMemo(() => (lesson.steps[step]?.strokes ?? []).map(strokeData), [lesson, step]);
 
   const progress = useSharedValue(0); // 0..data.length
   const settle = useSharedValue(1); // coral → grey for the previous step
