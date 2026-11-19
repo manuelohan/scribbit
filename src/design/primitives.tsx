@@ -153,7 +153,7 @@ type BigButtonProps = Omit<PressableScaleProps, 'children'> & {
 
 /** The one primary action on a screen. Child size is ≥ 88 pt tall. */
 export function BigButton({ label, color = 'sun', textColor = 'ink', icon, iconAfter, size = 'child', wide, style, ...rest }: BigButtonProps) {
-  const { scale } = useLayout();
+  const { scale, isTablet } = useLayout();
   const h = size === 'child' ? touch.child : touch.grownup;
   return (
     <PressableScale
@@ -162,8 +162,8 @@ export function BigButton({ label, color = 'sun', textColor = 'ink', icon, iconA
         styles.big,
         {
           minHeight: h,
-          minWidth: size === 'child' ? Math.max(touch.child * 2, 200 * scale) : 120,
-          paddingHorizontal: size === 'child' ? space.xl * scale + 8 : space.lg,
+          minWidth: size === 'child' ? (isTablet ? Math.max(touch.child * 2, 200 * scale) : touch.child * 1.35) : 120,
+          paddingHorizontal: size === 'child' ? (isTablet ? space.xl * scale + 8 : space.md) : space.lg,
           backgroundColor: colors[color],
           borderRadius: radii.pill,
           alignSelf: wide ? 'stretch' : 'auto',
@@ -243,23 +243,25 @@ export function SpeechBubble({ children, tail = 'bottom', style, maxWidth = 420 
 /* ---------- Progress dots ---------- */
 
 export function ProgressDots({ count, current }: { count: number; current: number }) {
+  const { isTablet } = useLayout();
+  const d = isTablet ? 22 : 16;
   return (
-    <View style={styles.dots} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: count, now: current + 1 }}>
+    <View style={[styles.dots, { gap: isTablet ? 10 : 7 }]} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: count, now: current + 1 }}>
       {Array.from({ length: count }, (_, i) => (
-        <InkDot key={i} filled={i <= current} />
+        <InkDot key={i} filled={i <= current} size={d} />
       ))}
     </View>
   );
 }
 
-function InkDot({ filled }: { filled: boolean }) {
+function InkDot({ filled, size }: { filled: boolean; size: number }) {
   const reduce = useReducedMotion();
   const anim = useAnimatedStyle(() => ({
     transform: [{ scale: withTiming(filled ? 1 : 0, { duration: reduce ? 0 : 350 }) }],
   }));
   return (
-    <View style={styles.dot}>
-      <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: 11, backgroundColor: colors.coral }, anim]} />
+    <View style={[styles.dot, { width: size, height: size, borderRadius: size / 2 }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: size / 2, backgroundColor: colors.coral }, anim]} />
     </View>
   );
 }
@@ -272,5 +274,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg, borderRadius: radii.pill,
   },
   dots: { flexDirection: 'row', gap: 10 },
-  dot: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.line, overflow: 'hidden' },
+  dot: { backgroundColor: colors.line, overflow: 'hidden' },
 });

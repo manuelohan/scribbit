@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/sim.sh <ipad|iphone> <lang> <screenshot.png> [deeplink-path] [wait-seconds]
 # Boots the simulator, installs the dev client, launches it in <lang> against the local Metro,
-# optionally routes to <deeplink-path> (dev-only qaRoute), waits and saves a screenshot.
+# optionally routes to <deeplink-path> (dev-only Documents/qa-route.txt), waits and saves a screenshot.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 case "$1" in
@@ -19,12 +19,10 @@ case "$LANG_CODE" in ja) LOC=ja_JP ;; de) LOC=de_DE ;; *) LOC=en_US ;; esac
 xcrun simctl spawn "$UDID" defaults write click.flyme.scribbit AppleLanguages -array "$LANG_CODE"
 xcrun simctl spawn "$UDID" defaults write click.flyme.scribbit AppleLocale "$LOC"
 xcrun simctl spawn "$UDID" defaults write click.flyme.scribbit EXDevMenuIsOnboardingFinished -bool YES
-# Dev-only QA hook: the app reads qaRoute from NSUserDefaults on start (src/features/qa).
-if [ -n "$LINK" ]; then
-  xcrun simctl spawn "$UDID" defaults write click.flyme.scribbit qaRoute "$LINK"
-else
-  xcrun simctl spawn "$UDID" defaults delete click.flyme.scribbit qaRoute 2>/dev/null || true
-fi
+# Dev-only QA hook: the app reads Documents/qa-route.txt on start (src/features/qa).
+DATA=$(xcrun simctl get_app_container "$UDID" click.flyme.scribbit data)
+mkdir -p "$DATA/Documents"
+if [ -n "$LINK" ]; then printf '%s' "$LINK" > "$DATA/Documents/qa-route.txt"; else rm -f "$DATA/Documents/qa-route.txt"; fi
 xcrun simctl launch "$UDID" click.flyme.scribbit --initialUrl "http://127.0.0.1:8081" >/dev/null
 sleep "$WAIT"
 mkdir -p "$(dirname "$OUT")"

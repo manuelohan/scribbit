@@ -1,0 +1,31 @@
+appId: click.flyme.scribbit
+---
+- launchApp:
+    stopApp: true
+    arguments:
+      initialUrl: http://127.0.0.1:8081
+- extendedWaitUntil:
+    visible:
+      id: theme-animals
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: theme-animals
+    direction: DOWN
+    visibilityPercentage: 100
+- tapOn:
+    id: theme-animals
+- scrollUntilVisible:
+    element:
+      id: lesson-animals-sleepy-fox
+    direction: DOWN
+- tapOn:
+    id: lesson-animals-sleepy-fox
+- extendedWaitUntil:
+    visible:
+      id: step-next
+    timeout: 15000
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next

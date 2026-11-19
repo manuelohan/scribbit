@@ -1,0 +1,543 @@
+{
+  "source_dir": "~/Claude/Projects/Manuel/ai-images",
+  "model": "gemini-3-pro-image (Vertex, 'pro')",
+  "notes": "key settings map 1:1 to tools/art/key.py flags. 'group' = frames cropped with one shared bbox so they align pixel for pixel. 'square' pads the keyed theme art to a square canvas.",
+  "assets": [
+    {
+      "asset": "mascot/idle",
+      "out": "assets/content/art/mascot/idle.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/idle.png",
+      "prompt": "mascot-idle",
+      "candidates": [
+        "scribbit-mascot-idle-1.png",
+        "scribbit-mascot-idle-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: flopped ear reads clearly like the sheet; B's ear is almost upright",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "idle"
+    },
+    {
+      "asset": "mascot/wave",
+      "out": "assets/content/art/mascot/wave.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/wave.png",
+      "prompt": "mascot-wave",
+      "candidates": [
+        "scribbit-mascot-wave-1.png",
+        "scribbit-mascot-wave-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: crisper waving paw and feet, face closest to the sheet",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "wave"
+    },
+    {
+      "asset": "mascot/point",
+      "out": "assets/content/art/mascot/point.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/point.png",
+      "prompt": "mascot-point",
+      "candidates": [
+        "scribbit-mascot-point-1.png",
+        "scribbit-mascot-point-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: cleaner pointing arm towards the left, pencil held naturally",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "point"
+    },
+    {
+      "asset": "mascot/think",
+      "out": "assets/content/art/mascot/think.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/think.png",
+      "prompt": "mascot-think",
+      "candidates": [
+        "scribbit-mascot-think-1.png",
+        "scribbit-mascot-think-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: near-identical pair; A has the clearer pencil-to-chin and folded ear",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "think"
+    },
+    {
+      "asset": "mascot/jump",
+      "out": "assets/content/art/mascot/jump.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/jump.png",
+      "prompt": "mascot-jump",
+      "candidates": [
+        "scribbit-mascot-jump-1.png",
+        "scribbit-mascot-jump-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: both inner ears pink and one ear flopped (A tinted one ear yellow)",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "jump"
+    },
+    {
+      "asset": "mascot/idle-blink",
+      "out": "assets/content/art/mascot/idle-blink.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/idle-blink.png",
+      "prompt": "mascot-idle-blink",
+      "candidates": [
+        "scribbit-mascot-idle-blink-1.png",
+        "scribbit-mascot-idle-blink-2.png"
+      ],
+      "chosen": 0,
+      "reason": "Edit of idle A; both outputs pixel-identical; diff only at the eyes, shift (0,0)",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "idle"
+    },
+    {
+      "asset": "mascot/idle-ear",
+      "out": "assets/content/art/mascot/idle-ear.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/idle-ear.png",
+      "prompt": "mascot-idle-ear",
+      "candidates": [
+        "scribbit-mascot-idle-ear-1.png",
+        "scribbit-mascot-idle-ear-2.png"
+      ],
+      "chosen": 0,
+      "reason": "Edit of idle A; both outputs identical; diff only at the flopped ear, shift (0,0)",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "idle"
+    },
+    {
+      "asset": "mascot/wave-blink",
+      "out": "assets/content/art/mascot/wave-blink.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/wave-blink.png",
+      "prompt": "mascot-wave-blink",
+      "candidates": [
+        "scribbit-mascot-wave-blink-1.png",
+        "scribbit-mascot-wave-blink-2.png"
+      ],
+      "chosen": 0,
+      "reason": "Edit of wave A; both outputs identical; diff only at the eyes, shift (0,0)",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "wave"
+    },
+    {
+      "asset": "mascot/point-blink",
+      "out": "assets/content/art/mascot/point-blink.png",
+      "candidate_out": "assets/_candidates/content/art/mascot/point-blink.png",
+      "prompt": "mascot-point-blink",
+      "candidates": [
+        "scribbit-mascot-point-blink-1.png",
+        "scribbit-mascot-point-blink-2.png"
+      ],
+      "chosen": 0,
+      "reason": "Edit of point A; both outputs identical; diff only at the eyes, shift (0,0)",
+      "key": {
+        "bg": "white",
+        "tol": 24,
+        "min_pocket": 100000000
+      },
+      "group": "point"
+    },
+    {
+      "asset": "themes/animals",
+      "out": "assets/content/art/themes/animals.png",
+      "candidate_out": "assets/_candidates/content/art/themes/animals.png",
+      "prompt": "theme-animals",
+      "candidates": [
+        "scribbit-theme-animals-1.png",
+        "scribbit-theme-animals-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: simpler cat and puppy at equal size, closest to the home mockup",
+      "key": {
+        "lines": true,
+        "tol": 30,
+        "gain": 2.4,
+        "ink": "#2B2520",
+        "margin": 24,
+        "square": true
+      }
+    },
+    {
+      "asset": "themes/dinosaurs",
+      "out": "assets/content/art/themes/dinosaurs.png",
+      "candidate_out": "assets/_candidates/content/art/themes/dinosaurs.png",
+      "prompt": "theme-dinosaurs",
+      "candidates": [
+        "scribbit-theme-dinosaurs-1.png",
+        "scribbit-theme-dinosaurs-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: friendlier face and fills the card better",
+      "key": {
+        "lines": true,
+        "tol": 30,
+        "gain": 2.4,
+        "ink": "#2B2520",
+        "margin": 24,
+        "square": true
+      }
+    },
+    {
+      "asset": "themes/vehicles",
+      "out": "assets/content/art/themes/vehicles.png",
+      "candidate_out": "assets/_candidates/content/art/themes/vehicles.png",
+      "prompt": "theme-vehicles",
+      "candidates": [
+        "scribbit-theme-vehicles-1.png",
+        "scribbit-theme-vehicles-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: stronger lines and bumpers, reads as a toy car like the mockup",
+      "key": {
+        "lines": true,
+        "tol": 30,
+        "gain": 2.4,
+        "ink": "#2B2520",
+        "margin": 24,
+        "square": true
+      }
+    },
+    {
+      "asset": "themes/monsters",
+      "out": "assets/content/art/themes/monsters.png",
+      "candidate_out": "assets/_candidates/content/art/themes/monsters.png",
+      "prompt": "theme-monsters-r2",
+      "candidates": [
+        "scribbit-theme-monsters-r2-1.png",
+        "scribbit-theme-monsters-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: true pencil texture; A's lines look vector-flat (first prompt rendered a book photo and was discarded)",
+      "key": {
+        "lines": true,
+        "tol": 30,
+        "gain": 2.4,
+        "ink": "#2B2520",
+        "margin": 24,
+        "square": true
+      }
+    },
+    {
+      "asset": "themes/space",
+      "out": "assets/content/art/themes/space.png",
+      "candidate_out": "assets/_candidates/content/art/themes/space.png",
+      "prompt": "theme-space",
+      "candidates": [
+        "scribbit-theme-space-1.png",
+        "scribbit-theme-space-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: bigger rocket and planet, pencil texture, still simple",
+      "key": {
+        "lines": true,
+        "tol": 30,
+        "gain": 2.4,
+        "ink": "#2B2520",
+        "margin": 24,
+        "square": true
+      }
+    },
+    {
+      "asset": "themes/ocean",
+      "out": "assets/content/art/themes/ocean.png",
+      "candidate_out": "assets/_candidates/content/art/themes/ocean.png",
+      "prompt": "theme-ocean",
+      "candidates": [
+        "scribbit-theme-ocean-1.png",
+        "scribbit-theme-ocean-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: clearer curly tentacles and fish stripes",
+      "key": {
+        "lines": true,
+        "tol": 30,
+        "gain": 2.4,
+        "ink": "#2B2520",
+        "margin": 24,
+        "square": true
+      }
+    },
+    {
+      "asset": "stickers/star",
+      "out": "assets/content/stickers/universal/star.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/star.png",
+      "prompt": "sticker-star",
+      "candidates": [
+        "scribbit-sticker-star-1.png",
+        "scribbit-sticker-star-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: larger, richer pencil texture",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/heart",
+      "out": "assets/content/stickers/universal/heart.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/heart.png",
+      "prompt": "sticker-heart",
+      "candidates": [
+        "scribbit-sticker-heart-1.png",
+        "scribbit-sticker-heart-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: clear shine mark and face",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/sun",
+      "out": "assets/content/stickers/universal/sun.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/sun.png",
+      "prompt": "sticker-sun",
+      "candidates": [
+        "scribbit-sticker-sun-1.png",
+        "scribbit-sticker-sun-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: rays read more clearly",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/rainbow",
+      "out": "assets/content/stickers/universal/rainbow.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/rainbow.png",
+      "prompt": "sticker-rainbow",
+      "candidates": [
+        "scribbit-sticker-rainbow-1.png",
+        "scribbit-sticker-rainbow-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: brighter bands; A's background was a lighter uneven grey",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/cloud",
+      "out": "assets/content/stickers/universal/cloud.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/cloud.png",
+      "prompt": "sticker-cloud",
+      "candidates": [
+        "scribbit-sticker-cloud-1.png",
+        "scribbit-sticker-cloud-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: cleaner silhouette",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/flower",
+      "out": "assets/content/stickers/universal/flower.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/flower.png",
+      "prompt": "sticker-flower",
+      "candidates": [
+        "scribbit-sticker-flower-1.png",
+        "scribbit-sticker-flower-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: bigger and more legible",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/crown",
+      "out": "assets/content/stickers/universal/crown.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/crown.png",
+      "prompt": "sticker-crown",
+      "candidates": [
+        "scribbit-sticker-crown-1.png",
+        "scribbit-sticker-crown-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: bolder gems, fills the sticker better",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/moon",
+      "out": "assets/content/stickers/universal/moon.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/moon.png",
+      "prompt": "sticker-moon",
+      "candidates": [
+        "scribbit-sticker-moon-1.png",
+        "scribbit-sticker-moon-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: star sits cleanly inside the outline",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/balloon",
+      "out": "assets/content/stickers/universal/balloon.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/balloon.png",
+      "prompt": "sticker-balloon",
+      "candidates": [
+        "scribbit-sticker-balloon-1.png",
+        "scribbit-sticker-balloon-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: larger, string reads clearly",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/pencil",
+      "out": "assets/content/stickers/universal/pencil.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/pencil.png",
+      "prompt": "sticker-pencil",
+      "candidates": [
+        "scribbit-sticker-pencil-1.png",
+        "scribbit-sticker-pencil-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: thumbs-up is clearer",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/paint-drop",
+      "out": "assets/content/stickers/universal/paint-drop.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/paint-drop.png",
+      "prompt": "sticker-paint-drop",
+      "candidates": [
+        "scribbit-sticker-paint-drop-1.png",
+        "scribbit-sticker-paint-drop-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: more vivid coral",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "stickers/sparkle",
+      "out": "assets/content/stickers/universal/sparkle.png",
+      "candidate_out": "assets/_candidates/content/stickers/universal/sparkle.png",
+      "prompt": "sticker-sparkle",
+      "candidates": [
+        "scribbit-sticker-sparkle-1.png",
+        "scribbit-sticker-sparkle-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: one big sparkle reads better at small size",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "min_pocket": 300
+      }
+    },
+    {
+      "asset": "brand/splash-bunny",
+      "out": "assets/brand/splash-bunny.png",
+      "type": "copy",
+      "from": "assets/content/art/mascot/wave.png",
+      "prompt": "mascot-wave",
+      "reason": "Reuses the keyed wave pose winner"
+    },
+    {
+      "asset": "brand/screenshot-bg-1",
+      "out": "assets/brand/screenshot-bg-1.png",
+      "candidate_out": "assets/_candidates/brand/screenshot-bg-1.png",
+      "type": "background",
+      "prompt": "screenshot-bg-a-r2",
+      "candidates": [
+        "scribbit-screenshot-bg-a-r2-1.png",
+        "scribbit-screenshot-bg-a-r2-2.png"
+      ],
+      "chosen": 1,
+      "crop_pct": 0,
+      "reason": "2K render; first prompt (bg-a) drew a scribble reading 'hi' and was discarded"
+    },
+    {
+      "asset": "brand/screenshot-bg-2",
+      "out": "assets/brand/screenshot-bg-2.png",
+      "candidate_out": "assets/_candidates/brand/screenshot-bg-2.png",
+      "type": "background",
+      "prompt": "screenshot-bg-b",
+      "candidates": [
+        "scribbit-screenshot-bg-b-2.png",
+        "scribbit-screenshot-bg-b-1.png"
+      ],
+      "chosen": 0,
+      "crop_pct": 2.0,
+      "reason": "2K render; 2% border cropped to remove a scanned-paper edge shadow"
+    },
+    {
+      "asset": "brand/screenshot-bg-3",
+      "out": "assets/brand/screenshot-bg-3.png",
+      "candidate_out": "assets/_candidates/brand/screenshot-bg-3.png",
+      "type": "background",
+      "prompt": "screenshot-bg-c",
+      "candidates": [
+        "scribbit-screenshot-bg-c-2.png",
+        "scribbit-screenshot-bg-c-1.png"
+      ],
+      "chosen": 0,
+      "crop_pct": 0,
+      "reason": "2K render; sketchbook frame border"
+    }
+  ]
+}
