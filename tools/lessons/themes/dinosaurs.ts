@@ -256,82 +256,80 @@ export default defineTheme('dinosaurs', [
       {
         hint: 'oval',
         strokes: [
-          oval(425, 320, 200, 160),
+          oval(695, 285, 190, 125),
         ],
         say: {
-          en: 'Draw a big oval head, nice and wide!',
-          de: 'Mal einen großen, breiten Kopf als Oval!',
-          ja: 'おおきな まるい あたまを かこう！',
-        },
-      },
-      {
-        hint: 'curve',
-        strokes: [
-          'M 310 451 C 215 610 265 800 425 800 C 585 800 635 610 540 451',
-        ],
-        say: {
-          en: 'Add a round tummy under the head!',
-          de: 'Unter den Kopf kommt ein runder Bauch!',
-          ja: 'あたまの したに まるい おなか！',
+          en: 'Draw a big long head, like a bean!',
+          de: 'Mal einen großen, langen Kopf wie eine Bohne!',
+          ja: 'おまめみたいな ながい あたまを かこう',
         },
       },
       {
         hint: 'dot',
         strokes: [
-          pupil(350, 290, 25),
-          pupil(500, 290, 25),
+          pupil(665, 240, 30),
+          'M 655 340 Q 775 410 873 315',
+          circle(845, 230, 9),
         ],
         say: {
-          en: 'Two big dot eyes!',
-          de: 'Zwei große Punktaugen!',
-          ja: 'おおきな てんの めを ふたつ！',
+          en: 'One big eye and a wide happy grin!',
+          de: 'Ein großes Auge und ein breites, fröhliches Grinsen!',
+          ja: 'おおきな めと ひろい にっこり くち',
         },
       },
       {
         hint: 'curve',
         strokes: [
-          circle(401, 346, 8),
-          circle(449, 346, 8),
-          'M 300 382 Q 425 468 550 382',
+          'M 530 348 C 385 395 345 605 465 690 C 575 760 695 595 662 408',
         ],
         say: {
-          en: 'A wide smile and two tiny nose dots!',
-          de: 'Ein breites Lächeln und zwei kleine Nasenlöcher!',
-          ja: 'にっこり くちと はなの あな！',
+          en: 'Add a chunky body, leaning forward!',
+          de: 'Dazu ein dicker Körper, nach vorne gebeugt!',
+          ja: 'まえに かたむいた ふとい からだ！',
         },
       },
       {
         hint: 'curve',
         strokes: [
-          'M 300 741 L 300 870 Q 342 904 385 870 L 385 796',
-          'M 465 796 L 465 870 Q 508 904 550 870 L 550 741',
-          'M 587 643 Q 715 670 805 590 Q 775 780 533 760',
+          'M 398 505 Q 255 515 120 610 Q 285 655 424 648',
         ],
         say: {
-          en: 'Two strong legs and a long tail!',
-          de: 'Zwei starke Beine und ein langer Schwanz!',
-          ja: 'つよい あしと ながい しっぽ！',
+          en: 'A thick tail that gets pointy!',
+          de: 'Ein dicker Schwanz, der spitz wird!',
+          ja: 'ふとくて さきが とがった しっぽ！',
         },
       },
       {
         hint: 'curve',
         strokes: [
-          'M 268 558 Q 223 553 203 603 Q 232 629 262 624',
-          'M 582 558 Q 627 553 647 603 Q 618 629 588 624',
-          oval(425, 680, 72, 62),
+          'M 423 646 L 423 795 Q 423 825 453 825 L 532 825 Q 558 825 550 803 Q 542 789 510 789 L 510 706',
+          'M 545 702 L 545 795 Q 545 825 575 825 L 647 825 Q 673 825 665 803 Q 657 789 625 789 L 625 633',
         ],
         say: {
-          en: 'Tiny arms and a round tummy patch!',
-          de: 'Winzige Ärmchen und ein runder Bauchfleck!',
-          ja: 'ちいさな てと おなかの もよう！',
+          en: 'Two strong legs with big feet!',
+          de: 'Zwei starke Beine mit großen Füßen!',
+          ja: 'つよい あしを ふたつ かこう！',
+        },
+      },
+      {
+        hint: 'curve',
+        strokes: [
+          'M 665 516 Q 715 508 727 538 Q 735 566 715 568 Q 697 499 667 485',
+          'M 649 583 Q 699 575 711 605 Q 719 633 699 635 Q 687 569 657 555',
+          'M 594 391 Q 525 575 524 706',
+        ],
+        say: {
+          en: 'Two teeny tiny arms and a tummy line!',
+          de: 'Zwei winzige Ärmchen und eine Bauchlinie!',
+          ja: 'ちいさな てと おなかの せんを かこう',
         },
       },
     ],
     anchors: {
-      eyes: [[350, 290], [500, 290]],
-      feet: [[343, 870], [507, 870]],
-      arms: [[250, 630], [600, 630]],
-      tail: [793, 605],
+      eyes: [[665, 240]],
+      feet: [[475, 815], [595, 815]],
+      arms: [[725, 515], [720, 595]],
+      tail: [135, 610],
     },
   },
   {
@@ -352,14 +350,14 @@ export default defineTheme('dinosaurs', [
         },
       },
       {
-        hint: 'wave',
+        hint: 'curve',
         strokes: [
-          'M 338 404 Q 275 407 247 350 Q 241 266 315 228 Q 350 154 432 157 Q 500 113 568 157 Q 650 154 685 228 Q 759 266 753 350 Q 725 407 662 404',
+          'M 336 411 Q 275 455 216 459 A 285 335 0 1 1 784 459 Q 725 455 664 411',
         ],
         say: {
-          en: 'Add a bumpy frill behind, like a fan!',
-          de: 'Dahinter ein hubbeliger Kragen, wie ein Fächer!',
-          ja: 'うしろに なみなみの えりまき！',
+          en: 'Add a big round frill behind, like a fan!',
+          de: 'Dahinter ein großer runder Kragen, wie ein Fächer!',
+          ja: 'うしろに おおきな おうぎの えりまき！',
         },
       },
       {
@@ -377,9 +375,9 @@ export default defineTheme('dinosaurs', [
       {
         hint: 'triangle',
         strokes: [
-          'M 420 318 Q 400 250 330 205 Q 410 210 465 303',
-          'M 535 303 Q 590 210 670 205 Q 600 250 580 318',
-          'M 472 520 Q 492 480 500 442 Q 508 480 528 520 Q 500 530 472 520 Z',
+          'M 410 323 Q 400 250 368 180 Q 436 235 447 307',
+          'M 553 307 Q 564 235 632 180 Q 600 250 590 323',
+          'M 480 525 Q 496 480 500 428 Q 506 480 520 525 Q 500 532 480 525 Z',
         ],
         say: {
           en: 'Three horns: two on top, one on the nose!',

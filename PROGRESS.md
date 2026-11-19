@@ -32,3 +32,8 @@ Timestamped log, newest last.
 - On-screen drawing (`DrawingPad`): Pan gesture worklets collect points on the UI thread (JS idle mid-stroke), smooth quadratic ink, stylus-first palm rejection, undo and start over.
 - Verified on iPad (en, reveal frames from a screen recording, on-screen drawing via Maestro swipes) and iPhone (ja). Screenshots in `QA/M2/`.
 - QA hook moved from NSUserDefaults to `Documents/qa-route.txt` (cfprefsd caching made the old one unreliable).
+
+## 2026-11-20 02:30 · M3 Content I (Animals + Dinosaurs)
+- 20 lessons per the style guide (4 easy / 4 medium / 2 tricky each; free: Happy Cat, Sleepy Fox, Hello Hatchling, T-rex). Narration lines in en/de/ja inside the lesson sources, generated into the locale files.
+- Contact sheets reviewed by eye (`QA/lessons/animals-contact-sheet.png`, `QA/lessons/dinosaurs-contact-sheet.png`). Reworked after review: T-rex (read as a generic teddy, now side view with tiny arms) and triceratops (cloud-like frill read as a koala, now a smooth fan frill). Earlier agent passes reworked sleepy-fox, smiley-pig, baby-elephant, spinosaurus, pterodactyl, hatchling, ankylosaurus.
+- Jest validates schema, 4/6/8 steps, 1–3 strokes, path parsing, 55–85% fill, anchors inside the drawing and every line in three languages.
