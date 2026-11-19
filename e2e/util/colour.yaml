@@ -1,0 +1,16 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: alive-colour
+- tapOn:
+    id: swatch-6
+- tapOn:
+    point: 48%,37%
+- tapOn:
+    id: swatch-2
+- tapOn:
+    point: 52%,62%
+- tapOn:
+    id: swatch-0
+- tapOn:
+    point: 76%,61%

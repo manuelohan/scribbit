@@ -1,0 +1,4 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: shutter

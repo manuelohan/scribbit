@@ -10,6 +10,7 @@ Pod::Spec.new do |s|
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
   s.frameworks     = 'Vision', 'CoreImage', 'StoreKit'
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
+  # The pixel passes are tight loops: optimise them even in Debug builds.
+  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'SWIFT_OPTIMIZATION_LEVEL' => '-O', 'SWIFT_COMPILATION_MODE' => 'wholemodule' }
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"
 end

@@ -1,0 +1,187 @@
+[
+ {
+  "file": "pos-01-animals-happy-cat.jpg",
+  "pass": true,
+  "box": [
+   0.3888888888888889,
+   0.31525157232704404,
+   0.3333333333333333,
+   0.3742138364779874
+  ]
+ },
+ {
+  "file": "pos-02-animals-sleepy-fox.jpg",
+  "pass": true,
+  "box": [
+   0.2922222222222222,
+   0.32861635220125784,
+   0.42333333333333334,
+   0.34827044025157233
+  ]
+ },
+ {
+  "file": "pos-03-animals-teddy-bear.jpg",
+  "pass": true,
+  "box": [
+   0.3688888888888889,
+   0.29559748427672955,
+   0.29444444444444445,
+   0.3278301886792453
+  ]
+ },
+ {
+  "file": "pos-04-dinosaurs-hatchling.jpg",
+  "pass": true,
+  "box": [
+   0.36333333333333334,
+   0.3388364779874214,
+   0.30777777777777776,
+   0.33647798742138363
+  ]
+ },
+ {
+  "file": "pos-05-dinosaurs-long-neck.jpg",
+  "pass": true,
+  "box": [
+   0.29444444444444445,
+   0.3561320754716981,
+   0.4288888888888889,
+   0.28852201257861637
+  ]
+ },
+ {
+  "file": "pos-06-monsters-friendly-ghost.jpg",
+  "pass": true,
+  "box": [
+   0.29444444444444445,
+   0.32625786163522014,
+   0.3933333333333333,
+   0.28144654088050314
+  ]
+ },
+ {
+  "file": "pos-07-monsters-one-eye-blob.jpg",
+  "pass": true,
+  "box": [
+   0.24,
+   0.3805031446540881,
+   0.4922222222222222,
+   0.32154088050314467
+  ]
+ },
+ {
+  "file": "pos-08-ocean-crab.jpg",
+  "pass": true,
+  "box": [
+   0.2477777777777778,
+   0.3553459119496855,
+   0.5177777777777778,
+   0.24921383647798742
+  ]
+ },
+ {
+  "file": "pos-09-ocean-little-fish.jpg",
+  "pass": true,
+  "box": [
+   0.2222222222222222,
+   0.3608490566037736,
+   0.46,
+   0.1949685534591195
+  ]
+ },
+ {
+  "file": "pos-10-ocean-octopus.jpg",
+  "pass": true,
+  "box": [
+   0.2822222222222222,
+   0.32625786163522014,
+   0.43555555555555553,
+   0.2971698113207547
+  ]
+ },
+ {
+  "file": "pos-11-space-little-alien.jpg",
+  "pass": true,
+  "box": [
+   0.35,
+   0.3058176100628931,
+   0.33111111111111113,
+   0.3529874213836478
+  ]
+ },
+ {
+  "file": "pos-12-space-rocket.jpg",
+  "pass": true,
+  "box": [
+   0.37777777777777777,
+   0.29559748427672955,
+   0.2922222222222222,
+   0.3718553459119497
+  ]
+ },
+ {
+  "file": "pos-13-vehicles-little-car.jpg",
+  "pass": true,
+  "box": [
+   0.2644444444444444,
+   0.389937106918239,
+   0.4177777777777778,
+   0.17059748427672955
+  ]
+ },
+ {
+  "file": "pos-14-vehicles-school-bus.jpg",
+  "pass": true,
+  "box": [
+   0.2577777777777778,
+   0.3561320754716981,
+   0.5422222222222223,
+   0.22877358490566038
+  ]
+ },
+ {
+  "file": "pos-15-dim-light.jpg",
+  "pass": true,
+  "box": [
+   0.37666666666666665,
+   0.3411949685534591,
+   0.30666666666666664,
+   0.33490566037735847
+  ]
+ },
+ {
+  "file": "neg-01-blank-paper.jpg",
+  "pass": false,
+  "box": null
+ },
+ {
+  "file": "neg-02-heavy-blur.jpg",
+  "pass": false,
+  "box": null
+ },
+ {
+  "file": "neg-03-pitch-dark.jpg",
+  "pass": false,
+  "box": null
+ },
+ {
+  "file": "neg-04-tiny-drawing.jpg",
+  "pass": false,
+  "box": null
+ },
+ {
+  "file": "neg-05-table-only.jpg",
+  "pass": false,
+  "box": null
+ },
+ {
+  "file": "neg-06-scribble-noise.jpg",
+  "pass": false,
+  "box": null
+ },
+ {
+  "file": "neg-07-paper-edge.jpg",
+  "pass": false,
+  "box": null
+ }
+]

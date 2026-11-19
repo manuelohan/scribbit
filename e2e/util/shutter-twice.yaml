@@ -1,0 +1,13 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: shutter
+- extendedWaitUntil:
+    visible: "Let's try that photo again!"
+    timeout: 20000
+- tapOn:
+    id: shutter
+- extendedWaitUntil:
+    visible:
+      id: draw-on-screen
+    timeout: 20000

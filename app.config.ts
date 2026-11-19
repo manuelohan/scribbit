@@ -38,6 +38,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         'UIInterfaceOrientationLandscapeRight',
       ],
       ITSAppUsesNonExemptEncryption: false,
+      // Lets drawing and animations run at 120 Hz on ProMotion iPhones (iPad gets it by default).
+      CADisableMinimumFrameDurationOnPhone: true,
     },
     privacyManifests: {
       NSPrivacyTracking: false,
