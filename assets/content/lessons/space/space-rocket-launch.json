@@ -1,0 +1,104 @@
+{
+ "id": "space-rocket-launch",
+ "theme": "space",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.space-rocket-launch",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 90 C 640 190 625 450 600 620 Q 500 645 400 620 C 375 450 360 190 500 90 Z"
+   ],
+   "sayKey": "step.space-rocket-launch.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 500 262 A 78 78 0 1 1 500 418 A 78 78 0 1 1 500 262 Z"
+   ],
+   "sayKey": "step.space-rocket-launch.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 472 314 A 14 14 0 1 1 472 342 A 14 14 0 1 1 472 314 Z M 472 321 A 7 7 0 1 1 472 335 A 7 7 0 1 1 472 321",
+    "M 528 314 A 14 14 0 1 1 528 342 A 14 14 0 1 1 528 314 Z M 528 321 A 7 7 0 1 1 528 335 A 7 7 0 1 1 528 321",
+    "M 474 364 Q 500 386 526 364"
+   ],
+   "sayKey": "step.space-rocket-launch.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 433 167 Q 500 200 567 167"
+   ],
+   "sayKey": "step.space-rocket-launch.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 385 480 Q 300 540 296 690 Q 340 650 400 620",
+    "M 615 480 Q 700 540 704 690 Q 660 650 600 620"
+   ],
+   "sayKey": "step.space-rocket-launch.5",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 440 628 Q 420 710 465 760 Q 478 735 500 790 Q 522 735 535 760 Q 580 710 560 628"
+   ],
+   "sayKey": "step.space-rocket-launch.6",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 200 880 Q 150 860 180 820 Q 170 770 230 770 Q 260 720 320 750 Q 370 730 390 780 Q 440 790 430 840 Q 450 880 400 880 Z",
+    "M 800 880 Q 850 860 820 820 Q 830 770 770 770 Q 740 720 680 750 Q 630 730 610 780 Q 560 790 570 840 Q 550 880 600 880 Z"
+   ],
+   "sayKey": "step.space-rocket-launch.7",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 200 180 Q 209 221 250 230 Q 209 239 200 280 Q 191 239 150 230 Q 191 221 200 180 Z",
+    "M 810 158 Q 818 192 852 200 Q 818 208 810 242 Q 802 208 768 200 Q 802 192 810 158 Z",
+    "M 820 486 Q 826 514 854 520 Q 826 526 820 554 Q 814 526 786 520 Q 814 514 820 486 Z"
+   ],
+   "sayKey": "step.space-rocket-launch.8",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    472,
+    328
+   ],
+   [
+    528,
+    328
+   ]
+  ],
+  "fins": [
+   [
+    320,
+    650
+   ],
+   [
+    680,
+    650
+   ]
+  ],
+  "flame": [
+   500,
+   720
+  ]
+ },
+ "rig": "rocket"
+}

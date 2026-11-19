@@ -1,0 +1,114 @@
+{
+ "id": "animals-baby-elephant",
+ "theme": "animals",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.animals-baby-elephant",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 165 A 165 165 0 1 1 500 495 A 165 165 0 1 1 500 165 Z"
+   ],
+   "sayKey": "step.animals-baby-elephant.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 383 213 C 230 120 130 260 160 400 C 185 520 320 540 383 447",
+    "M 617 213 C 770 120 870 260 840 400 C 815 520 680 540 617 447"
+   ],
+   "sayKey": "step.animals-baby-elephant.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 440 280 A 20 20 0 1 1 440 320 A 20 20 0 1 1 440 280 Z M 440 290 A 10 10 0 1 1 440 310 A 10 10 0 1 1 440 290",
+    "M 560 280 A 20 20 0 1 1 560 320 A 20 20 0 1 1 560 280 Z M 560 290 A 10 10 0 1 1 560 310 A 10 10 0 1 1 560 290"
+   ],
+   "sayKey": "step.animals-baby-elephant.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 457 489 C 450 600 470 700 540 705 C 590 708 620 670 615 635 Q 590 625 575 645 C 560 668 530 665 528 620 C 526 570 535 530 543 489"
+   ],
+   "sayKey": "step.animals-baby-elephant.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 357 247 C 260 200 200 300 220 380 C 240 450 310 460 357 412",
+    "M 643 247 C 740 200 800 300 780 380 C 760 450 690 460 643 412"
+   ],
+   "sayKey": "step.animals-baby-elephant.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 285 505 C 250 600 260 700 300 750 Q 500 780 700 750 C 740 700 750 600 715 505"
+   ],
+   "sayKey": "step.animals-baby-elephant.6",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 330 754 L 325 880 Q 385 905 445 880 L 440 764",
+    "M 670 754 L 675 880 Q 615 905 555 880 L 560 764"
+   ],
+   "sayKey": "step.animals-baby-elephant.7",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 340 885 Q 356 845 372 892 Q 388 845 405 891 Q 420 848 430 886",
+    "M 660 885 Q 644 845 628 892 Q 612 845 595 891 Q 580 848 570 886",
+    "M 720 714 Q 775 712 790 655"
+   ],
+   "sayKey": "step.animals-baby-elephant.8",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    440,
+    300
+   ],
+   [
+    560,
+    300
+   ]
+  ],
+  "ears": [
+   [
+    190,
+    360
+   ],
+   [
+    810,
+    360
+   ]
+  ],
+  "tail": [
+   785,
+   668
+  ],
+  "feet": [
+   [
+    385,
+    885
+   ],
+   [
+    615,
+    885
+   ]
+  ]
+ },
+ "rig": "quadruped"
+}

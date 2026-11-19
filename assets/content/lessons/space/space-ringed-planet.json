@@ -1,0 +1,60 @@
+{
+ "id": "space-ringed-planet",
+ "theme": "space",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.space-ringed-planet",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 230 A 250 250 0 1 1 500 730 A 250 250 0 1 1 500 230 Z"
+   ],
+   "sayKey": "step.space-ringed-planet.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 254 433 A 400 110 0 1 0 746 433"
+   ],
+   "sayKey": "step.space-ringed-planet.2",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 430 374 A 26 26 0 1 1 430 426 A 26 26 0 1 1 430 374 Z M 430 387 A 13 13 0 1 1 430 413 A 13 13 0 1 1 430 387",
+    "M 570 374 A 26 26 0 1 1 570 426 A 26 26 0 1 1 570 374 Z M 570 387 A 13 13 0 1 1 570 413 A 13 13 0 1 1 570 387",
+    "M 450 470 Q 500 510 550 470"
+   ],
+   "sayKey": "step.space-ringed-planet.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 395 291 A 36 24 0 1 1 395 339 A 36 24 0 1 1 395 291 Z",
+    "M 615 278 A 22 22 0 1 1 615 322 A 22 22 0 1 1 615 278 Z",
+    "M 860 185 A 45 45 0 1 1 860 275 A 45 45 0 1 1 860 185 Z"
+   ],
+   "sayKey": "step.space-ringed-planet.4",
+   "hint": "circle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    400
+   ],
+   [
+    570,
+    400
+   ]
+  ]
+ },
+ "rig": "blob"
+}

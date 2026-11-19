@@ -1,0 +1,104 @@
+{
+ "id": "vehicles-tractor",
+ "theme": "vehicles",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.vehicles-tractor",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 330 420 A 170 170 0 1 1 330 760 A 170 170 0 1 1 330 420 Z"
+   ],
+   "sayKey": "step.vehicles-tractor.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 210 470 L 210 240 Q 210 210 240 210 L 430 210 Q 460 210 460 240 L 460 481"
+   ],
+   "sayKey": "step.vehicles-tractor.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 254 240 L 416 240 Q 430 240 430 254 L 430 346 Q 430 360 416 360 L 254 360 Q 240 360 240 346 L 240 254 Q 240 240 254 240 Z",
+    "M 300 280 A 20 20 0 1 1 300 320 A 20 20 0 1 1 300 280 Z M 300 290 A 10 10 0 1 1 300 310 A 10 10 0 1 1 300 290",
+    "M 370 280 A 20 20 0 1 1 370 320 A 20 20 0 1 1 370 280 Z M 370 290 A 10 10 0 1 1 370 310 A 10 10 0 1 1 370 290"
+   ],
+   "sayKey": "step.vehicles-tractor.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 460 370 L 760 370 Q 800 370 800 410 L 800 540 L 493 540",
+    "M 600 440 Q 660 485 720 440"
+   ],
+   "sayKey": "step.vehicles-tractor.4",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 690 540 A 110 110 0 1 1 690 760 A 110 110 0 1 1 690 540 Z"
+   ],
+   "sayKey": "step.vehicles-tractor.5",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 330 530 A 60 60 0 1 1 330 650 A 60 60 0 1 1 330 530 Z",
+    "M 690 610 A 40 40 0 1 1 690 690 A 40 40 0 1 1 690 610 Z"
+   ],
+   "sayKey": "step.vehicles-tractor.6",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 560 370 L 560 280 L 590 280 L 590 370",
+    "M 590 200 A 40 40 0 1 1 590 280 A 40 40 0 1 1 590 200 Z"
+   ],
+   "sayKey": "step.vehicles-tractor.7",
+   "hint": "loop"
+  },
+  {
+   "strokes": [
+    "M 768 392 A 20 20 0 1 1 768 432 A 20 20 0 1 1 768 392 Z",
+    "M 120 785 Q 160 765 200 785 Q 240 805 280 785 Q 320 765 360 785 Q 400 805 440 785 Q 480 765 520 785 Q 560 805 600 785 Q 640 765 680 785 Q 720 805 760 785 Q 800 765 840 785 Q 860 795 880 785"
+   ],
+   "sayKey": "step.vehicles-tractor.8",
+   "hint": "wave"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    300,
+    300
+   ],
+   [
+    370,
+    300
+   ]
+  ],
+  "tail": [
+   590,
+   240
+  ],
+  "wheels": [
+   [
+    330,
+    590
+   ],
+   [
+    690,
+    650
+   ]
+  ]
+ },
+ "rig": "vehicle"
+}

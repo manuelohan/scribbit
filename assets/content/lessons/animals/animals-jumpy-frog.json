@@ -1,0 +1,97 @@
+{
+ "id": "animals-jumpy-frog",
+ "theme": "animals",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.animals-jumpy-frog",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 345 A 290 195 0 1 1 500 735 A 290 195 0 1 1 500 345 Z"
+   ],
+   "sayKey": "step.animals-jumpy-frog.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 315 390 A 78 78 0 1 1 463 347",
+    "M 537 347 A 78 78 0 1 1 685 390"
+   ],
+   "sayKey": "step.animals-jumpy-frog.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 385 317 A 28 28 0 1 1 385 373 A 28 28 0 1 1 385 317 Z M 385 331 A 14 14 0 1 1 385 359 A 14 14 0 1 1 385 331",
+    "M 615 317 A 28 28 0 1 1 615 373 A 28 28 0 1 1 615 317 Z M 615 331 A 14 14 0 1 1 615 359 A 14 14 0 1 1 615 331",
+    "M 360 560 Q 500 650 640 560"
+   ],
+   "sayKey": "step.animals-jumpy-frog.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 310 536 A 34 24 0 1 1 310 584 A 34 24 0 1 1 310 536 Z",
+    "M 690 536 A 34 24 0 1 1 690 584 A 34 24 0 1 1 690 536 Z",
+    "M 475 488 A 7 7 0 1 1 475 502 A 7 7 0 1 1 475 488 Z M 525 488 A 7 7 0 1 1 525 502 A 7 7 0 1 1 525 488 Z"
+   ],
+   "sayKey": "step.animals-jumpy-frog.4",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 249 638 C 160 680 170 790 260 790 Q 330 790 380 718",
+    "M 751 638 C 840 680 830 790 740 790 Q 670 790 620 718"
+   ],
+   "sayKey": "step.animals-jumpy-frog.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 410 725 L 400 790 Q 415 808 430 792 Q 445 808 460 792 Q 475 806 480 785 L 470 734",
+    "M 590 725 L 600 790 Q 585 808 570 792 Q 555 808 540 792 Q 525 806 520 785 L 530 734"
+   ],
+   "sayKey": "step.animals-jumpy-frog.6",
+   "hint": "wave"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    385,
+    345
+   ],
+   [
+    615,
+    345
+   ]
+  ],
+  "feet": [
+   [
+    440,
+    795
+   ],
+   [
+    560,
+    795
+   ]
+  ],
+  "arms": [
+   [
+    210,
+    740
+   ],
+   [
+    790,
+    740
+   ]
+  ]
+ },
+ "rig": "quadruped"
+}

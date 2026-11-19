@@ -1,0 +1,90 @@
+{
+ "id": "dinosaurs-triceratops",
+ "theme": "dinosaurs",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-triceratops",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 300 A 170 150 0 1 1 500 600 A 170 150 0 1 1 500 300 Z"
+   ],
+   "sayKey": "step.dinosaurs-triceratops.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 338 404 Q 275 407 247 350 Q 241 266 315 228 Q 350 154 432 157 Q 500 113 568 157 Q 650 154 685 228 Q 759 266 753 350 Q 725 407 662 404"
+   ],
+   "sayKey": "step.dinosaurs-triceratops.2",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 435 403 A 22 22 0 1 1 435 447 A 22 22 0 1 1 435 403 Z M 435 414 A 11 11 0 1 1 435 436 A 11 11 0 1 1 435 414",
+    "M 565 403 A 22 22 0 1 1 565 447 A 22 22 0 1 1 565 403 Z M 565 414 A 11 11 0 1 1 565 436 A 11 11 0 1 1 565 414"
+   ],
+   "sayKey": "step.dinosaurs-triceratops.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 420 318 Q 400 250 330 205 Q 410 210 465 303",
+    "M 535 303 Q 590 210 670 205 Q 600 250 580 318",
+    "M 472 520 Q 492 480 500 442 Q 508 480 528 520 Q 500 530 472 520 Z"
+   ],
+   "sayKey": "step.dinosaurs-triceratops.4",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 435 548 Q 500 590 565 548",
+    "M 410 577 C 330 680 360 820 500 820 C 640 820 670 680 590 577"
+   ],
+   "sayKey": "step.dinosaurs-triceratops.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 385 764 L 385 860 Q 423 890 460 860 L 460 816",
+    "M 540 816 L 540 860 Q 578 890 615 860 L 615 764",
+    "M 634 701 Q 700 680 765 660 Q 720 740 618 759"
+   ],
+   "sayKey": "step.dinosaurs-triceratops.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    435,
+    425
+   ],
+   [
+    565,
+    425
+   ]
+  ],
+  "feet": [
+   [
+    422,
+    860
+   ],
+   [
+    578,
+    860
+   ]
+  ],
+  "tail": [
+   755,
+   665
+  ]
+ },
+ "rig": "quadruped"
+}

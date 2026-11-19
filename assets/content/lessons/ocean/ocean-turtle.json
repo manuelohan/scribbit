@@ -1,0 +1,85 @@
+{
+ "id": "ocean-turtle",
+ "theme": "ocean",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.ocean-turtle",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 220 600 C 220 280 780 280 780 600 Q 500 640 220 600 Z"
+   ],
+   "sayKey": "step.ocean-turtle.1",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 737 464 A 95 95 0 1 1 777 559"
+   ],
+   "sayKey": "step.ocean-turtle.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 850 437 A 18 18 0 1 1 850 473 A 18 18 0 1 1 850 437 Z M 850 446 A 9 9 0 1 1 850 464 A 9 9 0 1 1 850 446",
+    "M 840 515 Q 870 535 900 510"
+   ],
+   "sayKey": "step.ocean-turtle.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 290 609 Q 280 700 340 700 Q 400 700 390 617",
+    "M 610 617 Q 600 700 660 700 Q 720 700 710 609"
+   ],
+   "sayKey": "step.ocean-turtle.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 227 540 L 150 585 L 222 569",
+    "M 320 612 C 330 440 670 440 680 612"
+   ],
+   "sayKey": "step.ocean-turtle.5",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 500 502 A 28 28 0 1 1 500 558 A 28 28 0 1 1 500 502 Z",
+    "M 410 556 A 22 22 0 1 1 410 600 A 22 22 0 1 1 410 556 Z",
+    "M 590 556 A 22 22 0 1 1 590 600 A 22 22 0 1 1 590 556 Z"
+   ],
+   "sayKey": "step.ocean-turtle.6",
+   "hint": "circle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    850,
+    455
+   ]
+  ],
+  "tail": [
+   165,
+   580
+  ],
+  "feet": [
+   [
+    340,
+    690
+   ],
+   [
+    660,
+    690
+   ]
+  ]
+ },
+ "rig": "quadruped"
+}

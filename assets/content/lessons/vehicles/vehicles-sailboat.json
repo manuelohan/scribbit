@@ -1,0 +1,65 @@
+{
+ "id": "vehicles-sailboat",
+ "theme": "vehicles",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.vehicles-sailboat",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 180 620 L 820 620 Q 770 800 500 800 Q 230 800 180 620 Z"
+   ],
+   "sayKey": "step.vehicles-sailboat.1",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 420 665 A 20 20 0 1 1 420 705 A 20 20 0 1 1 420 665 Z M 420 675 A 10 10 0 1 1 420 695 A 10 10 0 1 1 420 675",
+    "M 580 665 A 20 20 0 1 1 580 705 A 20 20 0 1 1 580 665 Z M 580 675 A 10 10 0 1 1 580 695 A 10 10 0 1 1 580 675",
+    "M 450 725 Q 500 760 550 725"
+   ],
+   "sayKey": "step.vehicles-sailboat.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 500 620 L 500 120",
+    "M 504 185 Q 690 370 780 590 L 504 590",
+    "M 496 250 Q 360 420 290 590 L 496 590"
+   ],
+   "sayKey": "step.vehicles-sailboat.3",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 500 120 L 580 145 L 500 170",
+    "M 120 840 Q 165 810 210 840 Q 255 870 300 840 Q 345 810 390 840 Q 435 870 480 840 Q 525 810 570 840 Q 615 870 660 840 Q 705 810 750 840 Q 795 870 840 840 Q 860 828 880 836"
+   ],
+   "sayKey": "step.vehicles-sailboat.4",
+   "hint": "wave"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    420,
+    685
+   ],
+   [
+    580,
+    685
+   ]
+  ],
+  "tail": [
+   560,
+   145
+  ]
+ },
+ "rig": "blob"
+}

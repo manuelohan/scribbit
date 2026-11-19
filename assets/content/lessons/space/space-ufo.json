@@ -1,0 +1,78 @@
+{
+ "id": "space-ufo",
+ "theme": "space",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.space-ufo",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 450 A 330 110 0 1 1 500 670 A 330 110 0 1 1 500 450 Z"
+   ],
+   "sayKey": "step.space-ufo.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 340 464 C 340 200 660 200 660 464"
+   ],
+   "sayKey": "step.space-ufo.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 450 348 A 22 22 0 1 1 450 392 A 22 22 0 1 1 450 348 Z M 450 359 A 11 11 0 1 1 450 381 A 11 11 0 1 1 450 359",
+    "M 550 348 A 22 22 0 1 1 550 392 A 22 22 0 1 1 550 348 Z M 550 359 A 11 11 0 1 1 550 381 A 11 11 0 1 1 550 359",
+    "M 462 420 Q 500 452 538 420"
+   ],
+   "sayKey": "step.space-ufo.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 173 575 Q 500 680 827 575"
+   ],
+   "sayKey": "step.space-ufo.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 280 521 A 24 24 0 1 1 280 569 A 24 24 0 1 1 280 521 Z",
+    "M 500 536 A 24 24 0 1 1 500 584 A 24 24 0 1 1 500 536 Z",
+    "M 720 521 A 24 24 0 1 1 720 569 A 24 24 0 1 1 720 521 Z"
+   ],
+   "sayKey": "step.space-ufo.5",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 420 667 L 340 860 Q 500 900 660 860 L 580 667"
+   ],
+   "sayKey": "step.space-ufo.6",
+   "hint": "triangle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    450,
+    370
+   ],
+   [
+    550,
+    370
+   ]
+  ],
+  "flame": [
+   500,
+   800
+  ]
+ },
+ "rig": "rocket"
+}

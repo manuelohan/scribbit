@@ -1,0 +1,107 @@
+{
+ "id": "monsters-horn-monster",
+ "theme": "monsters",
+ "level": "medium",
+ "free": true,
+ "titleKey": "lesson.monsters-horn-monster",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 170 A 200 200 0 1 1 500 570 A 200 200 0 1 1 500 170 Z"
+   ],
+   "sayKey": "step.monsters-horn-monster.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 347 241 C 280 200 270 120 320 70 C 320 130 360 170 415 189",
+    "M 653 241 C 720 200 730 120 680 70 C 680 130 640 170 585 189"
+   ],
+   "sayKey": "step.monsters-horn-monster.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 430 318 A 32 32 0 1 1 430 382 A 32 32 0 1 1 430 318 Z M 430 334 A 16 16 0 1 1 430 366 A 16 16 0 1 1 430 334",
+    "M 570 318 A 32 32 0 1 1 570 382 A 32 32 0 1 1 570 318 Z M 570 334 A 16 16 0 1 1 570 366 A 16 16 0 1 1 570 334"
+   ],
+   "sayKey": "step.monsters-horn-monster.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 420 450 Q 500 520 580 450",
+    "M 365 418 A 22 22 0 1 1 365 462 A 22 22 0 1 1 365 418 Z",
+    "M 635 418 A 22 22 0 1 1 635 462 A 22 22 0 1 1 635 418 Z"
+   ],
+   "sayKey": "step.monsters-horn-monster.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 400 543 C 320 600 310 780 380 820 Q 500 850 620 820 C 690 780 680 600 600 543",
+    "M 341 641 C 260 620 220 690 250 730 C 275 755 310 720 330 705",
+    "M 659 641 C 740 620 780 690 750 730 C 725 755 690 720 670 705"
+   ],
+   "sayKey": "step.monsters-horn-monster.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 400 827 Q 380 890 435 892 Q 480 892 470 834",
+    "M 530 834 Q 520 892 565 892 Q 620 890 600 827"
+   ],
+   "sayKey": "step.monsters-horn-monster.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    350
+   ],
+   [
+    570,
+    350
+   ]
+  ],
+  "ears": [
+   [
+    318,
+    95
+   ],
+   [
+    682,
+    95
+   ]
+  ],
+  "arms": [
+   [
+    255,
+    715
+   ],
+   [
+    745,
+    715
+   ]
+  ],
+  "feet": [
+   [
+    435,
+    875
+   ],
+   [
+    565,
+    875
+   ]
+  ]
+ },
+ "rig": "biped"
+}

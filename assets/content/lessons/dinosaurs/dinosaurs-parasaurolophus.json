@@ -1,0 +1,112 @@
+{
+ "id": "dinosaurs-parasaurolophus",
+ "theme": "dinosaurs",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-parasaurolophus",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 425 A 190 150 0 1 1 500 725 A 190 150 0 1 1 500 425 Z"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 760 225 A 105 80 0 1 1 760 385 A 105 80 0 1 1 760 225 Z",
+    "M 669 345 Q 610 375 589 443",
+    "M 742 384 Q 725 455 676 519"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.2",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 674 259 Q 620 225 538 197 Q 498 175 522 143 Q 635 160 742 226"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.3",
+   "hint": "loop"
+  },
+  {
+   "strokes": [
+    "M 775 268 A 19 19 0 1 1 775 306 A 19 19 0 1 1 775 268 Z M 775 277 A 10 10 0 1 1 775 297 A 10 10 0 1 1 775 277",
+    "M 845 286 A 7 7 0 1 1 845 300 A 7 7 0 1 1 845 286 Z",
+    "M 760 343 Q 808 363 855 333"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.4",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 390 697 L 390 845 Q 430 877 470 845 L 470 723",
+    "M 530 723 L 530 845 Q 570 877 610 845 L 610 697"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 690 570 Q 730 566 748 604 Q 716 614 686 606",
+    "M 676 631 Q 716 627 725 663 Q 684 671 654 663"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.6",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 317 534 Q 210 595 130 715 Q 245 680 321 626"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.7",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 455 488 A 34 22 0 1 1 455 532 A 34 22 0 1 1 455 488 Z",
+    "M 550 546 A 28 19 0 1 1 550 584 A 28 19 0 1 1 550 546 Z",
+    "M 440 599 A 24 16 0 1 1 440 631 A 24 16 0 1 1 440 599 Z"
+   ],
+   "sayKey": "step.dinosaurs-parasaurolophus.8",
+   "hint": "oval"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    775,
+    287
+   ]
+  ],
+  "feet": [
+   [
+    430,
+    845
+   ],
+   [
+    570,
+    845
+   ]
+  ],
+  "arms": [
+   [
+    750,
+    585
+   ],
+   [
+    725,
+    645
+   ]
+  ],
+  "tail": [
+   150,
+   703
+  ]
+ },
+ "rig": "biped"
+}

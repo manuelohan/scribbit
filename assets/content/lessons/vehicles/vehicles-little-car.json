@@ -1,0 +1,71 @@
+{
+ "id": "vehicles-little-car",
+ "theme": "vehicles",
+ "level": "easy",
+ "free": true,
+ "titleKey": "lesson.vehicles-little-car",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 150 610 L 850 610 Q 870 490 790 470 L 720 460 Q 660 300 520 300 Q 380 300 330 460 L 230 470 Q 140 490 150 610 Z"
+   ],
+   "sayKey": "step.vehicles-little-car.1",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 221 610 A 80 80 0 1 0 379 610",
+    "M 621 610 A 80 80 0 1 0 779 610"
+   ],
+   "sayKey": "step.vehicles-little-car.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 385 450 Q 405 348 520 348 Q 635 348 668 450 Z",
+    "M 475 386 A 22 22 0 1 1 475 430 A 22 22 0 1 1 475 386 Z M 475 397 A 11 11 0 1 1 475 419 A 11 11 0 1 1 475 397",
+    "M 575 386 A 22 22 0 1 1 575 430 A 22 22 0 1 1 575 386 Z M 575 397 A 11 11 0 1 1 575 419 A 11 11 0 1 1 575 397"
+   ],
+   "sayKey": "step.vehicles-little-car.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 470 515 Q 520 560 570 515",
+    "M 300 634 A 18 18 0 1 1 300 670 A 18 18 0 1 1 300 634 Z",
+    "M 700 634 A 18 18 0 1 1 700 670 A 18 18 0 1 1 700 634 Z"
+   ],
+   "sayKey": "step.vehicles-little-car.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    475,
+    408
+   ],
+   [
+    575,
+    408
+   ]
+  ],
+  "wheels": [
+   [
+    300,
+    630
+   ],
+   [
+    700,
+    630
+   ]
+  ]
+ },
+ "rig": "vehicle"
+}

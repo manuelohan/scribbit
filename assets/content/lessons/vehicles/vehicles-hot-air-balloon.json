@@ -1,0 +1,66 @@
+{
+ "id": "vehicles-hot-air-balloon",
+ "theme": "vehicles",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.vehicles-hot-air-balloon",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 120 C 840 120 800 520 590 640 L 410 640 C 200 520 160 120 500 120 Z"
+   ],
+   "sayKey": "step.vehicles-hot-air-balloon.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 430 336 A 24 24 0 1 1 430 384 A 24 24 0 1 1 430 336 Z M 430 348 A 12 12 0 1 1 430 372 A 12 12 0 1 1 430 348",
+    "M 570 336 A 24 24 0 1 1 570 384 A 24 24 0 1 1 570 336 Z M 570 348 A 12 12 0 1 1 570 372 A 12 12 0 1 1 570 348",
+    "M 440 440 Q 500 490 560 440"
+   ],
+   "sayKey": "step.vehicles-hot-air-balloon.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 425 640 L 435 760",
+    "M 575 640 L 565 760",
+    "M 400 760 L 600 760 L 580 880 L 420 880 Z"
+   ],
+   "sayKey": "step.vehicles-hot-air-balloon.3",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 410 640 Q 210 380 500 120",
+    "M 590 640 Q 790 380 500 120",
+    "M 407 800 L 593 800"
+   ],
+   "sayKey": "step.vehicles-hot-air-balloon.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    360
+   ],
+   [
+    570,
+    360
+   ]
+  ],
+  "tail": [
+   500,
+   840
+  ]
+ },
+ "rig": "blob"
+}

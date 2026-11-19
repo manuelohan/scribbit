@@ -1,0 +1,89 @@
+{
+ "id": "vehicles-airplane",
+ "theme": "vehicles",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.vehicles-airplane",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 220 420 L 680 420 Q 880 420 880 510 Q 880 600 680 600 L 260 600 Q 180 600 150 520 Z"
+   ],
+   "sayKey": "step.vehicles-airplane.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 740 460 A 20 20 0 1 1 740 500 A 20 20 0 1 1 740 460 Z M 740 470 A 10 10 0 1 1 740 490 A 10 10 0 1 1 740 470",
+    "M 808 460 A 20 20 0 1 1 808 500 A 20 20 0 1 1 808 460 Z M 808 470 A 10 10 0 1 1 808 490 A 10 10 0 1 1 808 470",
+    "M 742 540 Q 776 568 810 540"
+   ],
+   "sayKey": "step.vehicles-airplane.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 190 463 L 150 280 Q 148 250 178 262 L 320 420"
+   ],
+   "sayKey": "step.vehicles-airplane.3",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 420 600 L 380 740 Q 375 770 405 765 L 600 600"
+   ],
+   "sayKey": "step.vehicles-airplane.4",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 340 469 A 26 26 0 1 1 340 521 A 26 26 0 1 1 340 469 Z",
+    "M 450 469 A 26 26 0 1 1 450 521 A 26 26 0 1 1 450 469 Z",
+    "M 560 469 A 26 26 0 1 1 560 521 A 26 26 0 1 1 560 469 Z"
+   ],
+   "sayKey": "step.vehicles-airplane.5",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 300 600 A 30 30 0 1 1 300 660 A 30 30 0 1 1 300 600 Z",
+    "M 690 600 A 30 30 0 1 1 690 660 A 30 30 0 1 1 690 600 Z"
+   ],
+   "sayKey": "step.vehicles-airplane.6",
+   "hint": "circle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    740,
+    480
+   ],
+   [
+    808,
+    480
+   ]
+  ],
+  "wheels": [
+   [
+    300,
+    630
+   ],
+   [
+    690,
+    630
+   ]
+  ],
+  "tail": [
+   170,
+   290
+  ]
+ },
+ "rig": "vehicle"
+}

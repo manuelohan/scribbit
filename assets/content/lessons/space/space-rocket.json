@@ -1,0 +1,74 @@
+{
+ "id": "space-rocket",
+ "theme": "space",
+ "level": "easy",
+ "free": true,
+ "titleKey": "lesson.space-rocket",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 140 C 640 240 620 520 600 700 Q 500 725 400 700 C 380 520 360 240 500 140 Z"
+   ],
+   "sayKey": "step.space-rocket.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 500 310 A 80 80 0 1 1 500 470 A 80 80 0 1 1 500 310 Z"
+   ],
+   "sayKey": "step.space-rocket.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 470 360 A 18 18 0 1 1 470 396 A 18 18 0 1 1 470 360 Z M 470 369 A 9 9 0 1 1 470 387 A 9 9 0 1 1 470 369",
+    "M 530 360 A 18 18 0 1 1 530 396 A 18 18 0 1 1 530 360 Z M 530 369 A 9 9 0 1 1 530 387 A 9 9 0 1 1 530 369",
+    "M 472 414 Q 500 438 528 414"
+   ],
+   "sayKey": "step.space-rocket.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 388 551 Q 300 610 296 760 Q 340 720 400 700",
+    "M 612 551 Q 700 610 704 760 Q 660 720 600 700",
+    "M 440 708 Q 420 800 468 850 Q 480 820 500 880 Q 520 820 532 850 Q 580 800 560 708"
+   ],
+   "sayKey": "step.space-rocket.4",
+   "hint": "triangle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    470,
+    378
+   ],
+   [
+    530,
+    378
+   ]
+  ],
+  "fins": [
+   [
+    320,
+    700
+   ],
+   [
+    680,
+    700
+   ]
+  ],
+  "flame": [
+   500,
+   820
+  ]
+ },
+ "rig": "rocket"
+}

@@ -1,0 +1,100 @@
+{
+ "id": "monsters-three-eyes",
+ "theme": "monsters",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.monsters-three-eyes",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 170 A 250 300 0 1 1 500 770 A 250 300 0 1 1 500 170 Z"
+   ],
+   "sayKey": "step.monsters-three-eyes.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 400 344 A 36 36 0 1 1 400 416 A 36 36 0 1 1 400 344 Z M 400 362 A 18 18 0 1 1 400 398 A 18 18 0 1 1 400 362",
+    "M 500 274 A 36 36 0 1 1 500 346 A 36 36 0 1 1 500 274 Z M 500 292 A 18 18 0 1 1 500 328 A 18 18 0 1 1 500 292",
+    "M 600 344 A 36 36 0 1 1 600 416 A 36 36 0 1 1 600 344 Z M 600 362 A 18 18 0 1 1 600 398 A 18 18 0 1 1 600 362"
+   ],
+   "sayKey": "step.monsters-three-eyes.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 400 480 Q 500 570 600 480"
+   ],
+   "sayKey": "step.monsters-three-eyes.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 254 522 C 180 520 150 590 180 610 C 210 625 240 600 273 597",
+    "M 746 522 C 820 520 850 590 820 610 C 790 625 760 600 727 597"
+   ],
+   "sayKey": "step.monsters-three-eyes.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 375 730 Q 340 840 410 845 Q 465 845 457 765",
+    "M 543 765 Q 535 845 590 845 Q 660 840 625 730"
+   ],
+   "sayKey": "step.monsters-three-eyes.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 440 616 A 24 24 0 1 1 440 664 A 24 24 0 1 1 440 616 Z",
+    "M 560 642 A 18 18 0 1 1 560 678 A 18 18 0 1 1 560 642 Z",
+    "M 500 696 A 14 14 0 1 1 500 724 A 14 14 0 1 1 500 696 Z"
+   ],
+   "sayKey": "step.monsters-three-eyes.6",
+   "hint": "circle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    400,
+    380
+   ],
+   [
+    500,
+    310
+   ],
+   [
+    600,
+    380
+   ]
+  ],
+  "arms": [
+   [
+    180,
+    590
+   ],
+   [
+    820,
+    590
+   ]
+  ],
+  "feet": [
+   [
+    410,
+    830
+   ],
+   [
+    590,
+    830
+   ]
+  ]
+ },
+ "rig": "biped"
+}

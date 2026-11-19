@@ -1,0 +1,115 @@
+{
+ "id": "space-space-cat",
+ "theme": "space",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.space-space-cat",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 110 A 250 250 0 1 1 500 610 A 250 250 0 1 1 500 110 Z"
+   ],
+   "sayKey": "step.space-space-cat.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 500 250 A 150 150 0 1 1 500 550 A 150 150 0 1 1 500 250 Z"
+   ],
+   "sayKey": "step.space-space-cat.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 380 312 Q 370 230 395 200 Q 440 230 462 255",
+    "M 620 312 Q 630 230 605 200 Q 560 230 538 255"
+   ],
+   "sayKey": "step.space-space-cat.3",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 445 368 A 22 22 0 1 1 445 412 A 22 22 0 1 1 445 368 Z M 445 379 A 11 11 0 1 1 445 401 A 11 11 0 1 1 445 379",
+    "M 555 368 A 22 22 0 1 1 555 412 A 22 22 0 1 1 555 368 Z M 555 379 A 11 11 0 1 1 555 401 A 11 11 0 1 1 555 379",
+    "M 482 445 Q 500 435 518 445 Q 506 465 500 467 Q 494 465 482 445 Z M 500 467 Q 494 500 462 494 M 500 467 Q 506 500 538 494"
+   ],
+   "sayKey": "step.space-space-cat.4",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 300 410 L 352 440 L 300 470",
+    "M 700 410 L 648 440 L 700 470"
+   ],
+   "sayKey": "step.space-space-cat.5",
+   "hint": "line"
+  },
+  {
+   "strokes": [
+    "M 400 589 Q 350 720 370 850 Q 500 880 630 850 Q 650 720 600 589"
+   ],
+   "sayKey": "step.space-space-cat.6",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 635 798 Q 780 800 790 690 Q 790 640 745 650",
+    "M 430 860 Q 425 905 462 905 Q 495 905 495 865",
+    "M 505 865 Q 505 905 538 905 Q 575 905 570 860"
+   ],
+   "sayKey": "step.space-space-cat.7",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 409 555 A 215 215 0 0 1 335 498",
+    "M 500 704 A 36 36 0 1 1 500 776 A 36 36 0 1 1 500 704 Z"
+   ],
+   "sayKey": "step.space-space-cat.8",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    445,
+    390
+   ],
+   [
+    555,
+    390
+   ]
+  ],
+  "ears": [
+   [
+    398,
+    220
+   ],
+   [
+    602,
+    220
+   ]
+  ],
+  "tail": [
+   780,
+   700
+  ],
+  "feet": [
+   [
+    462,
+    895
+   ],
+   [
+    538,
+    895
+   ]
+  ]
+ },
+ "rig": "quadruped"
+}

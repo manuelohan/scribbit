@@ -1,0 +1,108 @@
+{
+ "id": "animals-teddy-bear",
+ "theme": "animals",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.animals-teddy-bear",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 150 A 170 170 0 1 1 500 490 A 170 170 0 1 1 500 150 Z"
+   ],
+   "sayKey": "step.animals-teddy-bear.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 348 244 A 65 65 0 1 1 424 168",
+    "M 576 168 A 65 65 0 1 1 652 244"
+   ],
+   "sayKey": "step.animals-teddy-bear.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 440 270 A 20 20 0 1 1 440 310 A 20 20 0 1 1 440 270 Z M 440 280 A 10 10 0 1 1 440 300 A 10 10 0 1 1 440 280",
+    "M 560 270 A 20 20 0 1 1 560 310 A 20 20 0 1 1 560 270 Z M 560 280 A 10 10 0 1 1 560 300 A 10 10 0 1 1 560 280",
+    "M 500 333 A 72 52 0 1 1 500 437 A 72 52 0 1 1 500 333 Z"
+   ],
+   "sayKey": "step.animals-teddy-bear.3",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 475 362 Q 500 348 525 362 Q 512 384 500 386 Q 488 384 475 362 Z",
+    "M 500 386 Q 495 414 472 410 M 500 386 Q 505 414 528 410"
+   ],
+   "sayKey": "step.animals-teddy-bear.4",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 415 467 C 320 520 290 700 340 800 Q 500 860 660 800 C 710 700 680 520 585 467",
+    "M 360 807 Q 325 885 405 888 Q 465 888 455 828",
+    "M 640 807 Q 675 885 595 888 Q 535 888 545 828"
+   ],
+   "sayKey": "step.animals-teddy-bear.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 366 512 Q 260 540 255 610 Q 260 650 323 616",
+    "M 634 512 Q 740 540 745 610 Q 740 650 677 616",
+    "M 500 565 A 95 105 0 1 1 500 775 A 95 105 0 1 1 500 565 Z"
+   ],
+   "sayKey": "step.animals-teddy-bear.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    440,
+    290
+   ],
+   [
+    560,
+    290
+   ]
+  ],
+  "ears": [
+   [
+    355,
+    150
+   ],
+   [
+    645,
+    150
+   ]
+  ],
+  "arms": [
+   [
+    270,
+    600
+   ],
+   [
+    730,
+    600
+   ]
+  ],
+  "feet": [
+   [
+    400,
+    870
+   ],
+   [
+    600,
+    870
+   ]
+  ]
+ },
+ "rig": "quadruped"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "ocean-whale",
+ "theme": "ocean",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.ocean-whale",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 270 470 C 330 300 520 260 650 275 C 800 295 870 420 860 540 C 850 690 720 760 560 760 C 420 760 320 700 270 560 Q 255 515 270 470 Z"
+   ],
+   "sayKey": "step.ocean-whale.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 270 470 Q 220 430 205 370 Q 240 300 220 220 Q 160 260 165 320 Q 110 270 50 280 Q 90 350 150 380 Q 200 500 270 560"
+   ],
+   "sayKey": "step.ocean-whale.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 720 438 A 22 22 0 1 1 720 482 A 22 22 0 1 1 720 438 Z M 720 449 A 11 11 0 1 1 720 471 A 11 11 0 1 1 720 449",
+    "M 690 560 Q 760 610 830 570"
+   ],
+   "sayKey": "step.ocean-whale.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 470 560 Q 560 535 590 610 Q 500 625 470 560 Z"
+   ],
+   "sayKey": "step.ocean-whale.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 650 275 Q 630 190 560 170",
+    "M 650 275 L 650 160",
+    "M 650 275 Q 670 190 740 170"
+   ],
+   "sayKey": "step.ocean-whale.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 330 667 Q 560 620 800 679",
+    "M 795 500 A 20 20 0 1 1 795 540 A 20 20 0 1 1 795 500 Z"
+   ],
+   "sayKey": "step.ocean-whale.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    720,
+    460
+   ]
+  ],
+  "tail": [
+   150,
+   300
+  ],
+  "fins": [
+   [
+    530,
+    585
+   ]
+  ]
+ },
+ "rig": "fish"
+}

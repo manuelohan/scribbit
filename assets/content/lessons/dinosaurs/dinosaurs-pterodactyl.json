@@ -1,0 +1,95 @@
+{
+ "id": "dinosaurs-pterodactyl",
+ "theme": "dinosaurs",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-pterodactyl",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 498 245 A 119 119 0 1 1 498 483 A 119 119 0 1 1 498 245 Z"
+   ],
+   "sayKey": "step.dinosaurs-pterodactyl.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 612 334 Q 724 345 819 399 Q 724 431 606 414",
+    "M 453 254 Q 390 202 305 191 Q 338 256 395 305"
+   ],
+   "sayKey": "step.dinosaurs-pterodactyl.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 457 332 A 23 23 0 1 1 457 378 A 23 23 0 1 1 457 332 Z M 457 343 A 12 12 0 1 1 457 367 A 12 12 0 1 1 457 343",
+    "M 543 332 A 23 23 0 1 1 543 378 A 23 23 0 1 1 543 332 Z M 543 343 A 12 12 0 1 1 543 367 A 12 12 0 1 1 543 343"
+   ],
+   "sayKey": "step.dinosaurs-pterodactyl.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 448 472 C 400 580 422 710 498 710 C 573 710 595 580 547 472"
+   ],
+   "sayKey": "step.dinosaurs-pterodactyl.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 426 544 Q 314 456 125 456 Q 156 531 233 558 Q 279 608 346 607 Q 380 662 443 675",
+    "M 569 544 Q 681 456 870 456 Q 839 531 762 558 Q 716 608 649 607 Q 615 662 553 675"
+   ],
+   "sayKey": "step.dinosaurs-pterodactyl.5",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 615 380 Q 714 388 798 399",
+    "M 449 685 L 449 780 Q 466 794 484 780 L 484 709",
+    "M 512 709 L 512 780 Q 529 794 546 780 L 546 685"
+   ],
+   "sayKey": "step.dinosaurs-pterodactyl.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    457,
+    355
+   ],
+   [
+    543,
+    355
+   ]
+  ],
+  "feet": [
+   [
+    466,
+    780
+   ],
+   [
+    529,
+    780
+   ]
+  ],
+  "arms": [
+   [
+    152,
+    467
+   ],
+   [
+    843,
+    467
+   ]
+  ]
+ },
+ "rig": "biped"
+}

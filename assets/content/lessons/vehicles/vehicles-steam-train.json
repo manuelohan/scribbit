@@ -1,0 +1,113 @@
+{
+ "id": "vehicles-steam-train",
+ "theme": "vehicles",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.vehicles-steam-train",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 160 710 L 160 340 L 130 340 Q 280 260 430 340 L 400 340 L 400 710 Z"
+   ],
+   "sayKey": "step.vehicles-steam-train.1",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 780 470 A 120 120 0 1 1 780 710 A 120 120 0 1 1 780 470 Z",
+    "M 400 470 L 780 470",
+    "M 400 710 L 780 710"
+   ],
+   "sayKey": "step.vehicles-steam-train.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 735 543 A 22 22 0 1 1 735 587 A 22 22 0 1 1 735 543 Z M 735 554 A 11 11 0 1 1 735 576 A 11 11 0 1 1 735 554",
+    "M 825 543 A 22 22 0 1 1 825 587 A 22 22 0 1 1 825 543 Z M 825 554 A 11 11 0 1 1 825 576 A 11 11 0 1 1 825 554",
+    "M 735 635 Q 780 670 825 635"
+   ],
+   "sayKey": "step.vehicles-steam-train.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 520 470 L 495 360 L 605 360 L 580 470",
+    "M 640 470 Q 640 415 680 415 Q 720 415 720 470"
+   ],
+   "sayKey": "step.vehicles-steam-train.4",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 223 710 A 70 70 0 1 0 337 710",
+    "M 463 710 A 70 70 0 1 0 577 710",
+    "M 643 710 A 70 70 0 1 0 757 710"
+   ],
+   "sayKey": "step.vehicles-steam-train.5",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 280 744 A 16 16 0 1 1 280 776 A 16 16 0 1 1 280 744 Z",
+    "M 520 744 A 16 16 0 1 1 520 776 A 16 16 0 1 1 520 744 Z",
+    "M 700 744 A 16 16 0 1 1 700 776 A 16 16 0 1 1 700 744 Z"
+   ],
+   "sayKey": "step.vehicles-steam-train.6",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 214 380 L 346 380 Q 360 380 360 394 L 360 496 Q 360 510 346 510 L 214 510 Q 200 510 200 496 L 200 394 Q 200 380 214 380 Z",
+    "M 130 820 L 890 820"
+   ],
+   "sayKey": "step.vehicles-steam-train.7",
+   "hint": "line"
+  },
+  {
+   "strokes": [
+    "M 560 275 A 40 40 0 1 1 560 355 A 40 40 0 1 1 560 275 Z",
+    "M 650 178 A 52 52 0 1 1 650 282 A 52 52 0 1 1 650 178 Z"
+   ],
+   "sayKey": "step.vehicles-steam-train.8",
+   "hint": "loop"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    735,
+    565
+   ],
+   [
+    825,
+    565
+   ]
+  ],
+  "tail": [
+   650,
+   230
+  ],
+  "wheels": [
+   [
+    280,
+    750
+   ],
+   [
+    520,
+    750
+   ],
+   [
+    700,
+    750
+   ]
+  ]
+ },
+ "rig": "vehicle"
+}

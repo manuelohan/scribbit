@@ -1,0 +1,82 @@
+{
+ "id": "dinosaurs-ankylosaurus",
+ "theme": "dinosaurs",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-ankylosaurus",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 723 553 Q 724 491 669 464 Q 639 410 578 414 Q 527 375 470 405 Q 406 389 365 440 Q 298 454 283 520 Q 223 573 245 650 Q 485 680 723 648"
+   ],
+   "sayKey": "step.dinosaurs-ankylosaurus.1",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 805 505 A 95 95 0 1 1 805 695 A 95 95 0 1 1 805 505 Z"
+   ],
+   "sayKey": "step.dinosaurs-ankylosaurus.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 773 563 A 17 17 0 1 1 773 597 A 17 17 0 1 1 773 563 Z M 773 571 A 9 9 0 1 1 773 589 A 9 9 0 1 1 773 571",
+    "M 840 563 A 17 17 0 1 1 840 597 A 17 17 0 1 1 840 563 Z M 840 571 A 9 9 0 1 1 840 589 A 9 9 0 1 1 840 571",
+    "M 767 632 Q 807 662 847 632"
+   ],
+   "sayKey": "step.dinosaurs-ankylosaurus.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 283 520 Q 215 560 178 546 A 55 55 0 1 0 170 592 Q 210 628 245 650",
+    "M 305 657 L 305 765 Q 330 785 355 765 L 355 720 Q 368 690 380 720 L 380 765 Q 405 785 430 765 L 430 664",
+    "M 545 663 L 545 765 Q 570 785 595 765 L 595 720 Q 608 690 620 720 L 620 765 Q 645 785 670 765 L 670 654"
+   ],
+   "sayKey": "step.dinosaurs-ankylosaurus.4",
+   "hint": "loop"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    773,
+    580
+   ],
+   [
+    840,
+    580
+   ]
+  ],
+  "feet": [
+   [
+    330,
+    765
+   ],
+   [
+    405,
+    765
+   ],
+   [
+    570,
+    765
+   ],
+   [
+    645,
+    765
+   ]
+  ],
+  "tail": [
+   130,
+   560
+  ]
+ },
+ "rig": "quadruped"
+}

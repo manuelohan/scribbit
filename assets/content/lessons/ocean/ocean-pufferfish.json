@@ -1,0 +1,79 @@
+{
+ "id": "ocean-pufferfish",
+ "theme": "ocean",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.ocean-pufferfish",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 480 240 A 260 260 0 1 1 480 760 A 260 260 0 1 1 480 240 Z"
+   ],
+   "sayKey": "step.ocean-pufferfish.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 225 450 Q 160 380 110 390 Q 140 500 110 610 Q 160 620 225 550"
+   ],
+   "sayKey": "step.ocean-pufferfish.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 570 380 A 50 50 0 1 1 570 480 A 50 50 0 1 1 570 380 Z",
+    "M 582 414 A 22 22 0 1 1 582 458 A 22 22 0 1 1 582 414 Z M 582 425 A 11 11 0 1 1 582 447 A 11 11 0 1 1 582 425",
+    "M 630 570 Q 675 605 715 565"
+   ],
+   "sayKey": "step.ocean-pufferfish.3",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 430 540 Q 520 550 510 630 Q 430 620 430 540 Z",
+    "M 650 483 A 22 22 0 1 1 650 527 A 22 22 0 1 1 650 483 Z"
+   ],
+   "sayKey": "step.ocean-pufferfish.4",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 236 411 L 212 345 L 281 333 L 281 263 L 350 275 L 374 209 L 435 244 L 480 190 L 525 244 L 586 209 L 610 275 L 679 263 L 679 333 L 748 345 L 724 411"
+   ],
+   "sayKey": "step.ocean-pufferfish.5",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 724 589 L 748 655 L 679 667 L 679 737 L 610 725 L 586 791 L 525 756 L 480 810 L 435 756 L 374 791 L 350 725 L 281 737 L 281 667 L 212 655 L 236 589"
+   ],
+   "sayKey": "step.ocean-pufferfish.6",
+   "hint": "zigzag"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    570,
+    430
+   ]
+  ],
+  "tail": [
+   130,
+   500
+  ],
+  "fins": [
+   [
+    470,
+    585
+   ]
+  ]
+ },
+ "rig": "fish"
+}

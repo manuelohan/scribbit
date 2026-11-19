@@ -1,0 +1,96 @@
+{
+ "id": "space-moon-rover",
+ "theme": "space",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.space-moon-rover",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 200 420 Q 200 380 240 380 L 760 380 Q 800 380 800 420 L 800 590 Q 800 620 770 620 L 230 620 Q 200 620 200 590 Z"
+   ],
+   "sayKey": "step.space-moon-rover.1",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 300 620 A 80 80 0 1 1 300 780 A 80 80 0 1 1 300 620 Z",
+    "M 500 620 A 80 80 0 1 1 500 780 A 80 80 0 1 1 500 620 Z",
+    "M 700 620 A 80 80 0 1 1 700 780 A 80 80 0 1 1 700 620 Z"
+   ],
+   "sayKey": "step.space-moon-rover.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 430 456 A 24 24 0 1 1 430 504 A 24 24 0 1 1 430 456 Z M 430 468 A 12 12 0 1 1 430 492 A 12 12 0 1 1 430 468",
+    "M 570 456 A 24 24 0 1 1 570 504 A 24 24 0 1 1 570 456 Z M 570 468 A 12 12 0 1 1 570 492 A 12 12 0 1 1 570 468",
+    "M 450 545 Q 500 580 550 545"
+   ],
+   "sayKey": "step.space-moon-rover.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 690 380 Q 700 320 733 270 A 26 26 0 1 1 751 222 A 26 26 0 1 1 733 270"
+   ],
+   "sayKey": "step.space-moon-rover.4",
+   "hint": "loop"
+  },
+  {
+   "strokes": [
+    "M 300 380 L 300 200 L 420 235 L 300 270"
+   ],
+   "sayKey": "step.space-moon-rover.5",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 300 676 A 24 24 0 1 1 300 724 A 24 24 0 1 1 300 676 Z",
+    "M 500 676 A 24 24 0 1 1 500 724 A 24 24 0 1 1 500 676 Z",
+    "M 700 676 A 24 24 0 1 1 700 724 A 24 24 0 1 1 700 676 Z"
+   ],
+   "sayKey": "step.space-moon-rover.6",
+   "hint": "circle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    480
+   ],
+   [
+    570,
+    480
+   ]
+  ],
+  "ears": [
+   [
+    742,
+    246
+   ]
+  ],
+  "wheels": [
+   [
+    300,
+    700
+   ],
+   [
+    500,
+    700
+   ],
+   [
+    700,
+    700
+   ]
+  ]
+ },
+ "rig": "vehicle"
+}

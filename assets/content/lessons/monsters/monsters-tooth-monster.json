@@ -1,0 +1,93 @@
+{
+ "id": "monsters-tooth-monster",
+ "theme": "monsters",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.monsters-tooth-monster",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 180 C 700 180 780 300 780 480 C 780 680 690 780 500 780 C 310 780 220 680 220 480 C 220 300 300 180 500 180 Z"
+   ],
+   "sayKey": "step.monsters-tooth-monster.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 415 334 A 36 36 0 1 1 415 406 A 36 36 0 1 1 415 334 Z M 415 352 A 18 18 0 1 1 415 388 A 18 18 0 1 1 415 352",
+    "M 585 334 A 36 36 0 1 1 585 406 A 36 36 0 1 1 585 334 Z M 585 352 A 18 18 0 1 1 585 388 A 18 18 0 1 1 585 352"
+   ],
+   "sayKey": "step.monsters-tooth-monster.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 360 500 Q 500 690 640 500 Z"
+   ],
+   "sayKey": "step.monsters-tooth-monster.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 465 500 L 465 555 Q 465 575 485 575 L 515 575 Q 535 575 535 555 L 535 500"
+   ],
+   "sayKey": "step.monsters-tooth-monster.4",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 228 560 C 160 540 130 600 150 630 C 170 655 210 630 235 615",
+    "M 772 560 C 840 540 870 600 850 630 C 830 655 790 630 765 615"
+   ],
+   "sayKey": "step.monsters-tooth-monster.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 392 767 Q 370 850 425 852 Q 470 852 462 779",
+    "M 538 779 Q 530 852 575 852 Q 630 850 608 767"
+   ],
+   "sayKey": "step.monsters-tooth-monster.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    415,
+    370
+   ],
+   [
+    585,
+    370
+   ]
+  ],
+  "arms": [
+   [
+    150,
+    610
+   ],
+   [
+    850,
+    610
+   ]
+  ],
+  "feet": [
+   [
+    425,
+    835
+   ],
+   [
+    575,
+    835
+   ]
+  ]
+ },
+ "rig": "biped"
+}

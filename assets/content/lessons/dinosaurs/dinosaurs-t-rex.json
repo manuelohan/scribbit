@@ -1,0 +1,101 @@
+{
+ "id": "dinosaurs-t-rex",
+ "theme": "dinosaurs",
+ "level": "medium",
+ "free": true,
+ "titleKey": "lesson.dinosaurs-t-rex",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 425 160 A 200 160 0 1 1 425 480 A 200 160 0 1 1 425 160 Z"
+   ],
+   "sayKey": "step.dinosaurs-t-rex.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 310 451 C 215 610 265 800 425 800 C 585 800 635 610 540 451"
+   ],
+   "sayKey": "step.dinosaurs-t-rex.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 350 265 A 25 25 0 1 1 350 315 A 25 25 0 1 1 350 265 Z M 350 277 A 13 13 0 1 1 350 303 A 13 13 0 1 1 350 277",
+    "M 500 265 A 25 25 0 1 1 500 315 A 25 25 0 1 1 500 265 Z M 500 277 A 13 13 0 1 1 500 303 A 13 13 0 1 1 500 277"
+   ],
+   "sayKey": "step.dinosaurs-t-rex.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 401 338 A 8 8 0 1 1 401 354 A 8 8 0 1 1 401 338 Z",
+    "M 449 338 A 8 8 0 1 1 449 354 A 8 8 0 1 1 449 338 Z",
+    "M 300 382 Q 425 468 550 382"
+   ],
+   "sayKey": "step.dinosaurs-t-rex.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 300 741 L 300 870 Q 342 904 385 870 L 385 796",
+    "M 465 796 L 465 870 Q 508 904 550 870 L 550 741",
+    "M 587 643 Q 715 670 805 590 Q 775 780 533 760"
+   ],
+   "sayKey": "step.dinosaurs-t-rex.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 268 558 Q 223 553 203 603 Q 232 629 262 624",
+    "M 582 558 Q 627 553 647 603 Q 618 629 588 624",
+    "M 425 618 A 72 62 0 1 1 425 742 A 72 62 0 1 1 425 618 Z"
+   ],
+   "sayKey": "step.dinosaurs-t-rex.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    350,
+    290
+   ],
+   [
+    500,
+    290
+   ]
+  ],
+  "feet": [
+   [
+    343,
+    870
+   ],
+   [
+    507,
+    870
+   ]
+  ],
+  "arms": [
+   [
+    250,
+    630
+   ],
+   [
+    600,
+    630
+   ]
+  ],
+  "tail": [
+   793,
+   605
+  ]
+ },
+ "rig": "biped"
+}

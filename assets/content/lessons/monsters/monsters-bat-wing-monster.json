@@ -1,0 +1,106 @@
+{
+ "id": "monsters-bat-wing-monster",
+ "theme": "monsters",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.monsters-bat-wing-monster",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 330 A 190 190 0 1 1 500 710 A 190 190 0 1 1 500 330 Z"
+   ],
+   "sayKey": "step.monsters-bat-wing-monster.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 366 386 Q 340 300 350 240 Q 410 270 451 336",
+    "M 634 386 Q 660 300 650 240 Q 590 270 549 336"
+   ],
+   "sayKey": "step.monsters-bat-wing-monster.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 435 470 A 30 30 0 1 1 435 530 A 30 30 0 1 1 435 470 Z M 435 485 A 15 15 0 1 1 435 515 A 15 15 0 1 1 435 485",
+    "M 565 470 A 30 30 0 1 1 565 530 A 30 30 0 1 1 565 470 Z M 565 485 A 15 15 0 1 1 565 515 A 15 15 0 1 1 565 485"
+   ],
+   "sayKey": "step.monsters-bat-wing-monster.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 450 590 Q 500 630 550 590",
+    "M 390 560 A 20 20 0 1 1 390 600 A 20 20 0 1 1 390 560 Z",
+    "M 610 560 A 20 20 0 1 1 610 600 A 20 20 0 1 1 610 560 Z"
+   ],
+   "sayKey": "step.monsters-bat-wing-monster.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 316 471 Q 220 400 120 370 Q 130 440 175 455 Q 185 510 235 515 Q 255 560 316 569",
+    "M 684 471 Q 780 400 880 370 Q 870 440 825 455 Q 815 510 765 515 Q 745 560 684 569"
+   ],
+   "sayKey": "step.monsters-bat-wing-monster.5",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 391 676 Q 370 760 420 765 Q 460 765 451 704",
+    "M 549 704 Q 540 765 580 765 Q 630 760 609 676"
+   ],
+   "sayKey": "step.monsters-bat-wing-monster.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    435,
+    500
+   ],
+   [
+    565,
+    500
+   ]
+  ],
+  "ears": [
+   [
+    355,
+    260
+   ],
+   [
+    645,
+    260
+   ]
+  ],
+  "arms": [
+   [
+    150,
+    400
+   ],
+   [
+    850,
+    400
+   ]
+  ],
+  "feet": [
+   [
+    420,
+    750
+   ],
+   [
+    580,
+    750
+   ]
+  ]
+ },
+ "rig": "biped"
+}

@@ -1,0 +1,84 @@
+{
+ "id": "dinosaurs-long-neck",
+ "theme": "dinosaurs",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-long-neck",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 502 480 A 220 140 0 1 1 502 760 A 220 140 0 1 1 502 480 Z"
+   ],
+   "sayKey": "step.dinosaurs-long-neck.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 252 150 A 115 90 0 1 1 252 330 A 115 90 0 1 1 252 150 Z",
+    "M 195 318 Q 207 500 295 572",
+    "M 310 318 Q 314 450 392 499"
+   ],
+   "sayKey": "step.dinosaurs-long-neck.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 214 210 A 18 18 0 1 1 214 246 A 18 18 0 1 1 214 210 Z M 214 219 A 9 9 0 1 1 214 237 A 9 9 0 1 1 214 219",
+    "M 290 210 A 18 18 0 1 1 290 246 A 18 18 0 1 1 290 210 Z M 290 219 A 9 9 0 1 1 290 237 A 9 9 0 1 1 290 219",
+    "M 207 280 Q 252 308 297 280"
+   ],
+   "sayKey": "step.dinosaurs-long-neck.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 327 705 L 327 830 Q 354 851 380 830 L 380 775 Q 395 745 410 775 L 410 830 Q 437 851 463 830 L 463 758",
+    "M 544 757 L 544 830 Q 571 851 597 830 L 597 775 Q 612 745 627 775 L 627 830 Q 654 851 680 830 L 680 702",
+    "M 715 584 Q 802 580 862 495 Q 827 620 715 656"
+   ],
+   "sayKey": "step.dinosaurs-long-neck.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    214,
+    228
+   ],
+   [
+    290,
+    228
+   ]
+  ],
+  "feet": [
+   [
+    353,
+    830
+   ],
+   [
+    437,
+    830
+   ],
+   [
+    570,
+    830
+   ],
+   [
+    654,
+    830
+   ]
+  ],
+  "tail": [
+   847,
+   515
+  ]
+ },
+ "rig": "quadruped"
+}

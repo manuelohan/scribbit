@@ -1,0 +1,128 @@
+{
+ "id": "monsters-friendly-dragon",
+ "theme": "monsters",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.monsters-friendly-dragon",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 170 A 190 150 0 1 1 500 470 A 190 150 0 1 1 500 170 Z"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 321 269 C 290 240 270 210 260 160 C 300 172 330 195 354 224",
+    "M 679 269 C 710 240 730 210 740 160 C 700 172 670 195 646 224"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 410 188 L 435 105 L 470 172 L 500 90 L 530 172 L 565 105 L 590 188"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.3",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 430 263 A 32 32 0 1 1 430 327 A 32 32 0 1 1 430 263 Z M 430 279 A 16 16 0 1 1 430 311 A 16 16 0 1 1 430 279",
+    "M 570 263 A 32 32 0 1 1 570 327 A 32 32 0 1 1 570 263 Z M 570 279 A 16 16 0 1 1 570 311 A 16 16 0 1 1 570 279"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.4",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 470 356 A 9 9 0 1 1 470 374 A 9 9 0 1 1 470 356 Z",
+    "M 530 356 A 9 9 0 1 1 530 374 A 9 9 0 1 1 530 356 Z",
+    "M 415 400 Q 500 455 585 400"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 420 456 C 330 520 320 700 360 800 Q 500 840 640 800 C 680 700 670 520 580 456",
+    "M 400 810 Q 380 880 435 882 Q 480 882 470 819",
+    "M 530 819 Q 520 882 565 882 Q 620 880 600 810"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.6",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 500 540 A 90 120 0 1 1 500 780 A 90 120 0 1 1 500 540 Z",
+    "M 415 620 Q 500 640 585 620",
+    "M 415 700 Q 500 720 585 700"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.7",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 351 560 Q 270 460 160 420 Q 170 490 215 505 Q 220 565 265 575 Q 280 625 337 640",
+    "M 649 560 Q 730 460 840 420 Q 830 490 785 505 Q 780 565 735 575 Q 720 625 663 640",
+    "M 657 740 C 740 750 790 720 805 660 L 770 650 L 825 580 L 860 668 L 822 662 C 805 750 750 795 646 789"
+   ],
+   "sayKey": "step.monsters-friendly-dragon.8",
+   "hint": "wave"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    295
+   ],
+   [
+    570,
+    295
+   ]
+  ],
+  "ears": [
+   [
+    268,
+    175
+   ],
+   [
+    732,
+    175
+   ]
+  ],
+  "arms": [
+   [
+    180,
+    440
+   ],
+   [
+    820,
+    440
+   ]
+  ],
+  "tail": [
+   815,
+   640
+  ],
+  "feet": [
+   [
+    435,
+    865
+   ],
+   [
+    565,
+    865
+   ]
+  ]
+ },
+ "rig": "biped"
+}

@@ -1,0 +1,76 @@
+{
+ "id": "monsters-one-eye-blob",
+ "theme": "monsters",
+ "level": "easy",
+ "free": true,
+ "titleKey": "lesson.monsters-one-eye-blob",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 170 C 690 170 780 340 790 560 C 800 760 740 850 500 850 C 260 850 200 760 210 560 C 220 340 310 170 500 170 Z"
+   ],
+   "sayKey": "step.monsters-one-eye-blob.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 500 295 A 115 115 0 1 1 500 525 A 115 115 0 1 1 500 295 Z",
+    "M 500 383 A 42 42 0 1 1 500 467 A 42 42 0 1 1 500 383 Z M 500 404 A 21 21 0 1 1 500 446 A 21 21 0 1 1 500 404"
+   ],
+   "sayKey": "step.monsters-one-eye-blob.2",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 410 610 Q 500 690 590 610",
+    "M 212 600 C 130 600 80 500 105 440 C 140 410 190 480 212 520",
+    "M 788 600 C 870 600 920 500 895 440 C 860 410 810 480 788 520"
+   ],
+   "sayKey": "step.monsters-one-eye-blob.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 363 837 Q 340 910 400 912 Q 450 912 445 850",
+    "M 555 850 Q 550 912 600 912 Q 660 910 637 837"
+   ],
+   "sayKey": "step.monsters-one-eye-blob.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    500,
+    420
+   ]
+  ],
+  "arms": [
+   [
+    115,
+    460
+   ],
+   [
+    885,
+    460
+   ]
+  ],
+  "feet": [
+   [
+    400,
+    895
+   ],
+   [
+    600,
+    895
+   ]
+  ]
+ },
+ "rig": "blob"
+}

@@ -1,0 +1,94 @@
+{
+ "id": "space-astronaut",
+ "theme": "space",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.space-astronaut",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 140 A 190 190 0 1 1 500 520 A 190 190 0 1 1 500 140 Z"
+   ],
+   "sayKey": "step.space-astronaut.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 500 235 A 135 105 0 1 1 500 445 A 135 105 0 1 1 500 235 Z"
+   ],
+   "sayKey": "step.space-astronaut.2",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 452 310 A 20 20 0 1 1 452 350 A 20 20 0 1 1 452 310 Z M 452 320 A 10 10 0 1 1 452 340 A 10 10 0 1 1 452 320",
+    "M 548 310 A 20 20 0 1 1 548 350 A 20 20 0 1 1 548 310 Z M 548 320 A 10 10 0 1 1 548 340 A 10 10 0 1 1 548 320",
+    "M 466 378 Q 500 404 534 378"
+   ],
+   "sayKey": "step.space-astronaut.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 390 485 Q 340 620 380 740 Q 500 770 620 740 Q 660 620 610 485"
+   ],
+   "sayKey": "step.space-astronaut.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 368 565 Q 270 580 250 680 Q 280 720 320 690 Q 330 650 362 629",
+    "M 632 565 Q 730 580 750 680 Q 720 720 680 690 Q 670 650 638 629"
+   ],
+   "sayKey": "step.space-astronaut.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 400 745 Q 390 840 400 860 Q 460 875 480 855 Q 485 800 482 755",
+    "M 600 745 Q 610 840 600 860 Q 540 875 520 855 Q 515 800 518 755"
+   ],
+   "sayKey": "step.space-astronaut.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    452,
+    330
+   ],
+   [
+    548,
+    330
+   ]
+  ],
+  "arms": [
+   [
+    260,
+    680
+   ],
+   [
+    740,
+    680
+   ]
+  ],
+  "feet": [
+   [
+    440,
+    850
+   ],
+   [
+    560,
+    850
+   ]
+  ]
+ },
+ "rig": "biped"
+}

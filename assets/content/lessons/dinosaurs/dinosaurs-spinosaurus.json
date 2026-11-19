@@ -1,0 +1,95 @@
+{
+ "id": "dinosaurs-spinosaurus",
+ "theme": "dinosaurs",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-spinosaurus",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 488 390 A 230 135 0 1 1 488 660 A 230 135 0 1 1 488 390 Z"
+   ],
+   "sayKey": "step.dinosaurs-spinosaurus.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 635 421 A 125 85 0 1 1 706 482"
+   ],
+   "sayKey": "step.dinosaurs-spinosaurus.2",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 786 355 A 20 20 0 1 1 786 395 A 20 20 0 1 1 786 355 Z M 786 365 A 10 10 0 1 1 786 385 A 10 10 0 1 1 786 365",
+    "M 758 445 Q 818 465 870 427"
+   ],
+   "sayKey": "step.dinosaurs-spinosaurus.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 266 490 C 248 165 618 145 610 411"
+   ],
+   "sayKey": "step.dinosaurs-spinosaurus.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 388 647 L 388 775 Q 423 803 458 775 L 458 659",
+    "M 518 659 L 518 775 Q 553 803 588 775 L 588 647",
+    "M 259 513 Q 178 530 118 610 Q 198 610 272 571"
+   ],
+   "sayKey": "step.dinosaurs-spinosaurus.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 717 534 Q 755 530 767 569 Q 735 575 707 567",
+    "M 695 584 Q 733 580 734 616 Q 692 620 664 612",
+    "M 289 458 L 296 331 L 331 426 L 362 257 L 391 403 L 445 228 L 460 391 L 527 244 L 528 392 L 588 305 L 582 402"
+   ],
+   "sayKey": "step.dinosaurs-spinosaurus.6",
+   "hint": "zigzag"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    786,
+    375
+   ]
+  ],
+  "feet": [
+   [
+    423,
+    775
+   ],
+   [
+    553,
+    775
+   ]
+  ],
+  "arms": [
+   [
+    763,
+    550
+   ],
+   [
+    723,
+    620
+   ]
+  ],
+  "tail": [
+   133,
+   605
+  ]
+ },
+ "rig": "biped"
+}

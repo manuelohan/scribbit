@@ -1,0 +1,116 @@
+{
+ "id": "dinosaurs-mama-and-baby",
+ "theme": "dinosaurs",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.dinosaurs-mama-and-baby",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 394 489 A 185 114 0 1 1 394 717 A 185 114 0 1 1 394 489 Z"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 562 215 A 84 63 0 1 1 562 341 A 84 63 0 1 1 562 215 Z",
+    "M 518 331 Q 489 427 482 502",
+    "M 587 337 Q 590 462 563 557"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 584 248 A 14 14 0 1 1 584 276 A 14 14 0 1 1 584 248 Z M 584 255 A 7 7 0 1 1 584 269 A 7 7 0 1 1 584 255",
+    "M 579 304 Q 610 317 638 295"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 249 674 L 249 806 Q 270 822 291 806 L 291 757 Q 303 731 315 757 L 315 806 Q 336 822 357 806 L 357 715",
+    "M 434 715 L 434 806 Q 455 822 475 806 L 475 757 Q 488 731 500 757 L 500 806 Q 521 822 541 806 L 541 673",
+    "M 216 573 Q 148 586 108 656 Q 157 647 221 642"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 764 689 A 88 55 0 1 1 764 799 A 88 55 0 1 1 764 689 Z"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.5",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 676 557 A 46 46 0 1 1 676 649 A 46 46 0 1 1 676 557 Z",
+    "M 668 648 Q 680 682 687 717",
+    "M 714 630 Q 724 656 731 694"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.6",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 661 582 A 11 11 0 1 1 661 604 A 11 11 0 1 1 661 582 Z M 661 587 A 6 6 0 1 1 661 599 A 6 6 0 1 1 661 587",
+    "M 641 623 Q 658 634 678 624",
+    "M 707 785 L 707 832 Q 720 843 733 832 L 733 810 Q 764 784 795 810 L 795 832 Q 808 843 821 832 L 821 785"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.7",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 847 726 Q 892 735 909 704 Q 900 766 846 764",
+    "M 711 471 C 650 432 654 374 711 399 C 768 374 773 432 711 471 Z"
+   ],
+   "sayKey": "step.dinosaurs-mama-and-baby.8",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    584,
+    262
+   ],
+   [
+    661,
+    593
+   ]
+  ],
+  "feet": [
+   [
+    269,
+    806
+   ],
+   [
+    520,
+    806
+   ],
+   [
+    720,
+    832
+   ],
+   [
+    808,
+    832
+   ]
+  ],
+  "tail": [
+   122,
+   647
+  ]
+ },
+ "rig": "quadruped"
+}

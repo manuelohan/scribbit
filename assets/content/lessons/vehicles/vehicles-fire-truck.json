@@ -1,0 +1,87 @@
+{
+ "id": "vehicles-fire-truck",
+ "theme": "vehicles",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.vehicles-fire-truck",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 120 680 L 120 420 Q 120 400 140 400 L 600 400 L 600 330 Q 600 300 630 300 L 800 300 Q 850 300 865 400 L 880 650 Q 880 680 850 680 Z"
+   ],
+   "sayKey": "step.vehicles-fire-truck.1",
+   "hint": "rectangle"
+  },
+  {
+   "strokes": [
+    "M 191 680 A 70 70 0 1 0 329 680",
+    "M 671 680 A 70 70 0 1 0 809 680"
+   ],
+   "sayKey": "step.vehicles-fire-truck.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 640 330 L 790 330 Q 820 330 830 420 L 640 420 Z",
+    "M 690 357 A 18 18 0 1 1 690 393 A 18 18 0 1 1 690 357 Z M 690 366 A 9 9 0 1 1 690 384 A 9 9 0 1 1 690 366",
+    "M 765 357 A 18 18 0 1 1 765 393 A 18 18 0 1 1 765 357 Z M 765 366 A 9 9 0 1 1 765 384 A 9 9 0 1 1 765 366"
+   ],
+   "sayKey": "step.vehicles-fire-truck.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 700 480 Q 745 515 790 480",
+    "M 845 559 A 16 16 0 1 1 845 591 A 16 16 0 1 1 845 559 Z",
+    "M 680 300 Q 680 250 715 250 Q 750 250 750 300"
+   ],
+   "sayKey": "step.vehicles-fire-truck.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 150 400 L 150 352 Q 150 340 162 340 L 548 340 Q 560 340 560 352 L 560 400",
+    "M 160 400 L 199 340 L 238 400 L 277 340 L 316 400 L 355 340 L 394 400 L 433 340 L 472 400 L 511 340 L 550 400"
+   ],
+   "sayKey": "step.vehicles-fire-truck.5",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 174 450 L 306 450 Q 320 450 320 464 L 320 606 Q 320 620 306 620 L 174 620 Q 160 620 160 606 L 160 464 Q 160 450 174 450 Z",
+    "M 384 450 L 516 450 Q 530 450 530 464 L 530 606 Q 530 620 516 620 L 384 620 Q 370 620 370 606 L 370 464 Q 370 450 384 450 Z"
+   ],
+   "sayKey": "step.vehicles-fire-truck.6",
+   "hint": "rectangle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    690,
+    375
+   ],
+   [
+    765,
+    375
+   ]
+  ],
+  "wheels": [
+   [
+    260,
+    700
+   ],
+   [
+    740,
+    700
+   ]
+  ]
+ },
+ "rig": "vehicle"
+}

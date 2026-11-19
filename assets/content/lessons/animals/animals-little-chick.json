@@ -1,0 +1,81 @@
+{
+ "id": "animals-little-chick",
+ "theme": "animals",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.animals-little-chick",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 260 A 260 260 0 1 1 500 780 A 260 260 0 1 1 500 260 Z"
+   ],
+   "sayKey": "step.animals-little-chick.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 420 426 A 24 24 0 1 1 420 474 A 24 24 0 1 1 420 426 Z M 420 438 A 12 12 0 1 1 420 462 A 12 12 0 1 1 420 438",
+    "M 580 426 A 24 24 0 1 1 580 474 A 24 24 0 1 1 580 426 Z M 580 438 A 12 12 0 1 1 580 462 A 12 12 0 1 1 580 438",
+    "M 460 500 Q 500 472 540 500 Q 500 548 460 500 Z"
+   ],
+   "sayKey": "step.animals-little-chick.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 250 450 Q 140 560 260 620",
+    "M 750 450 Q 860 560 740 620"
+   ],
+   "sayKey": "step.animals-little-chick.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 400 760 L 370 845 Q 420 865 470 845 L 440 773",
+    "M 600 760 L 630 845 Q 580 865 530 845 L 560 773",
+    "M 485 261 Q 460 200 500 180 Q 520 220 515 261"
+   ],
+   "sayKey": "step.animals-little-chick.4",
+   "hint": "triangle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    420,
+    450
+   ],
+   [
+    580,
+    450
+   ]
+  ],
+  "arms": [
+   [
+    215,
+    540
+   ],
+   [
+    785,
+    540
+   ]
+  ],
+  "feet": [
+   [
+    420,
+    845
+   ],
+   [
+    580,
+    845
+   ]
+  ]
+ },
+ "rig": "biped"
+}

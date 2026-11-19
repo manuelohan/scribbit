@@ -1,0 +1,60 @@
+{
+ "id": "monsters-jelly-monster",
+ "theme": "monsters",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.monsters-jelly-monster",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 200 780 C 190 640 250 560 280 460 C 310 300 390 220 500 220 C 610 220 690 300 720 460 C 750 560 810 640 800 780 Q 700 830 600 790 Q 500 840 400 790 Q 300 830 200 780 Z"
+   ],
+   "sayKey": "step.monsters-jelly-monster.1",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 430 416 A 34 34 0 1 1 430 484 A 34 34 0 1 1 430 416 Z M 430 433 A 17 17 0 1 1 430 467 A 17 17 0 1 1 430 433",
+    "M 570 416 A 34 34 0 1 1 570 484 A 34 34 0 1 1 570 416 Z M 570 433 A 17 17 0 1 1 570 467 A 17 17 0 1 1 570 433"
+   ],
+   "sayKey": "step.monsters-jelly-monster.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 425 550 Q 500 620 575 550",
+    "M 330 440 Q 340 360 390 320"
+   ],
+   "sayKey": "step.monsters-jelly-monster.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 330 624 A 26 26 0 1 1 330 676 A 26 26 0 1 1 330 624 Z",
+    "M 660 600 A 20 20 0 1 1 660 640 A 20 20 0 1 1 660 600 Z",
+    "M 610 696 A 14 14 0 1 1 610 724 A 14 14 0 1 1 610 696 Z"
+   ],
+   "sayKey": "step.monsters-jelly-monster.4",
+   "hint": "circle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    450
+   ],
+   [
+    570,
+    450
+   ]
+  ]
+ },
+ "rig": "blob"
+}

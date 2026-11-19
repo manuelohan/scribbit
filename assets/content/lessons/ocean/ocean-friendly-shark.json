@@ -1,0 +1,99 @@
+{
+ "id": "ocean-friendly-shark",
+ "theme": "ocean",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.ocean-friendly-shark",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 240 470 C 330 360 520 320 680 340 C 800 355 880 420 880 490 C 880 560 800 620 660 630 C 500 640 340 610 240 550 Q 225 510 240 470 Z"
+   ],
+   "sayKey": "step.ocean-friendly-shark.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 240 470 Q 240 380 140 290 Q 150 420 175 505 Q 150 590 150 690 Q 230 630 240 550"
+   ],
+   "sayKey": "step.ocean-friendly-shark.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 750 396 A 34 34 0 1 1 750 464 A 34 34 0 1 1 750 396 Z",
+    "M 756 416 A 16 16 0 1 1 756 448 A 16 16 0 1 1 756 416 Z M 756 424 A 8 8 0 1 1 756 440 A 8 8 0 1 1 756 424"
+   ],
+   "sayKey": "step.ocean-friendly-shark.3",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 700 530 Q 790 590 859 549",
+    "M 820 482 A 18 18 0 1 1 820 518 A 18 18 0 1 1 820 482 Z"
+   ],
+   "sayKey": "step.ocean-friendly-shark.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 460 350 Q 490 280 490 220 Q 500 205 515 220 Q 560 280 600 335"
+   ],
+   "sayKey": "step.ocean-friendly-shark.5",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 520 629 Q 470 720 450 740 Q 540 730 600 632",
+    "M 360 600 Q 340 650 330 660 Q 380 650 420 615"
+   ],
+   "sayKey": "step.ocean-friendly-shark.6",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 240 550 Q 480 580 700 530"
+   ],
+   "sayKey": "step.ocean-friendly-shark.7",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 610 425 Q 625 455 610 485",
+    "M 640 420 Q 655 450 640 480",
+    "M 670 420 Q 685 450 670 480"
+   ],
+   "sayKey": "step.ocean-friendly-shark.8",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    750,
+    430
+   ]
+  ],
+  "tail": [
+   170,
+   500
+  ],
+  "fins": [
+   [
+    505,
+    240
+   ],
+   [
+    480,
+    700
+   ]
+  ]
+ },
+ "rig": "fish"
+}

@@ -1,0 +1,102 @@
+{
+ "id": "animals-sleepy-fox",
+ "theme": "animals",
+ "level": "medium",
+ "free": true,
+ "titleKey": "lesson.animals-sleepy-fox",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 420 190 C 550 190 620 250 620 340 C 620 420 510 480 420 515 C 330 480 220 420 220 340 C 220 250 290 190 420 190 Z"
+   ],
+   "sayKey": "step.animals-sleepy-fox.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 250 252 Q 205 170 225 105 Q 310 130 360 195",
+    "M 590 252 Q 635 170 615 105 Q 530 130 480 195"
+   ],
+   "sayKey": "step.animals-sleepy-fox.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 315 340 Q 350 372 385 340",
+    "M 455 340 Q 490 372 525 340",
+    "M 398 412 Q 420 400 442 412 Q 432 436 420 438 Q 408 436 398 412 Z"
+   ],
+   "sayKey": "step.animals-sleepy-fox.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 225 369 L 172 412 L 230 422 L 205 465 L 280 440",
+    "M 615 369 L 668 412 L 610 422 L 635 465 L 560 440"
+   ],
+   "sayKey": "step.animals-sleepy-fox.4",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 340 479 Q 250 620 260 780 Q 270 860 420 860 Q 570 860 580 780 Q 590 620 500 479",
+    "M 375 710 Q 365 810 375 858",
+    "M 465 710 Q 475 810 465 858"
+   ],
+   "sayKey": "step.animals-sleepy-fox.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 561 821 C 680 860 820 800 820 660 C 820 580 790 540 760 520 C 720 580 680 640 577 687",
+    "M 820 660 L 788 620 L 770 660 L 738 620 L 715 658 L 674 625",
+    "M 660 190 L 710 190 L 660 240 L 710 240"
+   ],
+   "sayKey": "step.animals-sleepy-fox.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    350,
+    350
+   ],
+   [
+    490,
+    350
+   ]
+  ],
+  "ears": [
+   [
+    230,
+    130
+   ],
+   [
+    610,
+    130
+   ]
+  ],
+  "feet": [
+   [
+    375,
+    858
+   ],
+   [
+    465,
+    858
+   ]
+  ],
+  "tail": [
+   780,
+   580
+  ]
+ },
+ "rig": "quadruped"
+}

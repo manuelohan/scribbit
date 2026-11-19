@@ -1,0 +1,70 @@
+{
+ "id": "dinosaurs-hatchling",
+ "theme": "dinosaurs",
+ "level": "easy",
+ "free": true,
+ "titleKey": "lesson.dinosaurs-hatchling",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 260 580 L 320 530 L 380 590 L 440 530 L 500 590 L 560 530 L 620 590 L 680 530 L 740 580 C 760 760 670 900 500 900 C 330 900 240 760 260 580 Z"
+   ],
+   "sayKey": "step.dinosaurs-hatchling.1",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 320 530 A 206 206 0 1 1 680 530"
+   ],
+   "sayKey": "step.dinosaurs-hatchling.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 428 382 A 30 30 0 1 1 428 442 A 30 30 0 1 1 428 382 Z M 428 397 A 15 15 0 1 1 428 427 A 15 15 0 1 1 428 397",
+    "M 572 382 A 30 30 0 1 1 572 442 A 30 30 0 1 1 572 382 Z M 572 397 A 15 15 0 1 1 572 427 A 15 15 0 1 1 572 397",
+    "M 445 485 Q 500 530 555 485"
+   ],
+   "sayKey": "step.dinosaurs-hatchling.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 345 555 Q 335 495 380 497 Q 425 495 415 555",
+    "M 585 555 Q 575 495 620 497 Q 665 495 655 555",
+    "M 410 245 Q 400 120 457 229 Q 500 60 543 229 Q 600 120 590 245"
+   ],
+   "sayKey": "step.dinosaurs-hatchling.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    415
+   ],
+   [
+    570,
+    415
+   ]
+  ],
+  "arms": [
+   [
+    380,
+    515
+   ],
+   [
+    620,
+    515
+   ]
+  ]
+ },
+ "rig": "blob"
+}

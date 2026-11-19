@@ -1,0 +1,105 @@
+{
+ "id": "space-little-alien",
+ "theme": "space",
+ "level": "medium",
+ "free": true,
+ "titleKey": "lesson.space-little-alien",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 180 A 220 180 0 1 1 500 540 A 220 180 0 1 1 500 180 Z"
+   ],
+   "sayKey": "step.space-little-alien.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 420 192 Q 395 140 353 106 A 28 28 0 1 1 319 62 A 28 28 0 1 1 353 106",
+    "M 580 192 Q 605 140 647 106 A 28 28 0 1 1 681 62 A 28 28 0 1 1 647 106"
+   ],
+   "sayKey": "step.space-little-alien.2",
+   "hint": "loop"
+  },
+  {
+   "strokes": [
+    "M 420 318 A 32 32 0 1 1 420 382 A 32 32 0 1 1 420 318 Z M 420 334 A 16 16 0 1 1 420 366 A 16 16 0 1 1 420 334",
+    "M 580 318 A 32 32 0 1 1 580 382 A 32 32 0 1 1 580 318 Z M 580 334 A 16 16 0 1 1 580 366 A 16 16 0 1 1 580 334",
+    "M 445 440 Q 500 485 555 440"
+   ],
+   "sayKey": "step.space-little-alien.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 400 520 Q 330 680 400 760 Q 500 790 600 760 Q 670 680 600 520"
+   ],
+   "sayKey": "step.space-little-alien.4",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 371 609 Q 320 590 300 520 Q 280 470 250 490 Q 230 520 260 580 Q 300 650 365 672",
+    "M 629 609 Q 680 590 700 520 Q 720 470 750 490 Q 770 520 740 580 Q 700 650 635 672"
+   ],
+   "sayKey": "step.space-little-alien.5",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 420 765 Q 400 835 455 835 Q 495 835 480 774",
+    "M 580 765 Q 600 835 545 835 Q 505 835 520 774"
+   ],
+   "sayKey": "step.space-little-alien.6",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    420,
+    350
+   ],
+   [
+    580,
+    350
+   ]
+  ],
+  "ears": [
+   [
+    336,
+    84
+   ],
+   [
+    664,
+    84
+   ]
+  ],
+  "arms": [
+   [
+    262,
+    510
+   ],
+   [
+    738,
+    510
+   ]
+  ],
+  "feet": [
+   [
+    455,
+    820
+   ],
+   [
+    545,
+    820
+   ]
+  ]
+ },
+ "rig": "biped"
+}

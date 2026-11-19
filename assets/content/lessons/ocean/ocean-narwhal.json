@@ -1,0 +1,96 @@
+{
+ "id": "ocean-narwhal",
+ "theme": "ocean",
+ "level": "tricky",
+ "free": false,
+ "titleKey": "lesson.ocean-narwhal",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 760 480 C 710 330 560 290 440 300 C 300 315 230 420 230 540 C 230 680 340 760 500 760 C 630 760 720 700 760 570 Q 775 525 760 480 Z"
+   ],
+   "sayKey": "step.ocean-narwhal.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 760 480 Q 800 455 825 405 Q 790 340 815 270 Q 865 310 870 365 Q 915 330 965 335 Q 940 400 885 430 Q 880 530 760 570"
+   ],
+   "sayKey": "step.ocean-narwhal.2",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 340 448 A 22 22 0 1 1 340 492 A 22 22 0 1 1 340 448 Z M 340 459 A 11 11 0 1 1 340 481 A 11 11 0 1 1 340 459",
+    "M 270 560 Q 310 610 370 590"
+   ],
+   "sayKey": "step.ocean-narwhal.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 290 372 L 190 110 L 350 326"
+   ],
+   "sayKey": "step.ocean-narwhal.4",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 265 307 L 297 255",
+    "M 240 241 L 257 201",
+    "M 220 189 L 225 158"
+   ],
+   "sayKey": "step.ocean-narwhal.5",
+   "hint": "line"
+  },
+  {
+   "strokes": [
+    "M 520 570 Q 610 550 640 620 Q 550 635 520 570 Z",
+    "M 405 535 A 20 20 0 1 1 405 575 A 20 20 0 1 1 405 535 Z"
+   ],
+   "sayKey": "step.ocean-narwhal.6",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 270 667 Q 480 640 700 681"
+   ],
+   "sayKey": "step.ocean-narwhal.7",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 500 354 A 22 16 0 1 1 500 386 A 22 16 0 1 1 500 354 Z",
+    "M 580 370 A 20 15 0 1 1 580 400 A 20 15 0 1 1 580 370 Z",
+    "M 655 407 A 18 13 0 1 1 655 433 A 18 13 0 1 1 655 407 Z"
+   ],
+   "sayKey": "step.ocean-narwhal.8",
+   "hint": "oval"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    340,
+    470
+   ]
+  ],
+  "tail": [
+   880,
+   380
+  ],
+  "fins": [
+   [
+    580,
+    595
+   ]
+  ]
+ },
+ "rig": "fish"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "vehicles-helicopter",
+ "theme": "vehicles",
+ "level": "medium",
+ "free": false,
+ "titleKey": "lesson.vehicles-helicopter",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 530 340 A 220 180 0 1 1 530 700 A 220 180 0 1 1 530 340 Z"
+   ],
+   "sayKey": "step.vehicles-helicopter.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 640 400 A 90 70 0 1 1 640 540 A 90 70 0 1 1 640 400 Z",
+    "M 607 450 A 20 20 0 1 1 607 490 A 20 20 0 1 1 607 450 Z M 607 460 A 10 10 0 1 1 607 480 A 10 10 0 1 1 607 460",
+    "M 675 450 A 20 20 0 1 1 675 490 A 20 20 0 1 1 675 450 Z M 675 460 A 10 10 0 1 1 675 480 A 10 10 0 1 1 675 460"
+   ],
+   "sayKey": "step.vehicles-helicopter.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 600 580 Q 645 615 690 580",
+    "M 316 480 L 190 470 L 190 520 L 319 570"
+   ],
+   "sayKey": "step.vehicles-helicopter.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 530 340 L 530 300",
+    "M 530 268 A 300 16 0 1 1 530 300 A 300 16 0 1 1 530 268 Z"
+   ],
+   "sayKey": "step.vehicles-helicopter.4",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 460 691 L 445 760",
+    "M 620 684 L 635 760",
+    "M 330 760 L 740 760 Q 780 760 785 725"
+   ],
+   "sayKey": "step.vehicles-helicopter.5",
+   "hint": "line"
+  },
+  {
+   "strokes": [
+    "M 190 470 L 160 380 Q 165 355 190 370 L 250 475",
+    "M 410 467 A 38 38 0 1 1 410 543 A 38 38 0 1 1 410 467 Z"
+   ],
+   "sayKey": "step.vehicles-helicopter.6",
+   "hint": "triangle"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    607,
+    470
+   ],
+   [
+    675,
+    470
+   ]
+  ],
+  "tail": [
+   180,
+   395
+  ]
+ },
+ "rig": "rocket"
+}

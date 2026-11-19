@@ -1,0 +1,70 @@
+{
+ "id": "monsters-friendly-ghost",
+ "theme": "monsters",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.monsters-friendly-ghost",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 290 520 C 290 300 380 160 500 160 C 620 160 710 300 710 520 L 710 790 Q 657 870 605 790 Q 552 870 500 790 Q 447 870 395 790 Q 342 870 290 790 Z"
+   ],
+   "sayKey": "step.monsters-friendly-ghost.1",
+   "hint": "wave"
+  },
+  {
+   "strokes": [
+    "M 435 370 A 30 30 0 1 1 435 430 A 30 30 0 1 1 435 370 Z M 435 385 A 15 15 0 1 1 435 415 A 15 15 0 1 1 435 385",
+    "M 565 370 A 30 30 0 1 1 565 430 A 30 30 0 1 1 565 370 Z M 565 385 A 15 15 0 1 1 565 415 A 15 15 0 1 1 565 385"
+   ],
+   "sayKey": "step.monsters-friendly-ghost.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 455 490 Q 500 540 545 490",
+    "M 380 453 A 22 22 0 1 1 380 497 A 22 22 0 1 1 380 453 Z",
+    "M 620 453 A 22 22 0 1 1 620 497 A 22 22 0 1 1 620 453 Z"
+   ],
+   "sayKey": "step.monsters-friendly-ghost.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 290 580 C 210 570 160 520 170 450 C 210 440 250 500 290 520",
+    "M 710 580 C 790 570 840 520 830 450 C 790 440 750 500 710 520"
+   ],
+   "sayKey": "step.monsters-friendly-ghost.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    435,
+    400
+   ],
+   [
+    565,
+    400
+   ]
+  ],
+  "arms": [
+   [
+    180,
+    465
+   ],
+   [
+    820,
+    465
+   ]
+  ]
+ },
+ "rig": "blob"
+}

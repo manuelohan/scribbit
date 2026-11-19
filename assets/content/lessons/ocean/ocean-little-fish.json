@@ -1,0 +1,70 @@
+{
+ "id": "ocean-little-fish",
+ "theme": "ocean",
+ "level": "easy",
+ "free": true,
+ "titleKey": "lesson.ocean-little-fish",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 470 310 A 270 190 0 1 1 470 690 A 270 190 0 1 1 470 310 Z"
+   ],
+   "sayKey": "step.ocean-little-fish.1",
+   "hint": "oval"
+  },
+  {
+   "strokes": [
+    "M 214 440 Q 140 380 90 320 Q 120 500 90 680 Q 140 620 214 560"
+   ],
+   "sayKey": "step.ocean-little-fish.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 600 398 A 42 42 0 1 1 600 482 A 42 42 0 1 1 600 398 Z",
+    "M 610 427 A 18 18 0 1 1 610 463 A 18 18 0 1 1 610 427 Z M 610 436 A 9 9 0 1 1 610 454 A 9 9 0 1 1 610 436",
+    "M 620 560 Q 660 595 700 560"
+   ],
+   "sayKey": "step.ocean-little-fish.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 380 321 Q 400 230 470 240 Q 520 250 540 316",
+    "M 430 520 Q 480 590 410 620 Q 390 570 430 520 Z",
+    "M 820 312 A 28 28 0 1 1 820 368 A 28 28 0 1 1 820 312 Z"
+   ],
+   "sayKey": "step.ocean-little-fish.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    600,
+    440
+   ]
+  ],
+  "tail": [
+   110,
+   500
+  ],
+  "fins": [
+   [
+    470,
+    260
+   ],
+   [
+    420,
+    575
+   ]
+  ]
+ },
+ "rig": "fish"
+}

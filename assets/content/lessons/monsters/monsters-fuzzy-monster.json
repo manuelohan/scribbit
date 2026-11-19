@@ -1,0 +1,69 @@
+{
+ "id": "monsters-fuzzy-monster",
+ "theme": "monsters",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.monsters-fuzzy-monster",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 140 L 549 185 L 611 162 L 639 222 L 705 225 L 708 291 L 768 319 L 745 381 L 790 430 L 745 479 L 768 541 L 708 569 L 705 635 L 639 638 L 611 698 L 549 675 L 500 720 L 451 675 L 389 698 L 361 638 L 295 635 L 292 569 L 232 541 L 255 479 L 210 430 L 255 381 L 232 319 L 292 291 L 295 225 L 361 222 L 389 162 L 451 185 Z"
+   ],
+   "sayKey": "step.monsters-fuzzy-monster.1",
+   "hint": "zigzag"
+  },
+  {
+   "strokes": [
+    "M 420 352 A 38 38 0 1 1 420 428 A 38 38 0 1 1 420 352 Z M 420 371 A 19 19 0 1 1 420 409 A 19 19 0 1 1 420 371",
+    "M 580 352 A 38 38 0 1 1 580 428 A 38 38 0 1 1 580 352 Z M 580 371 A 19 19 0 1 1 580 409 A 19 19 0 1 1 580 371"
+   ],
+   "sayKey": "step.monsters-fuzzy-monster.2",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 400 500 Q 500 630 600 500 Z",
+    "M 450 549 Q 500 500 550 549"
+   ],
+   "sayKey": "step.monsters-fuzzy-monster.3",
+   "hint": "curve"
+  },
+  {
+   "strokes": [
+    "M 361 638 C 320 730 330 800 400 800 C 460 800 470 740 451 675",
+    "M 549 675 C 530 740 540 800 600 800 C 670 800 680 730 639 638"
+   ],
+   "sayKey": "step.monsters-fuzzy-monster.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    420,
+    390
+   ],
+   [
+    580,
+    390
+   ]
+  ],
+  "feet": [
+   [
+    400,
+    785
+   ],
+   [
+    600,
+    785
+   ]
+  ]
+ },
+ "rig": "biped"
+}

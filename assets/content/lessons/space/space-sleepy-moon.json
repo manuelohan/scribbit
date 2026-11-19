@@ -1,0 +1,67 @@
+{
+ "id": "space-sleepy-moon",
+ "theme": "space",
+ "level": "easy",
+ "free": false,
+ "titleKey": "lesson.space-sleepy-moon",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 280 A 260 260 0 1 1 500 800 A 260 260 0 1 1 500 280 Z"
+   ],
+   "sayKey": "step.space-sleepy-moon.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 301 373 C 320 150 620 60 760 200 Q 830 270 850 420 Q 770 320 699 373",
+    "M 860 419 A 38 38 0 1 1 860 495 A 38 38 0 1 1 860 419 Z"
+   ],
+   "sayKey": "step.space-sleepy-moon.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 430 500 A 20 20 0 1 1 430 540 A 20 20 0 1 1 430 500 Z M 430 510 A 10 10 0 1 1 430 530 A 10 10 0 1 1 430 510",
+    "M 570 500 A 20 20 0 1 1 570 540 A 20 20 0 1 1 570 500 Z M 570 510 A 10 10 0 1 1 570 530 A 10 10 0 1 1 570 510",
+    "M 468 590 Q 500 614 532 590"
+   ],
+   "sayKey": "step.space-sleepy-moon.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 380 622 A 40 28 0 1 1 380 678 A 40 28 0 1 1 380 622 Z",
+    "M 640 664 A 26 26 0 1 1 640 716 A 26 26 0 1 1 640 664 Z",
+    "M 850 110 L 920 110 L 850 180 L 920 180"
+   ],
+   "sayKey": "step.space-sleepy-moon.4",
+   "hint": "zigzag"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    430,
+    520
+   ],
+   [
+    570,
+    520
+   ]
+  ],
+  "ears": [
+   [
+    860,
+    457
+   ]
+  ]
+ },
+ "rig": "blob"
+}
