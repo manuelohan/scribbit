@@ -1,0 +1,5 @@
+{
+  "CFBundleDisplayName": "Scribbit",
+  "NSCameraUsageDescription": "カメラは、お子さまが描いた絵を撮影するためだけに使います。写真はこの端末の外に出ません。",
+  "NSPhotoLibraryAddUsageDescription": "保護者の方が保存を選んだときだけ、絵を写真ライブラリに保存します。"
+}

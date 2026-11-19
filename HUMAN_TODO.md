@@ -1,0 +1,23 @@
+# Human to-do before submission
+
+Everything here needs a person (accounts, signing, devices, native speakers). Items marked **BLOCKING** fail the definition of done until resolved.
+
+## Apple
+- [ ] **BLOCKING** Create the App Store Connect app record for `click.flyme.scribbit` (name "Scribbit: Drawing for Kids", primary language English (U.S.), SKU `scribbit-ios`). Put its Apple ID into `eas.json` → `submit.production.ios.ascAppId`.
+- [ ] **BLOCKING** Create the 7 non-consumable IAPs from `STORE_CHECKLIST.md` (6 theme packs + Everything), Family Sharing on, prices as listed, with review screenshot and localised display names (en-US, en-GB, de-DE, ja-JP).
+- [ ] **BLOCKING** Confirm the Paid Apps agreement is active and tax and banking are complete for FlyMe Studio (England).
+- [ ] **BLOCKING** In App Information choose Kids Category, age band **6–8**; age rating questionnaire → 4+; primary category Education, secondary Entertainment.
+- [ ] **BLOCKING** Privacy Nutrition Label: "Data Not Collected". Privacy policy URL (the bundled policy text is in `store/PRIVACY.md`; host it at flyme.click/scribbit/privacy).
+- [ ] **BLOCKING** Signing and `eas build` credentials: run `eas login` as `manuelohan`, `eas init` (sets `EAS_PROJECT_ID`), then `eas build --profile preview --platform ios` and let EAS manage the distribution certificate and provisioning profile.
+- [ ] Upload the product-page Header and Search Results assets in App Store Connect before the first submission (rule 39).
+- [ ] Confirm the Tiny Tints app id **6817941941** is the live store id.
+- [ ] Final name and trademark search for "Scribbit" (UKIPO, EUIPO, USPTO, JPO, App Store and Play search).
+
+## People
+- [ ] **BLOCKING** A native German speaker reviews narration, UI and store copy (`src/i18n/locales/de.json`, `store/metadata/de-DE/`).
+- [ ] **BLOCKING** A native Japanese speaker reviews narration, UI and store copy (`src/i18n/locales/ja.json`, `store/metadata/ja-JP/`).
+- [ ] **BLOCKING** Test the paper-lift with 5 real children's pencil drawings on a real iPad (varied light, paper sizes, faint pencil).
+
+## Google Play
+- [ ] Create the Google Play listing (`click.flyme.scribbit`), Families programme, target audience 5–8, Teacher Approved notes in `STORE_CHECKLIST.md`.
+- [ ] Create the 7 managed products with the same ids.

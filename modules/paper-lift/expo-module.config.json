@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["PaperLiftModule"] },
+  "android": { "modules": ["expo.modules.paperlift.PaperLiftModule"] }
+}

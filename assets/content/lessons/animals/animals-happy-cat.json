@@ -1,0 +1,84 @@
+{
+ "id": "animals-happy-cat",
+ "theme": "animals",
+ "level": "easy",
+ "free": true,
+ "titleKey": "lesson.animals-happy-cat",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  1000
+ ],
+ "steps": [
+  {
+   "strokes": [
+    "M 500 160 A 200 200 0 1 1 500 560 A 200 200 0 1 1 500 160 Z"
+   ],
+   "sayKey": "step.animals-happy-cat.1",
+   "hint": "circle"
+  },
+  {
+   "strokes": [
+    "M 330 250 Q 318 160 350 96 Q 410 130 452 170",
+    "M 670 250 Q 682 160 650 96 Q 590 130 548 170"
+   ],
+   "sayKey": "step.animals-happy-cat.2",
+   "hint": "triangle"
+  },
+  {
+   "strokes": [
+    "M 425 323 A 22 22 0 1 1 425 367 A 22 22 0 1 1 425 323 Z M 425 334 A 11 11 0 1 1 425 356 A 11 11 0 1 1 425 334",
+    "M 575 323 A 22 22 0 1 1 575 367 A 22 22 0 1 1 575 323 Z M 575 334 A 11 11 0 1 1 575 356 A 11 11 0 1 1 575 334",
+    "M 482 412 Q 500 402 518 412 Q 506 432 500 434 Q 494 432 482 412 Z M 500 434 Q 494 468 462 462 M 500 434 Q 506 468 538 462"
+   ],
+   "sayKey": "step.animals-happy-cat.3",
+   "hint": "dot"
+  },
+  {
+   "strokes": [
+    "M 390 535 Q 330 700 340 870 Q 500 905 660 870 Q 670 700 610 535",
+    "M 655 830 Q 800 820 795 690 Q 790 630 745 640"
+   ],
+   "sayKey": "step.animals-happy-cat.4",
+   "hint": "curve"
+  }
+ ],
+ "anchors": {
+  "eyes": [
+   [
+    425,
+    345
+   ],
+   [
+    575,
+    345
+   ]
+  ],
+  "ears": [
+   [
+    350,
+    120
+   ],
+   [
+    650,
+    120
+   ]
+  ],
+  "tail": [
+   770,
+   700
+  ],
+  "feet": [
+   [
+    420,
+    875
+   ],
+   [
+    580,
+    875
+   ]
+  ]
+ },
+ "rig": "quadruped"
+}

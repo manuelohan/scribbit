@@ -1,0 +1,5 @@
+{
+  "CFBundleDisplayName": "Scribbit",
+  "NSCameraUsageDescription": "Scribbit nutzt die Kamera nur, um die Zeichnung deines Kindes zu fotografieren. Die Fotos bleiben auf diesem Gerät.",
+  "NSPhotoLibraryAddUsageDescription": "Scribbit speichert Zeichnungen nur dann in Fotos, wenn ein Erwachsener das möchte."
+}
