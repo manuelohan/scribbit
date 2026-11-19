@@ -60,3 +60,8 @@ Timestamped log, newest last.
 - `<Mascot />` is a frame rig: idle breathing (scaleY 1.00 ↔ 1.02, 3 s, from the feet), blink every 4–7 s (120 ms frame swap), ear twitch at most every 15 s, event gestures one at a time (wave on home, point at each new lesson step, think while a photo is processed, jump on "It's alive!" and when dancing starts), frozen while the child draws on screen, pose swaps only under Reduce Motion. It sits in side rails, bubbles or footers and never over the canvas.
 - Splash uses the waving bunny on sun yellow; the icon is direction A.
 - Landscape screenshots were blocked by the simulator refusing to rotate in this session; portrait en/de verified (`QA/M6/`). Landscape is re-checked in M11.
+
+## 2026-11-20 03:30 · M7 Content II (Vehicles, Monsters, Space, Ocean) + theme art
+- 40 more lessons, authored by four parallel theme agents and validated by `tools/lessons/check.ts`; contact sheets reviewed by eye (`QA/lessons/{vehicles,monsters,space,ocean}-contact-sheet.png`). All read clearly step by step; no further rework needed. Substitution: seahorse → pufferfish.
+- Free lessons: Little Car, School Bus, One-Eye Blob, Little Horns, Rocket, Little Alien, Little Fish, Octopus.
+- Theme card art for all six themes (pencil line art keyed onto the theme colour), 12 universal stickers, mascot poses (M6) and store screenshot backgrounds from Vertex. The 60 lesson stickers are being generated from each lesson's own finished line drawing (committed when done).
