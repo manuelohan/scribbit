@@ -1,0 +1,6 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: grownups-entry
+- waitForAnimationToEnd
+- takeScreenshot: build/maestro-gate

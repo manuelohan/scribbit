@@ -16,3 +16,12 @@ One line per decision: date, decision, reason.
 - 2026-11-19 · The paywall says "all lessons + every new one", not "All 120 lessons" · the mockup number is wrong for v1 (60 lessons).
 - 2026-11-19 · In-app English uses US spelling ("Color it"); the mockups' "Colour it" moves to the en-GB store copy only · §1 language rule.
 - 2026-11-19 · Cross-promo hook: `src/features/grownups/crossPromo.ts` holds a `{ appId, fallbackUrl }` table keyed by app; Tiny Tints can add the mirror entry (`Scribbit`, app id TBD in `HUMAN_TODO.md`) behind its own gate in a later update.
+- 2026-11-19 · Icon: direction A candidate 1 (more headroom under the iOS mask); candidate 2 kept in `assets/_candidates/`.
+- 2026-11-20 · Grown-ups gate is the random-addition gate (answer 10–18, 0–9 keypad, shake and regenerate, no lockout) on every iOS version · iOS 26 has no public parental-gate API an app can present, and Face ID/passcode would let a child who knows the passcode through; Apple 1.3 accepts an arithmetic gate. The gate opens a 10-minute grown-ups session (`src/features/gate/session.ts`).
+- 2026-11-20 · M1 "coded comps" are the real screens, built per milestone and screenshotted in `QA/<milestone>/` · avoids throwaway comp code; static data stands in until each feature lands.
+- 2026-11-20 · Japanese maps each UI weight one step lighter in Noto Sans JP (900→900, 800→700, 700→500), runs 10% smaller with 12% more line height · kana at Nunito sizes read crowded.
+- 2026-11-20 · Fitted text (`Txt fit`) drops its lineHeight · iOS shrinks `adjustsFontSizeToFit` text far below `minimumFontScale` when a lineHeight is set.
+- 2026-11-20 · The home mascot waves from the footer (tablets only), never over the hero or cards · §7 "never covers the canvas" and the hero button.
+- 2026-11-20 · "Today's drawing" rotates daily through the 12 free lessons, starting with the Sleepy Fox on 2026-11-19 · always playable without the gate.
+- 2026-11-20 · QA navigation: `tools/sim.sh` launches the dev client with `--initialUrl` and an optional dev-only `qaRoute` (NSUserDefaults); Maestro drives taps · `simctl openurl` triggers an untappable "Open in Scribbit?" prompt. OpenJDK 17 installed with Homebrew for Maestro.
+- 2026-11-20 · Lessons authored by six parallel theme agents (one file each in `tools/lessons/themes/`), validated with `tools/lessons/check.ts`, then built together; substitutions: ocean seahorse → pufferfish (read as a bird after two passes).

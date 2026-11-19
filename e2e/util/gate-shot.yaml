@@ -1,0 +1,13 @@
+appId: click.flyme.scribbit
+---
+- launchApp:
+    stopApp: true
+    arguments:
+      initialUrl: http://127.0.0.1:8081
+- extendedWaitUntil:
+    visible:
+      id: grownups-entry
+    timeout: 30000
+- tapOn:
+    id: grownups-entry
+- waitForAnimationToEnd

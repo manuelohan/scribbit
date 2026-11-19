@@ -12,3 +12,14 @@ Timestamped log, newest last.
 - Scripts: `lessons`, `art`, `voice`, `typecheck`, `lint`, `test`, `e2e`, `screenshots`, `build:dev`, `build:preview`, `precheck` (+ Makefile). `tools/sim.sh` boots, installs, launches in a language and screenshots.
 - Lesson tooling ready for M2/M3: zod schema, geometry checks, `tools/lessons/{build,render,check}.ts`.
 - Checks: expo-doctor 18/18, tsc clean, ESLint clean, Jest green. Dev client built with Xcode 26.6 and launched on iPad (A16) en and iPhone 16 Pro ja. Screenshots in `QA/M0/`.
+
+## 2026-11-20 00:45 · M1 Design system
+- `design/tokens.json` → `src/design/tokens.ts` (generated, `npm run tokens`): spec palette plus lagoon for Ocean, soft tints per theme, radii 20/28/36, spacing, touch sizes (88 child / 56 grown-up), type scale, warm paper-lift shadows.
+- `useTypography()` picks Nunito 700/800/900 or Noto Sans JP 500/700/900 per language and scales per device class; `useLayout()` gives tablet/landscape/scale/gutter.
+- `motion.ts` with the three springs, durations, stroke-duration formula, staggered enter with a Reduce Motion fade, haptics. `MOTION.md` written.
+- Signature element: hand-drawn pencil outlines (`src/design/pencil.ts`) on sheets, buttons, cards and speech bubbles. 30 Skia stroke icons.
+- Primitives: Txt (fit, Japanese line breaking), PressableScale (0.94 squash + haptic), BigButton, RoundButton, Pill, Sheet, SpeechBubble, ProgressDots (ink fill).
+- i18n: en/de/ja UI strings (keys and placeholders tested to match), lesson strings generated per language.
+- Screens: Home (today's drawing with light sweep, 6 theme cards, sketchbook/stickers, grown-ups), theme lesson grid (difficulty pencils, soft padlock wobble, Ask-a-grown-up bar), grown-ups gate modal.
+- Content in parallel: all 60 lessons authored and passing (see M3/M7 for review). Art agent producing mascot, theme cards and stickers through Vertex.
+- Checks: tsc, ESLint, Jest (379 tests) green. Screenshots in `QA/M1/` (iPad portrait + landscape en, theme ja, gate en, iPhone home ja).

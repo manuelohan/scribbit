@@ -18,7 +18,8 @@
     "build:dev": "bash tools/build-sim.sh",
     "build:preview": "eas build --profile preview --platform ios",
     "precheck": "tsx tools/precheck.ts",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "tokens": "tsx tools/gen-tokens.ts"
   },
   "dependencies": {
     "@expo-google-fonts/noto-sans-jp": "^0.4.4",
