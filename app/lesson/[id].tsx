@@ -46,7 +46,10 @@ export default function LessonScreen() {
     if (sayKey) say([sayKey], i18n.language);
   }, [sayKey, i18n.language]);
   useEffect(() => {
-    speak();
+    // The lesson opens with its name ("Sleepy Fox!"), then the first step.
+    if (step === 0 && lesson && sayKey) say([lesson.titleKey, sayKey], i18n.language);
+    else speak();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [speak]);
   useEffect(() => () => stop(), []);
 
