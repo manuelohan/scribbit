@@ -22,3 +22,5 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 - [ ] Create the Google Play listing (`click.flyme.scribbit`), Families programme, target audience 5–8, Teacher Approved notes in `STORE_CHECKLIST.md`.
 - [ ] Create the 7 managed products with the same ids.
 - [ ] Sandbox-test real StoreKit on a device (sandbox Apple Account): buy a pack, buy Everything, Ask to Buy with a child account in a Family Sharing group, restore on a second device, and a refund/revocation via App Store Connect's sandbox tools. Local Xcode runs use `ios/Products.storekit` automatically.
+- [ ] Measure on real hardware: cold start < 1.8 s on an iPhone 12, step reveal ≥ 60 fps, lift < 1.5 s on an A14 iPad (Xcode Instruments, Release build).
+- [ ] Android smoke test: install Android Studio (SDK 35, an API 35 emulator), then `npx expo run:android`. The Android `paper-lift` module is a stub, so photos fall back to "Draw it on screen instead"; on-screen drawing, lessons, colouring and purchases are shared code. A Kotlin port of `PaperLiftCore.swift` is the follow-up before a Play release.

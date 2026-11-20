@@ -1,0 +1,45 @@
+# Two bad photos → "Draw it on screen instead" → the lesson replays in on-screen mode.
+# Prep: tools/e2e-prep.sh ipad success, then replace qa-photo.jpg with a blank page (tools/e2e.sh does this)
+appId: click.flyme.scribbit
+---
+- runFlow: _launch.yaml
+- tapOn:
+    id: theme-animals
+- tapOn:
+    id: lesson-animals-happy-cat
+- tapOn:
+    id: mode-paper
+- repeat:
+    times: 4
+    commands:
+      - tapOn:
+          id: step-next
+- runFlow:
+    when:
+      visible:
+        id: gate-key-1
+    commands:
+      - tapOn:
+          id: gate-key-1
+      - tapOn:
+          id: gate-key-3
+- tapOn:
+    id: shutter
+- extendedWaitUntil:
+    visible: "Let's try that photo again!"
+    timeout: 20000
+- tapOn:
+    id: shutter
+- extendedWaitUntil:
+    visible:
+      id: draw-on-screen
+    timeout: 20000
+- tapOn:
+    id: draw-on-screen
+- extendedWaitUntil:
+    visible:
+      id: undo
+    optional: true
+    timeout: 3000
+- assertVisible:
+    id: mode-screen

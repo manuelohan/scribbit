@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test": "jest",
-    "e2e": "maestro test e2e/flows",
+    "e2e": "bash tools/e2e.sh",
     "screenshots": "bash tools/screenshots.sh",
     "build:dev": "bash tools/build-sim.sh",
     "build:preview": "eas build --profile preview --platform ios",

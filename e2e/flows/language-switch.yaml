@@ -1,0 +1,19 @@
+# A grown-up switches the language; the child area follows immediately.
+appId: click.flyme.scribbit
+---
+- runFlow: _launch.yaml
+- tapOn:
+    id: grownups-entry
+- tapOn:
+    id: gate-key-1
+- tapOn:
+    id: gate-key-3
+- tapOn:
+    id: lang-de
+- assertVisible: "Für Erwachsene"
+- tapOn:
+    id: lang-ja
+- assertVisible: "保護者の方へ"
+- tapOn:
+    id: grownups-done
+- assertVisible: "どうぶつ"

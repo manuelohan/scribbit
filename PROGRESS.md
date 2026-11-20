@@ -82,3 +82,11 @@ Timestamped log, newest last.
 - German: buttons auto-shrink (`fit`), body text gets soft hyphens in words of 12+ letters (`hyphenateDe`), because React Native has no iOS hyphenation.
 - Dates use `Intl.DateTimeFormat` in the active language (certificate); prices are StoreKit's localised display prices.
 - Screenshots: `QA/M10/ipad-theme-ja.png`, `QA/M10/ipad-home-de.png`.
+
+## 2026-11-20 04:05 · M11 QA
+- Maestro (`npm run e2e` → `tools/e2e.sh`, fresh install per flow): first run → lesson → snap → alive → colour → sketchbook with sticker; snap fallback (two bad photos → "Draw it on screen instead" → on-screen mode); locked lesson → gate → purchase → unlock; Ask to Buy pending stays locked; restore on a fresh install; language switch en → de → ja from the grown-ups area. **6/6 pass** on the iPad (A16) simulator.
+- Reduce Motion: the first-run flow passes with Reduce Motion on; strokes appear with a fade and no pencil tip (`QA/M11/ipad-reduce-motion-step.mp4`); dances become a gentle pulse; the mascot only swaps poses; paywall and grown-ups use fades everywhere.
+- Accessibility: every control has a localised label (en/de/ja), selected states on toggles, tools and swatches, progress dots expose a progressbar value, the mascot is an image with a name; grown-ups text follows Dynamic Type (`scalable`).
+- Performance: Release simulator build cold start ≈ 1.5 s to a fully drawn home screen (`tools/coldstart.sh`, 3 runs, polling overhead removed). Japanese fonts subset from 17 MB to 0.96 MB (`tools/fonts/subset.py`, coverage enforced by `npm run store:check`). Stroke reveal, drawing, mesh rig and confetti run on the UI thread (Reanimated worklets + Skia); the photo lift runs in 50–150 ms on an M-series Mac at `-O` (pod forced to `-O` in Debug too).
+- `npm run store:check` (`tools/precheck.ts`): placeholder wording, em dashes, locale completeness, theme art, lesson stickers, narration coverage, Japanese glyph coverage, banned SDKs, Info.plist purposes, AdSupport/ATT/IDFA in the built binary.
+- Android: no Android SDK or emulator on this machine; see HUMAN_TODO.
