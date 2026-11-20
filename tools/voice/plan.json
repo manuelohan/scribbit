@@ -1,0 +1,46 @@
+[
+ {
+  "id": "ja-dinosaurs-parasaurolophus",
+  "lang": "ja",
+  "keys": [
+   "lesson.dinosaurs-parasaurolophus",
+   "step.dinosaurs-parasaurolophus.1",
+   "step.dinosaurs-parasaurolophus.2",
+   "step.dinosaurs-parasaurolophus.3",
+   "step.dinosaurs-parasaurolophus.4",
+   "step.dinosaurs-parasaurolophus.5",
+   "step.dinosaurs-parasaurolophus.6",
+   "step.dinosaurs-parasaurolophus.7",
+   "step.dinosaurs-parasaurolophus.8"
+  ],
+  "voice": "Sulafat",
+  "text": "ラッパのパラサウルス ... たまごみたいなおおきなからだ！ ... くびとまるいあたまをかこう ... ラッパみたいなながいトサカ！ ... め、はな、にっこりくちをかこう ... おおきなつよいあしをふたつ！ ... まえにちいさなてをふたつ ... ながくてふといしっぽ！ ... せなかにまるいもようをかこう"
+ },
+ {
+  "id": "ja-solo-step.monsters-friendly-dragon.2",
+  "lang": "ja",
+  "keys": [
+   "step.monsters-friendly-dragon.2"
+  ],
+  "voice": "Sulafat",
+  "text": "よこにちいさなつのをふたつ！"
+ },
+ {
+  "id": "de-solo-step.vehicles-little-car.2",
+  "lang": "de",
+  "keys": [
+   "step.vehicles-little-car.2"
+  ],
+  "voice": "Sulafat",
+  "text": "Unten kommen zwei runde Räder dran, wie zwei Lächeln!"
+ },
+ {
+  "id": "ja-solo-lesson.ocean-pufferfish",
+  "lang": "ja",
+  "keys": [
+   "lesson.ocean-pufferfish"
+  ],
+  "voice": "Sulafat",
+  "text": "ぷくぷくフグ"
+ }
+]

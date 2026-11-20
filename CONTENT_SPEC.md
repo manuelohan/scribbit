@@ -41,4 +41,13 @@ Every sound and its licence is listed here when added.
 
 | File | Source | Licence |
 |---|---|---|
-| (filled in M5/M8) | | |
+| `assets/content/audio/sfx/pop.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/pencil.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/shutter.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/confetti.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/fill.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/stamp.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/page.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/happy.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/sfx/tap.m4a` | synthesised in tools/voice/sfx.py, original, FlyMe Studio | Original work, FlyMe Studio |
+| `assets/content/audio/music/dance.m4a` | generated with Vertex Lyria 2, original (looped and normalised in tools/voice/music.py) | Original, generated for FlyMe Studio |

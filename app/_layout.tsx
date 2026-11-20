@@ -10,6 +10,7 @@ import { colors } from '@/design/tokens';
 import { FONT_FILES } from '@/design/typography';
 import { useQaRoute } from '@/features/qa/useQaRoute';
 import { initI18n } from '@/i18n';
+import { preloadSfx } from '@/audio/sfx';
 import { syncOnLaunch } from '@/store/iap';
 import { useApp } from '@/store/useApp';
 
@@ -31,6 +32,7 @@ export default function RootLayout() {
     SplashScreen.hideAsync().catch(() => {});
     // Mirror StoreKit's current entitlements (refunds, revocations, Ask to Buy approvals).
     syncOnLaunch();
+    preloadSfx();
   }, [ready]);
   useQaRoute(ready);
 

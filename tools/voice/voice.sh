@@ -1,0 +1,3 @@
+#!/bin/sh
+# Wrapper: tools/voice/voice.sh plan|ingest|status ...
+cd "$(dirname "$0")/../.." && exec uv run -q --with numpy --with pykakasi tools/voice/voice.py "$@"
