@@ -26,3 +26,13 @@ export function qaPhoto(): string | null {
     return null;
   }
 }
+
+/** Dev-only: Documents/qa-colour pre-colours the drawing so store screenshots are reproducible. */
+export function qaColour(): boolean {
+  if (!__DEV__) return false;
+  try {
+    return new File(Paths.document, 'qa-colour').exists;
+  } catch {
+    return false;
+  }
+}

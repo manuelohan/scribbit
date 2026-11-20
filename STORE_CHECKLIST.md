@@ -38,3 +38,14 @@ The app always shows live StoreKit prices; these are only the suggested tiers.
 - [ ] Learning value: fine motor skills, shape vocabulary, following sequenced instructions, real-paper drawing.
 - [ ] Ease of use: no reading needed to progress; 88 pt child targets; grown-ups gate for everything commercial.
 - [ ] Monetisation is clear and parent-facing: one-time packs, no subscriptions, no manipulative prompts to children.
+
+## Privacy Nutrition Label (App Store Connect → App Privacy)
+- "Do you or your third-party partners collect data from this app?" → **No** → label shows **Data Not Collected**.
+- Privacy policy URL: host `store/PRIVACY.md` (e.g. flyme.click/scribbit/privacy). The same text is bundled in the app (Grown-ups → Privacy) and readable offline.
+- `NSPrivacyTracking` false, no tracking domains, no collected data types (privacy manifest in `app.config.ts`).
+
+## Age rating answers
+All "None"; Kids Category, age band 6–8; result 4+.
+
+## Pre-submission run
+`npm run check && npm run e2e && npm run store:check` must all pass.

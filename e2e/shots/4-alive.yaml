@@ -1,0 +1,16 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
+- extendedWaitUntil:
+    visible:
+      id: shutter
+    timeout: 15000
+- tapOn:
+    id: shutter
+- extendedWaitUntil:
+    visible:
+      id: alive-save
+    timeout: 25000

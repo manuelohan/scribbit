@@ -1,0 +1,6 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next

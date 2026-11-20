@@ -1,0 +1,22 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: alive-save
+- extendedWaitUntil:
+    visible:
+      id: sketchbook-home
+    timeout: 20000
+- tapOn:
+    id: sketchbook-home
+- tapOn:
+    id: grownups-entry
+- tapOn:
+    id: gate-key-1
+- tapOn:
+    id: gate-key-3
+- tapOn:
+    id: grownups-unlock
+- extendedWaitUntil:
+    visible:
+      id: buy-click.flyme.scribbit.everything
+    timeout: 15000

@@ -1,6 +1,7 @@
 import { File, Paths } from 'expo-file-system';
 
 import { EVERYTHING_PRODUCT_ID, THEMES } from '../content/themes';
+import i18n from '../i18n';
 import { useEntitlements } from './entitlements';
 import type { StoreAdapter } from './iap';
 
@@ -29,9 +30,12 @@ export function mockStore(): StoreAdapter | null {
     async connect() {},
     async products() {
       await wait(300);
+      // Suggested tiers per storefront, so QA screenshots show plausible local prices.
+      const lang = i18n.language ?? 'en';
+      const [pack, all] = lang.startsWith('ja') ? ['¥450', '¥1,500'] : lang.startsWith('de') ? ['2,99 €', '9,99 €'] : ['$2.99', '$9.99'];
       return [
-        ...THEMES.map((t) => ({ id: t.productId, displayPrice: '£2.49', title: `${t.id} pack` })),
-        { id: EVERYTHING_PRODUCT_ID, displayPrice: '£9.99', title: 'Everything' },
+        ...THEMES.map((t) => ({ id: t.productId, displayPrice: pack, title: `${t.id} pack` })),
+        { id: EVERYTHING_PRODUCT_ID, displayPrice: all, title: 'Everything' },
       ];
     },
     async buy(id) {

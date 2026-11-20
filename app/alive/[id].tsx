@@ -20,7 +20,7 @@ import { colors, space } from '@/design/tokens';
 import { alignAnchors, eyeRadius } from '@/engine/alive/align';
 import { Confetti } from '@/engine/alive/Confetti';
 import { paletteImage, type PlacedSticker } from '@/engine/alive/FigureLayers';
-import { liftPhoto } from '@/engine/alive/lift';
+import { liftPhoto, qaColour } from '@/engine/alive/lift';
 import type { Motion, RigInput } from '@/engine/alive/rig';
 import { AliveStage, type StageMode } from '@/features/alive/AliveStage';
 import { inkSnapshot, loadSkImage, savePicture, snapshotFigure } from '@/features/alive/compose';
@@ -172,6 +172,11 @@ export default function AliveScreen() {
     motion.value = 'still';
   };
   const goDance = () => {
+    // Dev-only: colour the drawing first so store screenshots are reproducible.
+    if (qaColour() && session.lift && edits.strokes.length === 0 && Object.keys(edits.fills).length === 0) {
+      const kid = ['#FF9F45', '#FF9F45', '#FFC93C', '#F7C98B', '#FF6B57', '#A98BFF', '#4FB3FF', '#6CBF4E', '#C2416B', '#5ED3A0'];
+      for (let r = 1; r <= Math.min(10, session.lift.regionCount); r++) edits.fill(r, kid[r - 1]!);
+    }
     setMode('alive');
     setDancing(true);
     motion.value = reduce ? 'pulse' : motionJs;

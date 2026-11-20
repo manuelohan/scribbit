@@ -1,0 +1,4 @@
+appId: click.flyme.scribbit
+---
+- runFlow: ../flows/_launch.yaml
+- waitForAnimationToEnd

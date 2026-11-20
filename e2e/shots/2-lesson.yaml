@@ -1,0 +1,24 @@
+appId: click.flyme.scribbit
+---
+- scrollUntilVisible:
+    element:
+      id: theme-animals
+    direction: DOWN
+    visibilityPercentage: 100
+    optional: true
+- tapOn:
+    id: theme-animals
+- scrollUntilVisible:
+    element:
+      id: lesson-animals-sleepy-fox
+    direction: DOWN
+    visibilityPercentage: 100
+    optional: true
+- tapOn:
+    id: lesson-animals-sleepy-fox
+- tapOn:
+    id: mode-paper
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next
