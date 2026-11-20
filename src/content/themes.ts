@@ -3,8 +3,9 @@ import { themeColors, type ColorName } from '../design/tokens';
 export type ThemeDef = {
   id: string;
   nameKey: string;
-  card: ColorName;
-  soft: ColorName;
+  /** World tile colour (v2 tokens). */
+  tile: ColorName;
+  accent: ColorName;
   /** Non-consumable that unlocks this theme. */
   productId: string;
   art: number;
@@ -25,8 +26,8 @@ export const THEMES: ThemeDef[] = [
   id,
   art,
   nameKey: `theme.${id}`,
-  card: themeColors[id as keyof typeof themeColors].card,
-  soft: themeColors[id as keyof typeof themeColors].soft,
+  tile: themeColors[id as keyof typeof themeColors].tile,
+  accent: themeColors[id as keyof typeof themeColors].accent,
   productId: `click.flyme.scribbit.pack.${id}`,
 }));
 

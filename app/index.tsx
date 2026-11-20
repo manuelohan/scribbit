@@ -1,101 +1,90 @@
 import { router } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { todaysLesson } from '@/content/catalogue';
+import { lessonsForTheme, todaysLesson } from '@/content/catalogue';
 import { THEMES } from '@/content/themes';
-import { Icon } from '@/design/icons';
 import { useLayout } from '@/design/layout';
-import { Pill, Txt } from '@/design/primitives';
-import { colors, space, touch } from '@/design/tokens';
-import { ThemeCard } from '@/features/home/ThemeCard';
-import { TodayCard } from '@/features/home/TodayCard';
-import { Mascot } from '@/features/mascot/Mascot';
+import { ScreenBackground } from '@/design/paper';
+import { Txt } from '@/design/primitives';
+import { Challenges } from '@/features/home/Challenges';
+import { Hero } from '@/features/home/Hero';
+import { HomeHeader } from '@/features/home/HomeHeader';
+import { TabBar, tabBarSpace } from '@/features/home/TabBar';
+import { WorldTile } from '@/features/home/WorldTile';
+import { isUnlocked, useEntitlements } from '@/store/entitlements';
+import { useApp } from '@/store/useApp';
 
 export default function Home() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const L = useLayout();
   const today = todaysLesson();
+  const owned = useEntitlements((s) => s.owned);
+  const completed = useApp((s) => s.completed);
+  const refreshChallenges = useApp((s) => s.refreshChallenges);
+  useEffect(() => refreshChallenges(), [refreshChallenges]);
 
-  const gutter = L.gutter;
-  const innerW = L.width - gutter * 2 - insets.left - insets.right;
-  const gap = L.isTablet ? space.lg : space.md;
-
-  // Layout: landscape tablet = hero left + 3×2 grid right; portrait = hero on top; phone = 2 columns.
-  const landscape = L.isTablet && L.isLandscape;
+  // Content stays one centred column (the 820 pt reference) even on a landscape iPad.
+  const maxW = L.isTablet ? L.s(820) - L.gutter * 2 : L.width;
+  const innerW = Math.min(maxW, L.width - insets.left - insets.right - L.gutter * 2);
   const cols = L.isTablet ? 3 : 2;
-  const heroW = landscape ? innerW * 0.36 : innerW;
-  const gridW = landscape ? innerW - heroW - gap * 1.5 : innerW;
-  const cardW = (gridW - gap * (cols - 1)) / cols;
-  const headerH = touch.child;
-  const footerH = touch.child + space.md;
-  const availH = L.height - insets.top - insets.bottom - headerH - footerH - space.lg * 2;
-  const heroH = landscape ? availH : L.isTablet ? Math.min(340, availH * 0.38) : 430;
-  const cardH = landscape
-    ? (availH - gap) / 2
-    : L.isTablet
-      ? Math.min(cardW * 1.15, (availH - heroH - gap * 2) / 2)
-      : cardW * 1.12;
+  const gap = L.isTablet ? L.s(18) : 12;
+  const tileW = (innerW - gap * (cols - 1)) / cols;
+  const tileH = L.isTablet ? L.s(172) : Math.round(tileW * 0.92);
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top + space.sm, paddingLeft: insets.left + gutter, paddingRight: insets.right + gutter }]}>
-      <View style={[styles.header, { height: headerH }]}>
-        <View style={styles.brand}>
-          <Txt variant="title">{t('app.name')}</Txt>
-          <Icon name="pencil" size={34 * L.scale} color="sun" strokeWidth={4.6} />
-        </View>
-        <Pill
-          label={t('home.grownups')}
-          icon={<Icon name="lock" size={24} />}
-          minHeight={touch.grownup}
-          onPress={() => router.push('/gate?next=grownups')}
-          testID="grownups-entry"
-        />
-      </View>
-
+    <View style={styles.screen}>
+      <ScreenBackground name="home" />
       <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={[styles.body, { flexDirection: landscape ? 'row' : 'column', gap }]}
-        scrollEnabled={!L.isTablet}
+        contentContainerStyle={{
+          paddingTop: insets.top + (L.isTablet ? L.s(12) : 8),
+          paddingBottom: tabBarSpace(L.isTablet, L.s, insets.bottom) + (L.isTablet ? L.s(20) : 16),
+          paddingHorizontal: L.gutter,
+          alignItems: 'center',
+        }}
         showsVerticalScrollIndicator={false}
       >
-        <TodayCard
-          lesson={today}
-          width={heroW}
-          height={heroH}
-          horizontal={!landscape && L.isTablet}
-          onPress={() => router.push(`/lesson/${today.id}`)}
-        />
-        <View style={[styles.grid, { width: gridW, gap }]}>
-          {THEMES.map((theme, i) => (
-            <ThemeCard key={theme.id} theme={theme} index={i} width={cardW} height={cardH} onPress={() => router.push(`/theme/${theme.id}`)} />
-          ))}
+        <View style={{ width: innerW }}>
+          <HomeHeader />
+          <View style={{ height: L.isTablet ? L.s(24) : 34 }} />
+          <Hero lesson={today} onPress={() => router.push(`/lesson/${today.id}`)} />
+
+          <Txt variant="heading" style={{ marginTop: L.isTablet ? L.s(28) : 26, marginBottom: L.isTablet ? L.s(14) : 12, marginLeft: 4 }}>
+            {t('home.pickWorld')}
+          </Txt>
+          <View style={[styles.grid, { gap }]}>
+            {THEMES.map((theme, i) => {
+              const lessons = lessonsForTheme(theme.id);
+              // A world counts as locked once its free drawings are all done and the rest wait for a grown-up.
+              const locked = lessons.every((l) => !isUnlocked(l, owned) || completed.includes(l.id)) && lessons.some((l) => !isUnlocked(l, owned));
+              return (
+                <WorldTile
+                  key={theme.id}
+                  theme={theme}
+                  index={i}
+                  count={lessons.length}
+                  width={tileW}
+                  height={tileH}
+                  locked={locked}
+                  onPress={() => router.push(`/theme/${theme.id}`)}
+                />
+              );
+            })}
+          </View>
+
+          <View style={{ height: L.isTablet ? L.s(26) : 26 }} />
+          <Challenges />
         </View>
       </ScrollView>
-
-      <View style={[styles.footer, { height: footerH, marginBottom: insets.bottom + space.sm }]}>
-        <Pill label={t('home.sketchbook')} icon={<Icon name="book" size={32} color="coral" />} onPress={() => router.push('/sketchbook')} testID="sketchbook-entry" />
-        {/* The bunny waves from the footer, never over the cards or the hero button. */}
-        {L.isTablet && (
-          <View style={styles.mascot} pointerEvents="none">
-            <Mascot pose="wave" size={footerH} />
-          </View>
-        )}
-        <Pill label={t('home.stickers')} icon={<Icon name="sticker" size={32} color="lilac" />} onPress={() => router.push('/stickers')} testID="stickers-entry" />
-      </View>
+      <TabBar active="home" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.cream },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  body: { paddingVertical: space.lg, alignItems: 'flex-start' },
+  screen: { flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  mascot: { alignSelf: 'flex-end', marginBottom: -space.sm },
-  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: space.md, backgroundColor: colors.cream },
 });
