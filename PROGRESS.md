@@ -75,3 +75,10 @@ Timestamped log, newest last.
 - Grown-ups area: Unlock, Restore, Sounds, Dance music, Language (en/de/ja), Camera (status, allow, open Settings), sketchbook Save to Photos (add-only), Print, Share as PDF, certificates per finished theme, Privacy, About, "More from FlyMe Studio" with the Tiny Tints card (`SKStoreProductViewController` for app id 6817941941 via `paper-lift`, URL fallback).
 - Certificate: finishing a theme's 10th lesson shows "Print my certificate" in the sketchbook → gate → certificate screen (name field, A4 landscape print) with the Tiny Tints card.
 - E2E (Maestro, dev-only mock store and fixed gate question via QA files): `e2e/flows/purchase-unlock.yaml`, `ask-to-buy.yaml`, `restore.yaml` all pass on the iPad simulator. Screenshots in `QA/M9/`.
+
+## 2026-11-20 03:40 · M10 i18n polish
+- Every UI string exists in en, de and ja with matching keys and placeholders (tested); no em dashes, lorem or "coming soon" (tested).
+- Japanese line breaking: Japanese copy is written with spaces between words (分かち書き); `keepJaPhrases` joins the characters inside each short phrase so lines only break at those spaces, never mid-word or before a lone kana. Lesson titles without a space get one at the hiragana→katakana word boundary at build time («まんまる フクロウ»). `lineBreakStrategyIOS: 'standard'` for Japanese.
+- German: buttons auto-shrink (`fit`), body text gets soft hyphens in words of 12+ letters (`hyphenateDe`), because React Native has no iOS hyphenation.
+- Dates use `Intl.DateTimeFormat` in the active language (certificate); prices are StoreKit's localised display prices.
+- Screenshots: `QA/M10/ipad-theme-ja.png`, `QA/M10/ipad-home-de.png`.

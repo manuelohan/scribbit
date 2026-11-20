@@ -59,6 +59,15 @@ export function toLessons(src: ThemeSource): Lesson[] {
   });
 }
 
+/**
+ * Kids' Japanese separates words with spaces (分かち書き). Titles written without one get a space
+ * where a hiragana modifier meets a katakana noun: 「まんまるフクロウ」→「まんまる フクロウ」.
+ */
+export function spaceJaTitle(t: string): string {
+  if (/\s/.test(t)) return t;
+  return t.replace(/([\u3041-\u309F])([\u30A0-\u30FF])/, '$1 $2');
+}
+
 function main() {
   const themes = loadThemes(process.argv.slice(2));
   const strings: Record<Lang, Record<string, string>> = { en: {}, de: {}, ja: {} };
@@ -76,7 +85,7 @@ function main() {
       entries.push({ theme: src.theme, id: lesson.id, file: `../../assets/content/lessons/${src.theme}/${lesson.id}.json` });
       const source = [...src.lessons].sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level])[i]!;
       for (const lang of LANGS) {
-        strings[lang][lesson.titleKey] = source.title[lang];
+        strings[lang][lesson.titleKey] = lang === 'ja' ? spaceJaTitle(source.title[lang]) : source.title[lang];
         source.steps.forEach((s, n) => {
           strings[lang][`step.${lesson.id}.${n + 1}`] = s.say[lang];
         });

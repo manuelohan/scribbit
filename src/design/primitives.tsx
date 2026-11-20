@@ -12,6 +12,7 @@ import { useLayout } from './layout';
 import { PRESS_SCALE, softTap, springs } from './motion';
 import { pencilBubble, pencilRect } from './pencil';
 import { colors, radii, shadows, space, touch, type ColorName, type TypeVariant } from './tokens';
+import { shapeText } from '../i18n/shape';
 import { useTypography } from './typography';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -33,7 +34,9 @@ type TxtProps = {
 };
 
 export function Txt({ children, variant = 'body', color = 'ink', align, style, numberOfLines, fit, scalable = false, testID }: TxtProps) {
-  const { text, isJapanese } = useTypography();
+  const { text, isJapanese, lang } = useTypography();
+  // Plain strings get language-aware line breaking (ja phrases, de soft hyphens outside buttons).
+  const content = typeof children === 'string' ? shapeText(children, lang, { hyphenate: !fit }) : children;
   return (
     <Text
       testID={testID}
@@ -48,7 +51,7 @@ export function Txt({ children, variant = 'body', color = 'ink', align, style, n
       // iOS shrinks fitted text far below minimumFontScale when a lineHeight is set.
       style={[text(variant), fit && { lineHeight: undefined }, { color: colors[color], textAlign: align }, style]}
     >
-      {children}
+      {content}
     </Text>
   );
 }
