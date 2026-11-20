@@ -4,7 +4,7 @@ import React from 'react';
 import { Image as RNImage } from 'react-native';
 
 import { colors } from '../../design/tokens';
-import { INK_WIDTH, inkPaths, type InkStroke } from '../../engine/draw/ink';
+import { inkPath, TOOL_WIDTH, type InkStroke, type InkStyle } from '../../engine/draw/ink';
 import { FigureLayers, type FillUniforms, type PlacedSticker, type ToolStroke } from '../../engine/alive/FigureLayers';
 
 const imageCache = new Map<string, Promise<SkImage | null>>();
@@ -60,7 +60,7 @@ export async function savePicture(
   const oy = Math.round(side / 2 - (box.y + box.height / 2));
   const img = await drawAsImage(
     <Group>
-      <Rect x={0} y={0} width={w} height={h} color={colors.paperWarm} />
+      <Rect x={0} y={0} width={w} height={h} color={colors.paper} />
       <Group transform={[{ translateX: ox }, { translateY: oy }]}>
         <FigureLayers width={f.width} height={f.height} lines={f.lines} regions={f.regions} palette={f.palette}
           uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} cutout />
@@ -82,12 +82,22 @@ export async function savePicture(
   return { pictureUri: picture.uri, linesUri: lines.uri, regionsUri: regions.uri };
 }
 
-/** On-screen ink as a clean image the lift pipeline can read (flat mode, no paper detection). */
-export async function inkSnapshot(strokes: InkStroke[]): Promise<string> {
+/**
+ * On-screen ink as a clean image the lift pipeline can read (flat mode, no paper detection).
+ * Every line is dark whatever its colour (the lift reads lines, the child colours them next);
+ * eraser strokes are white.
+ */
+export async function inkSnapshot(strokes: InkStroke[], styles: InkStyle[] = []): Promise<string> {
   const img = await drawAsImage(
     <Group>
       <Rect x={0} y={0} width={1000} height={1000} color="#FFFFFF" />
-      <Path path={inkPaths(strokes)} style="stroke" strokeWidth={INK_WIDTH} strokeCap="round" strokeJoin="round" color={colors.ink} />
+      {strokes.map((s, i) => {
+        const st = styles[i];
+        const eraser = st?.tool === 'eraser';
+        return (
+          <Path key={i} path={inkPath(s)} style="stroke" strokeWidth={eraser ? TOOL_WIDTH.eraser : 11} strokeCap="round" strokeJoin="round" color={eraser ? '#FFFFFF' : colors.cocoa} />
+        );
+      })}
     </Group>,
     { width: 1000, height: 1000 },
   );

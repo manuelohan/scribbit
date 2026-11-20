@@ -33,3 +33,15 @@ export function inkPaths(strokes: InkStroke[]): SkPath {
 
 /** Ink line width in viewBox units: a soft pencil. */
 export const INK_WIDTH = 11;
+
+export type InkTool = 'pencil' | 'crayon' | 'brush' | 'eraser';
+/** Tool and colour of one on-screen stroke (stored beside its points). */
+export type InkStyle = { tool: InkTool; color: string };
+
+/** Line width per tool, in viewBox units. */
+export const TOOL_WIDTH: Record<InkTool, number> = { pencil: 11, crayon: 20, brush: 30, eraser: 38 };
+
+/** The four pencil colours on the lesson screen: graphite, coral, sky, mint. */
+export const PENCIL_COLOURS = ['#4A3F35', '#FF7A59', '#6EC3F5', '#5CC8A8'] as const;
+
+export const DEFAULT_STYLE: InkStyle = { tool: 'pencil', color: PENCIL_COLOURS[0] };

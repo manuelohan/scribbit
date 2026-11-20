@@ -1,22 +1,22 @@
 import {
-  Canvas, DashPathEffect, Group, Path, RoundedRect, Skia, type SkPath,
+  Canvas, Circle, DashPathEffect, Fill, FractalNoise, Group, Path, Skia, Text, useFont, type SkPath,
 } from '@shopify/react-native-skia';
 import React, { useEffect, useMemo } from 'react';
 import {
-  cancelAnimation, Easing, interpolateColor, runOnJS, useDerivedValue, useReducedMotion,
-  useSharedValue, withDelay, withSequence, withTiming,
+  cancelAnimation, Easing, runOnJS, useDerivedValue, useReducedMotion,
+  useSharedValue, withDelay, withRepeat, withSequence, withTiming,
 } from 'react-native-reanimated';
 
 import type { Lesson } from '../../content/schema';
 import { durations, strokeDuration } from '../../design/motion';
+import { pencilStrokes } from '../../design/pencil';
 import { colors } from '../../design/tokens';
-import { combined } from '../paths';
 import { strokeData } from './strokeData';
 
-const GREY_W = 10;
-const NEW_W = 14;
+/** Graphite line width in viewBox units (the lesson drawing is 1000 × 1000). */
+const PENCIL_W = 11;
 
-// A small yellow pencil, tip at (0,0), body up and to the right.
+// A small yellow pencil, tip at (0,0), body up and to the right: rides the guide while it appears.
 const PENCIL_BODY = Skia.Path.MakeFromSVGString('M 6 -14 L 54 -78 L 74 -63 L 26 1 Z')!;
 const PENCIL_WOOD = Skia.Path.MakeFromSVGString('M 0 0 L 6 -14 L 26 1 Z')!;
 const PENCIL_LEAD = Skia.Path.MakeFromSVGString('M 0 0 L 2.4 -5.6 L 10.4 0.4 Z')!;
@@ -33,35 +33,51 @@ type Props = {
   onRevealDone?: () => void;
 };
 
+/** Graphite with pencil grain: the noise layer knocks speckles out of the line only. */
+export function PencilLines({ path, opacity = 1 }: { path: SkPath; opacity?: number | ReturnType<typeof useDerivedValue<number>> }) {
+  return (
+    <Group layer opacity={opacity}>
+      <Path path={path} color={colors.graphite} />
+      <Fill blendMode="dstOut" opacity={0.32}>
+        <FractalNoise freqX={0.55} freqY={0.55} octaves={3} />
+      </Fill>
+    </Group>
+  );
+}
+
 /**
- * The lesson canvas: earlier steps in pencil grey, the new step drawing itself in coral
- * with a pencil tip riding the line and a dotted arrow showing the direction.
+ * The lesson canvas: earlier steps in textured graphite pencil; the new step as a coral dotted
+ * guide (dash 1/20, width 10, round caps) with a numbered start dot and a small direction arrow.
+ * The guide draws itself in (`StrokeReveal`), then pulses gently. Reduce Motion: fades only.
  */
 export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = false, onRevealDone }: Props) {
   const reduce = useReducedMotion();
-  const settled = useMemo(() => combined(lesson.steps.slice(0, Math.max(0, step - 1)).flatMap((s) => s.strokes)), [lesson, step]);
-  const previous = useMemo(() => combined(step > 0 ? lesson.steps[step - 1]!.strokes : []), [lesson, step]);
+  const font = useFont(require('../../../assets/fonts/Fredoka_600SemiBold.ttf'), 24);
+  const scale = size / 1000;
+  const settled = useMemo(() => pencilStrokes(lesson.steps.slice(0, Math.max(0, step - 1)).flatMap((s) => s.strokes), PENCIL_W, 3), [lesson, step]);
+  const previous = useMemo(() => pencilStrokes(step > 0 ? lesson.steps[step - 1]!.strokes : [], PENCIL_W, 5 + step), [lesson, step]);
   const data = useMemo(() => (lesson.steps[step]?.strokes ?? []).map(strokeData), [lesson, step]);
 
   const progress = useSharedValue(0); // 0..data.length
-  const settle = useSharedValue(1); // coral → grey for the previous step
+  const settle = useSharedValue(1); // the previous step's pencil line fades in
   const arrowOpacity = useSharedValue(0);
-  const fadeIn = useSharedValue(1);
+  const guideOpacity = useSharedValue(1);
 
   useEffect(() => {
     const speed = replayToken > 0 ? durations.replaySpeed : 1;
     cancelAnimation(progress);
+    cancelAnimation(guideOpacity);
     const done = () => onRevealDone?.();
     if (reduce) {
       progress.value = data.length;
-      fadeIn.value = 0;
-      fadeIn.value = withTiming(1, { duration: 300 }, (f) => f && runOnJS(done)());
-      arrowOpacity.value = withSequence(withTiming(1, { duration: 0 }), withDelay(1000, withTiming(0, { duration: 400 })));
+      guideOpacity.value = 0;
+      guideOpacity.value = withTiming(1, { duration: 300 }, (f) => f && runOnJS(done)());
+      arrowOpacity.value = withTiming(1, { duration: 300 });
       settle.value = 1;
       return;
     }
-    fadeIn.value = 1;
     progress.value = 0;
+    guideOpacity.value = 1;
     settle.value = replayToken > 0 ? 1 : 0;
     settle.value = withTiming(1, { duration: durations.settle });
     const steps = data.map((s, i) =>
@@ -69,13 +85,14 @@ export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = fals
     );
     progress.value = withDelay(250, withSequence(...(steps.length ? steps : [withTiming(0, { duration: 1 })])));
     const total = data.reduce((a, s) => a + strokeDuration(s.length, speed), 0) + 250;
-    arrowOpacity.value = withSequence(withTiming(1, { duration: 200 }), withDelay(total, withTiming(0, { duration: 600 })));
+    arrowOpacity.value = withSequence(withTiming(0, { duration: 0 }), withDelay(total, withTiming(1, { duration: 300 })));
+    // After the reveal the guide breathes gently, so the eye keeps finding it.
+    guideOpacity.value = withDelay(total + 300, withRepeat(withTiming(0.55, { duration: 1100, easing: Easing.inOut(Easing.sin) }), -1, true));
     const timer = setTimeout(done, total + 100);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, step, replayToken, reduce, data]);
 
-  const prevColor = useDerivedValue(() => interpolateColor(settle.value, [0, 1], [colors.coral, colors.pencil]));
   const ends = [0, 1, 2].map((i) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useDerivedValue(() => Math.min(1, Math.max(0, progress.value - i))),
@@ -102,30 +119,51 @@ export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = fals
     return p;
   }, [data]);
 
-  const scale = size / 1000;
-  const base = faint ? 0.28 : 1;
+  // Guide geometry is specified in screen points (dash 1/20, width 10) and converted to viewBox units.
+  const unit = 1 / scale;
+  // Start dots shrink on short strokes (eyes, noses) so they never hide the line; tiny ones lose the number.
+  const starts = data.map((s) => {
+    const px = s.length * scale;
+    const r = Math.max(6, Math.min(17, px / 7));
+    return { x: s.samples[0]!, y: s.samples[1]!, r: r * unit, numbered: r >= 12, shown: px >= 50 };
+  });
+  const showArrow = (data[0]?.length ?? 0) * scale > 140;
+  const base = faint ? 0.3 : 1;
+
   return (
     <Canvas style={{ width: size, height: size }} pointerEvents="none">
-      <RoundedRect x={0} y={0} width={size} height={size} r={0} color="transparent" />
       <Group transform={[{ scale }]} opacity={base}>
-        <Path path={settled} style="stroke" strokeWidth={GREY_W} strokeCap="round" strokeJoin="round" color={colors.pencil} />
-        <Path path={previous} style="stroke" strokeWidth={GREY_W} strokeCap="round" strokeJoin="round" color={prevColor} />
-        <Group opacity={fadeIn}>
+        <PencilLines path={settled} />
+        <PencilLines path={previous} opacity={settle} />
+        <Group opacity={guideOpacity}>
           {data.map((s, i) => (
-            <Path key={`${step}-${i}`} path={s.path} style="stroke" strokeWidth={NEW_W} strokeCap="round" strokeJoin="round" color={colors.coral} start={0} end={ends[i]!} />
+            <Path key={`${step}-${i}`} path={s.path} style="stroke" strokeWidth={10 * unit} strokeCap="round" color={colors.coral} start={0} end={ends[i]!}>
+              <DashPathEffect intervals={[1 * unit, 20 * unit]} />
+            </Path>
           ))}
         </Group>
-        <Group opacity={arrowOpacity}>
-          <Path path={arrowPath} style="stroke" strokeWidth={6} strokeCap="round" strokeJoin="round" color={colors.inkSoft}>
-            <DashPathEffect intervals={[4, 16]} />
-          </Path>
+        <Group opacity={showArrow ? arrowOpacity : 0}>
+          <Path path={arrowPath} style="stroke" strokeWidth={5 * unit} strokeCap="round" strokeJoin="round" color={colors.coral} opacity={0.9} />
         </Group>
+        {starts.map((p, i) => p.shown && (
+          <Group key={`dot-${step}-${i}`}>
+            <Circle cx={p.x} cy={p.y} r={p.r + 3 * unit} color={colors.white} />
+            <Circle cx={p.x} cy={p.y} r={p.r} color={colors.coral} />
+            {font && p.numbered && (
+              <Group transform={[{ translateX: p.x }, { translateY: p.y }, { scale: unit }]}>
+                <Text font={font} text={String(i + 1)} x={-font.measureText(String(i + 1)).width / 2} y={8.5} color={colors.white} />
+              </Group>
+            )}
+          </Group>
+        ))}
         <Group transform={tip} opacity={tipOpacity}>
-          <Path path={PENCIL_BODY} color={colors.sun} />
-          <Path path={PENCIL_WOOD} color="#F3D3A6" />
-          <Path path={PENCIL_LEAD} color={colors.ink} />
-          <Path path={PENCIL_ERASER} color={colors.coral} />
-          <Path path={PENCIL_BODY} style="stroke" strokeWidth={3} color={colors.ink} opacity={0.7} strokeJoin="round" />
+          <Group transform={[{ scale: unit * 0.7 }]}>
+            <Path path={PENCIL_BODY} color={colors.honey} />
+            <Path path={PENCIL_WOOD} color="#F3D3A6" />
+            <Path path={PENCIL_LEAD} color={colors.graphite} />
+            <Path path={PENCIL_ERASER} color={colors.pink} />
+            <Path path={PENCIL_BODY} style="stroke" strokeWidth={3} color={colors.cocoa} opacity={0.6} strokeJoin="round" />
+          </Group>
         </Group>
       </Group>
     </Canvas>

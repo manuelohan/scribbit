@@ -4,26 +4,45 @@ import { Gesture, GestureDetector, PointerType } from 'react-native-gesture-hand
 import { runOnJS, useDerivedValue, useSharedValue } from 'react-native-reanimated';
 
 import { colors } from '../../design/tokens';
-import { INK_WIDTH, inkPath, inkPaths, type InkStroke } from './ink';
+import { DEFAULT_STYLE, inkPath, TOOL_WIDTH, type InkStroke, type InkStyle } from './ink';
 
 type Props = {
   size: number;
   strokes: InkStroke[];
-  onStroke: (s: InkStroke) => void;
+  styles: InkStyle[];
+  /** Tool and colour for the next stroke. */
+  style: InkStyle;
+  onStroke: (s: InkStroke, style: InkStyle) => void;
   onDrawingChange?: (drawing: boolean) => void;
 };
 
+function StrokePath({ path, style }: { path: ReturnType<typeof Skia.Path.Make> | ReturnType<typeof useDerivedValue<ReturnType<typeof Skia.Path.Make>>>; style: InkStyle }) {
+  const eraser = style.tool === 'eraser';
+  return (
+    <Path
+      path={path}
+      style="stroke"
+      strokeWidth={TOOL_WIDTH[style.tool]}
+      strokeCap="round"
+      strokeJoin="round"
+      color={eraser ? colors.paper : style.color}
+      opacity={style.tool === 'crayon' ? 0.9 : style.tool === 'brush' ? 0.85 : 0.95}
+    />
+  );
+}
+
 /**
- * Finger or Apple Pencil drawing. Points are collected and drawn on the UI thread, so the
- * JS thread stays idle mid-stroke. Palm rejection: once a pencil touches, fingers are ignored.
+ * Finger or Apple Pencil drawing with pencil, crayon, brush and eraser. Points are collected and
+ * drawn on the UI thread, so the JS thread stays idle mid-stroke. Palm rejection: once a pencil
+ * touches, fingers are ignored. The eraser paints paper colour (it is white in the lift snapshot).
  */
-export function DrawingPad({ size, strokes, onStroke, onDrawingChange }: Props) {
+export function DrawingPad({ size, strokes, styles, style, onStroke, onDrawingChange }: Props) {
   const points = useSharedValue<number[]>([]);
   const stylusSeen = useSharedValue(false);
   const active = useSharedValue(false);
   const k = 1000 / size;
 
-  const committed = useMemo(() => inkPaths(strokes), [strokes]);
+  const committed = useMemo(() => strokes.map((s) => inkPath(s)), [strokes]);
   const live = useDerivedValue(() => inkPath(points.value, Skia.Path.Make()));
 
   const pan = Gesture.Pan()
@@ -57,7 +76,7 @@ export function DrawingPad({ size, strokes, onStroke, onDrawingChange }: Props) 
       active.value = false;
       const done = points.value;
       points.value = [];
-      if (done.length >= 2) runOnJS(onStroke)(done);
+      if (done.length >= 2) runOnJS(onStroke)(done, style);
       if (onDrawingChange) runOnJS(onDrawingChange)(false);
     });
 
@@ -65,8 +84,10 @@ export function DrawingPad({ size, strokes, onStroke, onDrawingChange }: Props) 
     <GestureDetector gesture={pan}>
       <Canvas style={{ width: size, height: size }}>
         <Group transform={[{ scale: size / 1000 }]}>
-          <Path path={committed} style="stroke" strokeWidth={INK_WIDTH} strokeCap="round" strokeJoin="round" color={colors.ink} opacity={0.88} />
-          <Path path={live} style="stroke" strokeWidth={INK_WIDTH} strokeCap="round" strokeJoin="round" color={colors.ink} opacity={0.88} />
+          {committed.map((p, i) => (
+            <StrokePath key={i} path={p} style={styles[i] ?? DEFAULT_STYLE} />
+          ))}
+          <StrokePath path={live} style={style} />
         </Group>
       </Canvas>
     </GestureDetector>
