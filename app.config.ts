@@ -19,7 +19,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   splash: {
     image: './assets/brand/splash-bunny.png',
     resizeMode: 'contain',
-    backgroundColor: '#FFC93C',
+    backgroundColor: '#FFC94D',
   },
   ios: {
     bundleIdentifier: 'click.flyme.scribbit',
@@ -71,7 +71,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     edgeToEdgeEnabled: true,
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: '#FFC93C',
+      backgroundColor: '#6EC3F5',
     },
     permissions: ['android.permission.CAMERA'],
     blockedPermissions: [
@@ -115,7 +115,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     [
       'expo-splash-screen',
-      { image: './assets/brand/splash-bunny.png', imageWidth: 220, backgroundColor: '#FFC93C' },
+      { image: './assets/brand/splash-bunny.png', imageWidth: 280, backgroundColor: '#FFC94D' },
     ],
     [
       'expo-build-properties',

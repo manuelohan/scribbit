@@ -16,7 +16,7 @@ import { PENCIL_COLOURS, type InkTool } from '../../engine/draw/ink';
 export type TrayTool = 'paper' | InkTool;
 
 const ITEMS: { id: TrayTool; art: ArtName; label: string; testID: string }[] = [
-  { id: 'paper', art: 'camera', label: 'lesson.onPaper', testID: 'mode-paper' },
+  { id: 'paper', art: 'paper', label: 'lesson.onPaper', testID: 'mode-paper' },
   { id: 'pencil', art: 'pencil', label: 'tool.pencil', testID: 'mode-screen' },
   { id: 'crayon', art: 'crayon', label: 'tool.crayon', testID: 'tool-crayon' },
   { id: 'brush', art: 'brush', label: 'tool.brush', testID: 'tool-brush' },

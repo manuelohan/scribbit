@@ -34,7 +34,7 @@ export function Challenges() {
               <Card radius={26} style={styles.card} accessible accessibilityLabel={c.done ? t('challenges.doneA11y', { label }) : t('challenges.a11y', { label, n: c.progress, of: c.target })}>
                 <Art name={c.art} size={L.isTablet ? L.s(58) : 52} />
                 <View style={{ flex: 1, minWidth: 0 }}>
-                  <Txt variant="label" numberOfLines={2} style={{ lineHeight: 21 }}>{label}</Txt>
+                  <Txt variant="label" style={{ lineHeight: 21 }}>{label}</Txt>
                   <Bar value={c.done ? 1 : c.progress / c.target} height={10} style={{ marginTop: 8 }} />
                 </View>
                 {c.done ? (

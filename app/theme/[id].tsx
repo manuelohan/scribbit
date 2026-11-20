@@ -43,7 +43,7 @@ export default function ThemeScreen() {
   const gapY = L.isTablet ? L.s(28) : 22;
   const cardW = (innerW - gapX * (cols - 1)) / cols;
   const cardH = L.isTablet ? L.s(226) : Math.round(cardW * 1.22);
-  const barH = L.isTablet ? L.s(130) : 104;
+  const barH = L.isTablet ? L.s(130) : 112;
   const barSpace = barH + (L.isTablet ? L.s(28) : 12) + insets.bottom;
 
   const askMode = asking || !next;
@@ -53,7 +53,7 @@ export default function ThemeScreen() {
         <Mascot pose={askMode && next === undefined && drawn === lessons.length ? 'cheer' : 'think'} size={L.isTablet ? L.s(176) : 124} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Txt variant={L.isTablet ? 'heading' : 'subheading'} numberOfLines={2} style={L.isTablet ? { fontSize: L.s(26), lineHeight: L.s(30) } : { fontSize: 19, lineHeight: 23 }}>
+        <Txt variant={L.isTablet ? 'heading' : 'subheading'} numberOfLines={3} style={L.isTablet ? { fontSize: L.s(26), lineHeight: L.s(30) } : { fontSize: 17, lineHeight: 21 }}>
           {asking || !next
             ? drawn === lessons.length ? t('world.allDone') : t('world.askLine', { theme: t(theme.nameKey) })
             : t('world.nextLine', { title: t(next.titleKey) })}

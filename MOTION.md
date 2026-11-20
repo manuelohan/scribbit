@@ -59,3 +59,27 @@ All motion lives in `src/design/motion.ts`. Every animation reads `useReducedMot
 - Never moves while the child draws on screen (`mascot.freeze()` on touch start, released 1.5 s after the last stroke).
 - Never overlaps the canvas rect (layout places it in the side rail; on iPhone it shrinks to a 72 pt badge).
 - Reduce Motion: no breathing, blink or twitch; events swap the pose image only.
+
+## UI v2 (2026-11-20)
+v2 keeps the springs above (damping 14–20, all settle in 200–420 ms) and adds:
+
+| Where | Motion | Spec | Reduce Motion |
+|---|---|---|---|
+| Buttons, chips, round buttons | Press sinks the face onto its hard shadow | translateY 0 → 5 pt, `tap` spring | opacity 0.75 |
+| Grids (worlds, lessons, stickers, challenges) | Rise and fade in | `useEnter`, 40 ms stagger, max 8 | fade 220 ms |
+| Lesson tool tray | Selected tool lifts and tilts | translateY −14 pt, rotate −8°, scale 1.2, `card` spring | 150 ms timing |
+| Colour dots (Alive palette) | Scale pop on pick | 1 → 1.22 → 1.08, `tap` springs | 120 ms timing |
+| Lesson guide | Draws in, then breathes | trim 0 → 1 (stroke timings above), then opacity 1 ↔ 0.55, 1.1 s per half | 300 ms fade, no breathing |
+| Previous step | Settles into graphite pencil | opacity 0 → 1, 300 ms | instant |
+| Step dots | Current dot grows | 14 → 22 pt, `card` spring, 5 pt halo | instant |
+| Mascot | Idle breath and bob; entrance from below | scale 1 → 1.02 over 3.2 s with a 1.2% bob; rises 35% of its height on a spring (damping 14) | still; pose swaps only |
+| Mascot cheer | One hop per event | −10% of height, `tap` then `card` | none |
+| Alive stage | Sparkles twinkle, motion arcs swing with the move | 1.2 s cycle (100 bpm beat pair), arcs ±0.12 rad (±0.22 for Wave) | still |
+| Alive moves | Dance / Wave / Jump / Spin | rig bounce / sway / jump (crouch, leap, squash over 2 beats) / spin | gentle 2-beat pulse |
+| Drawing complete | Sunburst | 20 rays, one turn per 60 s, linear | no rotation |
+| Drawing complete | Stars land one by one | spring (damping 14, stiffness 180) at 350 / 600 / 850 ms, drop 60 pt, scale 0.4 → 1 | fade 220 ms |
+| Drawing complete | Level bar fills | from the old value, spring (damping 18, stiffness 90) | 220 ms timing |
+| Drawing complete | New sticker flips in | rotateY 90° → 0 at 1.3 s, spring (damping 15) | fade |
+| Confetti | Burst on Drawing complete | 1200 ms, 44 particles | none |
+
+Heavy decoration (sunburst, sparkles, arcs, dot paper, pencil grain, confetti) is drawn in Skia on the UI thread; nothing animates layout on the JS thread.

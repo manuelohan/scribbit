@@ -32,3 +32,12 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 - [ ] Mirror the Tiny Tints cross-promo in Tiny Tints' grown-ups area once Scribbit has an App Store id (`src/features/grownups/crossPromo.ts` shows the shape).
 - [ ] Listen to three narration clips the automatic check could not confirm: ja `lesson.ocean-pufferfish` (ぷくぷくフグ), ja `step.monsters-friendly-dragon.2`, en `lesson.dinosaurs-pterodactyl` ("Flappy Ptero"). Regenerate with `tools/voice/voice.sh` if needed.
 - [ ] Run `eas init` (links the project to the `manuelohan` EAS account; it was not run automatically because it creates a project on the account), then `eas build --profile preview --platform ios`. The preview profile is internal distribution, so register test devices first (`eas device:create`) or use `--profile production` for TestFlight.
+
+## UI v2 (branch `ui-v2`)
+- [ ] **BLOCKING for merge** Look at `QA/ui-v2/*-ref-vs-app.png`, `QA/ui-v2/SCORES.md` and `QA/ui-v2/i18n/`, then approve merging `ui-v2` into `main` (rule 25: no user-facing UI change lands unseen).
+- [ ] Approve the new Vertex art: hi-res bunny poses and blink frames, hi-res tools and worlds, the paper-pad tool (`design/v2/assets/gen/compare-*.png`), the app icon (candidate c; a and b are in `assets/_candidates/icon-v2/`) and the splash.
+- [ ] Device check on a real iPad 9th gen and an iPhone: Lesson and Alive at 60 fps (Xcode Instruments, Release build), pencil texture and dot paper sharp at @2x/@3x, the tool tray reachable with small hands.
+- [ ] German and Japanese review of the new strings (world names, "Today's stickers" challenges, level names, Drawing complete, sticker names) in `src/i18n/locales/de.json` and `ja.json`.
+- [ ] Optional: the new UI lines (level names, challenges, Drawing complete) have no narration clips yet; the lesson and alive narration is unchanged.
+- [ ] After approval: TestFlight upload of the v2 build (new icon and splash need a native build: `npm run build:dev` for simulators, `eas build` for devices).
+

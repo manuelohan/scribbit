@@ -24,14 +24,21 @@ const FRAMES: Record<MascotPose, number> = {
   draw: require('../../../assets/content/art/mascot/draw.png'),
 };
 
+/** Same pose with the eyes closed, pixel-aligned with the open-eye frame (alpha IoU 1.0). */
+const BLINK: Partial<Record<MascotPose, number>> = {
+  wave: require('../../../assets/content/art/mascot/wave-blink.png'),
+  point: require('../../../assets/content/art/mascot/point-blink.png'),
+  pencil: require('../../../assets/content/art/mascot/pencil-blink.png'),
+};
+
 /** Width / height of each pose PNG. */
 const ASPECT: Record<MascotPose, number> = {
-  wave: 249 / 367, pencil: 282 / 367, point: 292 / 369, think: 187 / 371, cheer: 243 / 371, draw: 271 / 386,
+  wave: 603 / 900, pencil: 686 / 900, point: 709 / 900, think: 440 / 900, cheer: 582 / 900, draw: 627 / 900,
 };
 
 /**
  * Scribbit the bunny: one pose per screen, never boxed. Idle: breathes (scale 1 → 1.02 over 3.2 s)
- * with a tiny bob. Entrance: springs up from below. `cheer` hops once per `eventKey`. Still while
+ * with a tiny bob and blinks every ~4 s (wave, point, pencil). Entrance: springs up from below. `cheer` hops once per `eventKey`. Still while
  * the child draws (`frozen`). Reduce Motion: no breathing, bob, entrance or hop; the pose only swaps.
  */
 export function Mascot({ pose = 'wave', size = 200, frozen = false, eventKey = 0, entrance = true, style }: {
@@ -48,6 +55,7 @@ export function Mascot({ pose = 'wave', size = 200, frozen = false, eventKey = 0
   const reduce = useReducedMotion();
   const p: MascotPose = (LEGACY as Record<string, MascotPose>)[pose] ?? (pose as MascotPose);
   const [shown, setShown] = useState<MascotPose>(p);
+  const [blink, setBlink] = useState(false);
   const breathe = useSharedValue(1);
   const bob = useSharedValue(0);
   const rise = useSharedValue(entrance && !reduce ? size * 0.35 : 0);
@@ -68,6 +76,26 @@ export function Mascot({ pose = 'wave', size = 200, frozen = false, eventKey = 0
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p, eventKey]);
+
+  // Blink every 3.5–5.5 s for 120 ms. Both frames stay mounted; only opacity flips, so no flicker.
+  useEffect(() => {
+    if (reduce || frozen || !BLINK[shown]) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      timer = setTimeout(() => {
+        setBlink(true);
+        timer = setTimeout(() => {
+          setBlink(false);
+          next();
+        }, 120);
+      }, 3500 + Math.random() * 2000);
+    };
+    next();
+    return () => {
+      clearTimeout(timer);
+      setBlink(false);
+    };
+  }, [reduce, frozen, shown]);
 
   useEffect(() => {
     if (reduce || frozen) {
@@ -102,7 +130,10 @@ export function Mascot({ pose = 'wave', size = 200, frozen = false, eventKey = 0
       accessibilityLabel={t('a11y.mascot')}
     >
       <Animated.View style={[{ width: w, height: size }, anim]}>
-        <Image source={FRAMES[shown]} style={{ width: w, height: size }} contentFit="contain" contentPosition="bottom" transition={0} />
+        <Image source={FRAMES[shown]} style={{ width: w, height: size, opacity: blink ? 0 : 1 }} contentFit="contain" contentPosition="bottom" transition={0} />
+        {BLINK[shown] ? (
+          <Image source={BLINK[shown]} style={{ position: 'absolute', width: w, height: size, opacity: blink ? 1 : 0 }} contentFit="contain" contentPosition="bottom" transition={0} />
+        ) : null}
       </Animated.View>
     </View>
   );

@@ -77,6 +77,7 @@ export default function Complete() {
   const stars = useApp((s) => s.stars);
   const lesson = lessonById(entry?.lessonId ?? '');
   const [confetti, setConfetti] = useState(0);
+  const reduce = useReducedMotion();
 
   const gained = Number(gainedParam ?? 0) || 0;
   const total = totalStars(stars);
@@ -85,7 +86,7 @@ export default function Complete() {
   const barFrom = before.level === now.level ? before.inLevel / before.of : 0;
 
   useEffect(() => {
-    setConfetti(1);
+    if (!reduce) setConfetti(1);
     sfx('happy');
     say(sticker ? ['mascot.great', 'stickers.new'] : ['mascot.great'], i18n.language);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -112,7 +113,7 @@ export default function Complete() {
     <View style={styles.screen}>
       <Sunburst width={L.width} height={L.height} centerY={y(560)} />
 
-      <Animated.View entering={ZoomIn.springify().damping(12)} style={[styles.center, { top: y(46) }]}>
+      <Animated.View entering={reduce ? undefined : ZoomIn.springify().damping(12)} style={[styles.center, { top: y(46) }]}>
         <Txt
           variant="display"
           color="white"

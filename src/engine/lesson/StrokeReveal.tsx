@@ -125,7 +125,7 @@ export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = fals
   const starts = data.map((s) => {
     const px = s.length * scale;
     const r = Math.max(6, Math.min(17, px / 7));
-    return { x: s.samples[0]!, y: s.samples[1]!, r: r * unit, numbered: r >= 12, shown: px >= 50 };
+    return { x: s.samples[0]!, y: s.samples[1]!, r: r * unit, numbered: r >= 12, shown: px >= 120 };
   });
   const showArrow = (data[0]?.length ?? 0) * scale > 140;
   const base = faint ? 0.3 : 1;

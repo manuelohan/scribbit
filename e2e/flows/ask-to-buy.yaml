@@ -5,6 +5,10 @@ appId: click.flyme.scribbit
 - runFlow: _launch.yaml
 - tapOn:
     id: grownups-entry
+- extendedWaitUntil:
+    visible:
+      id: gate-key-1
+    timeout: 10000
 - tapOn:
     id: gate-key-1
 - tapOn:
@@ -26,6 +30,12 @@ appId: click.flyme.scribbit
     id: grownups-done
 - tapOn:
     id: theme-ocean
+- scrollUntilVisible:
+    element:
+      id: lesson-ocean-crab
+    direction: DOWN
+    visibilityPercentage: 100
+    optional: true
 - tapOn:
     id: lesson-ocean-crab
 - assertNotVisible:

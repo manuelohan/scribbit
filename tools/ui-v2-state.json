@@ -1,0 +1,14 @@
+{
+  "childName": "Mia",
+  "drawMode": "screen",
+  "completed": ["animals-happy-cat", "dinosaurs-hatchling", "dinosaurs-t-rex", "vehicles-little-car", "vehicles-school-bus", "monsters-one-eye-blob", "monsters-horn-monster", "space-rocket", "space-little-alien", "ocean-little-fish", "ocean-octopus"],
+  "stars": {
+    "animals-happy-cat": 3, "animals-sleepy-fox": 2, "dinosaurs-hatchling": 3, "dinosaurs-t-rex": 3,
+    "vehicles-little-car": 3, "vehicles-school-bus": 3, "monsters-one-eye-blob": 3, "monsters-horn-monster": 3,
+    "space-rocket": 3, "space-little-alien": 3, "ocean-little-fish": 3, "ocean-octopus": 3
+  },
+  "colours": ["#FF7A59", "#FFC23D", "#5CC8A8"],
+  "saves": 1,
+  "savesByTheme": { "animals": 1 },
+  "challenge": { "set": 0, "base": { "colours": 0, "saves": 0, "savesByTheme": {} }, "done": ["theme-animals"], "finishedOn": null }
+}

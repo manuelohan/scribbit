@@ -103,3 +103,13 @@ Timestamped log, newest last.
 - `store/REVIEW_NOTES.md` (each differentiator in under 30 s, the gate explained), `store/PRIVACY.md` (Data Not Collected), privacy label and age rating answers in `STORE_CHECKLIST.md`, `RELEASE_NOTES.md`, `store/Products.storekit`.
 - `npm run store:check` passes (content, locales, stickers, narration, Japanese glyphs, dependencies, purpose strings, no AdSupport/ATT/IDFA in the Release binary).
 - EAS: logged in as `manuelohan`; `eas init` and the preview build were not run (they create a project and signing assets on the account), see HUMAN_TODO.
+
+## 2026-11-20 14:30 · UI v2 (branch `ui-v2`, not merged)
+- U0: approved design in `design/v2/`, before snapshots in `QA/ui-v2/before/`.
+- U1: new tokens (honey, coral, cocoa, world tiles, gradients), Fredoka 600 + Nunito, clay surfaces (hard underlay + soft blur), the pill button that sinks into its shadow, round buttons, chips, progress bar, dot paper in Skia, 3D art registry, 24-grid chrome icons.
+- U2: the 3D bunny (six poses, hi-res, breathing, bob, spring entrance, blink frames for wave/point/pencil), 3D world art, hi-res 3D tools, a new paper-pad tool, coloured-pencil goal art for all 60 lessons (`assets/content/lessons/<theme>/<id>.goal.png`, `src/content/goalRegistry.ts`).
+- U3: Home (header with name, level and stars, hero, world grid, "Today's stickers", tab bar) and World (dot-paper lesson cards with goal art and stars, Next ring, locked state, bottom bar). New rewards model: stars per lesson, levels, no-rush sticker challenges (`src/features/rewards`, store v2 with migration, unit tests).
+- U4: Lesson step: graphite pencil lines (variable width, taper, grain), coral dotted guide with start dots and arrow, goal card, bunny line, pencil colours, 3D tool tray (paper / pencil / crayon / brush / eraser), "I did it!".
+- U5: Alive + colour in one screen (move chips, palette card, Skia sparkles and arcs, tilted paper sheet, new `jump` move and `brush` tool) and the new Drawing complete screen (sunburst, landing stars, polaroid, reward card).
+- U6: Snap, Sketchbook, Stickers, Gate, Grown-ups (child's name field), Paywall (6 worlds in 3D, one coral buy button), Certificate (goal art) in the v2 look; de/ja checked on iPad and iPhone (`QA/ui-v2/i18n/`).
+- U7: side-by-side QA (`tools/ui-v2-shots.sh`, `QA/ui-v2/*-ref-vs-app.png`, `QA/ui-v2/SCORES.md`: every screen ≥ 8 on every axis); new 3D app icon (candidate c) and 3D splash.

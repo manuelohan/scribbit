@@ -8,6 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { colors } from '@/design/tokens';
 import { FONT_FILES } from '@/design/typography';
+import { FpsProbe } from '@/features/qa/FpsProbe';
 import { useQaRoute } from '@/features/qa/useQaRoute';
 import { initI18n } from '@/i18n';
 import { preloadSfx } from '@/audio/sfx';
@@ -42,6 +43,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.cream }}>
         <StatusBar style="dark" />
+        {__DEV__ && <FpsProbe />}
         <Stack
           screenOptions={{
             headerShown: false,
