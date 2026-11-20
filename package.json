@@ -23,6 +23,7 @@
     "store:check": "tsx tools/precheck.ts"
   },
   "dependencies": {
+    "@expo-google-fonts/fredoka": "^0.4.1",
     "@expo-google-fonts/noto-sans-jp": "^0.4.4",
     "@expo-google-fonts/nunito": "^0.4.2",
     "@shopify/react-native-skia": "2.2.12",
