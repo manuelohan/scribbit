@@ -30,3 +30,5 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 - [ ] Paste `store/metadata/<locale>/*.txt` into App Store Connect for en-US, en-GB, en-AU, en-CA, de-DE and ja-JP, and `store/REVIEW_NOTES.md` into App Review Information → Notes.
 - [ ] Host `store/PRIVACY.md` at a public URL (e.g. flyme.click/scribbit/privacy) and set it as the Privacy Policy URL; set the support URL.
 - [ ] Mirror the Tiny Tints cross-promo in Tiny Tints' grown-ups area once Scribbit has an App Store id (`src/features/grownups/crossPromo.ts` shows the shape).
+- [ ] Listen to three narration clips the automatic check could not confirm: ja `lesson.ocean-pufferfish` (ぷくぷくフグ), ja `step.monsters-friendly-dragon.2`, en `lesson.dinosaurs-pterodactyl` ("Flappy Ptero"). Regenerate with `tools/voice/voice.sh` if needed.
+- [ ] Run `eas init` (links the project to the `manuelohan` EAS account; it was not run automatically because it creates a project on the account), then `eas build --profile preview --platform ios`. The preview profile is internal distribution, so register test devices first (`eas device:create`) or use `--profile production` for TestFlight.

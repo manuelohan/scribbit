@@ -90,3 +90,16 @@ Timestamped log, newest last.
 - Performance: Release simulator build cold start ≈ 1.5 s to a fully drawn home screen (`tools/coldstart.sh`, 3 runs, polling overhead removed). Japanese fonts subset from 17 MB to 0.96 MB (`tools/fonts/subset.py`, coverage enforced by `npm run store:check`). Stroke reveal, drawing, mesh rig and confetti run on the UI thread (Reanimated worklets + Skia); the photo lift runs in 50–150 ms on an M-series Mac at `-O` (pod forced to `-O` in Debug too).
 - `npm run store:check` (`tools/precheck.ts`): placeholder wording, em dashes, locale completeness, theme art, lesson stickers, narration coverage, Japanese glyph coverage, banned SDKs, Info.plist purposes, AdSupport/ATT/IDFA in the built binary.
 - Android: no Android SDK or emulator on this machine; see HUMAN_TODO.
+
+## 2026-11-20 06:40 · M8 Voice
+- 1,275 narration clips (425 per language: 336 step lines, 60 lesson titles, 29 child-area UI and mascot lines) in en-US, de-DE and ja-JP, one warm narrator voice (Gemini TTS "Sulafat") via the Vertex-Audio MCP. Batched per lesson, split on silence, every clip re-transcribed locally with whisper.cpp and matched to its line; 87 lines regenerated alone and 22 lessons re-batched. `tools/voice/audio_qa.py` passes: every key in every language, −16.7 to −15.4 LUFS, true peak ≤ −1.1 dBTP, 0.77–7.22 s.
+- Nine synthesised sound effects (−20 LUFS, < 1.2 s) and a 100 bpm, 8-bar dance loop (Vertex Lyria 2), licences in `CONTENT_SPEC.md`.
+- `src/audio/clips.ts` and `sfxFiles.ts` generated once; effects preloaded at start-up; lessons open by saying the drawing's name; Jest checks clip coverage for every lesson line and the spoken UI lines.
+
+## 2026-11-20 06:45 · M12 Store
+- Metadata in `store/metadata/` for en-US, en-GB, en-AU, en-CA (UK spelling), de-DE and ja-JP: name, subtitle, keywords (≤ 100), description (with "12 free lessons · one-time purchases · no ads · no accounts · photos stay on your device · works offline"), promotional text, release notes; written natively, no em dashes.
+- Screenshots: 36 composed images in `store/screenshots/<locale>/{ipad13,iphone69}/` (iPad 13" 2064×2752, iPhone 6.9" 1320×2868; en-US, de-DE, ja-JP) in the spec order: lesson step with narration, drawing on real paper, "It's alive!", colour and dance, home, grown-ups/paywall. Captured from the real app with `tools/screenshots.sh` (Maestro) and captioned by `tools/screenshots/compose.py`.
+- App preview: `store/preview/en-US-ipad13.mp4` (23.4 s, 1200×1600, 30 fps, H.264 + AAC): steps drawing themselves → real paper → 3-2-1 snap → it's alive → colour and dance, with the dance loop.
+- `store/REVIEW_NOTES.md` (each differentiator in under 30 s, the gate explained), `store/PRIVACY.md` (Data Not Collected), privacy label and age rating answers in `STORE_CHECKLIST.md`, `RELEASE_NOTES.md`, `store/Products.storekit`.
+- `npm run store:check` passes (content, locales, stickers, narration, Japanese glyphs, dependencies, purpose strings, no AdSupport/ATT/IDFA in the Release binary).
+- EAS: logged in as `manuelohan`; `eas init` and the preview build were not run (they create a project and signing assets on the account), see HUMAN_TODO.

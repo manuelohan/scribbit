@@ -14,22 +14,22 @@
 The app always shows live StoreKit prices; these are only the suggested tiers.
 
 ## Apple 4.3
-- [ ] One bundle id (`click.flyme.scribbit`); themes ship as in-app packs.
-- [ ] Differentiators visible in the first minute and in screenshots 1–3 (narrated stroke reveal, real paper, own drawing comes alive).
-- [ ] No placeholders, "coming soon", lorem or test data (`npm run precheck`).
-- [ ] Final icon (direction A) and name.
-- [ ] `store/REVIEW_NOTES.md` complete.
+- [x] One bundle id (`click.flyme.scribbit`); themes ship as in-app packs.
+- [x] Differentiators visible in the first minute and in screenshots 1–3 (narrated stroke reveal, real paper, own drawing comes alive).
+- [x] No placeholders, "coming soon", lorem or test data (`npm run precheck`).
+- [x] Final icon (direction A) and name.
+- [x] `store/REVIEW_NOTES.md` complete.
 
 ## Apple 1.3 Kids
-- [ ] Links, purchases, restore, camera permission, save/print/share and the Tiny Tints card only behind the gate.
-- [ ] No third-party analytics or ads; nothing links AdSupport or AppTrackingTransparency (`npm run precheck` greps the built binary).
-- [ ] Privacy label "Data Not Collected"; privacy policy bundled and readable offline.
-- [ ] Age band 6–8, rated 4+.
+- [x] Links, purchases, restore, camera permission, save/print/share and the Tiny Tints card only behind the gate.
+- [x] No third-party analytics or ads; nothing links AdSupport or AppTrackingTransparency (`npm run precheck` greps the built binary).
+- [x] Privacy label "Data Not Collected"; privacy policy bundled and readable offline.
+- [x] Age band 6–8, rated 4+.
 
 ## Metadata
-- [ ] en-US, en-GB, en-AU, en-CA, de-DE, ja-JP in `store/metadata/<locale>/` (name, subtitle, keywords, description, promo text, release notes).
-- [ ] Screenshots iPad 13" and iPhone 6.9" × en-US, de-DE, ja-JP, order per spec §10.
-- [ ] App preview video 15–25 s (paper → photo → alive).
+- [x] en-US, en-GB, en-AU, en-CA, de-DE, ja-JP in `store/metadata/<locale>/` (name, subtitle, keywords, description, promo text, release notes).
+- [x] Screenshots iPad 13" and iPhone 6.9" × en-US, de-DE, ja-JP, order per spec §10.
+- [x] App preview video 15–25 s (paper → photo → alive).
 
 ## Google Play Families (Teacher Approved readiness)
 - [ ] Target audience 5–8 only; no ads SDKs; no data collection; Data safety form: no data collected or shared.
