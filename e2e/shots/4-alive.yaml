@@ -1,9 +1,16 @@
 appId: click.flyme.scribbit
 ---
-- tapOn:
-    id: step-next
-- tapOn:
-    id: step-next
+# Tap "I did it!" until the last step hands over to the camera (robust to a tap lost between flows).
+- repeat:
+    while:
+      notVisible:
+        id: shutter
+    times: 4
+    commands:
+      - tapOn:
+          id: step-next
+      - waitForAnimationToEnd:
+          timeout: 800
 - extendedWaitUntil:
     visible:
       id: shutter

@@ -40,4 +40,6 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 - [ ] German and Japanese review of the new strings (world names, "Today's stickers" challenges, level names, Drawing complete, sticker names) in `src/i18n/locales/de.json` and `ja.json`.
 - [ ] Optional: the new UI lines (level names, challenges, Drawing complete) have no narration clips yet; the lesson and alive narration is unchanged.
 - [ ] After approval: TestFlight upload of the v2 build (new icon and splash need a native build: `npm run build:dev` for simulators, `eas build` for devices).
+- [ ] Optional: store screenshot 1 shows Sleepy Fox step 3 (small eye guides); step 5 or 6 (the big body or tail guide) would sell "watch each step draw itself" better. Change the tap counts in `e2e/shots/2-lesson.yaml` and `3-paper.yaml`, then `npm run screenshots` (about 90 minutes on this Mac).
+- [ ] Note: the app preview video `store/preview/en-US-ipad13.mp4` still shows the v1 UI; re-record it (`tools/preview`) after the merge.
 

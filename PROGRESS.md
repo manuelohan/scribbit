@@ -113,3 +113,4 @@ Timestamped log, newest last.
 - U5: Alive + colour in one screen (move chips, palette card, Skia sparkles and arcs, tilted paper sheet, new `jump` move and `brush` tool) and the new Drawing complete screen (sunburst, landing stars, polaroid, reward card).
 - U6: Snap, Sketchbook, Stickers, Gate, Grown-ups (child's name field), Paywall (6 worlds in 3D, one coral buy button), Certificate (goal art) in the v2 look; de/ja checked on iPad and iPhone (`QA/ui-v2/i18n/`).
 - U7: side-by-side QA (`tools/ui-v2-shots.sh`, `QA/ui-v2/*-ref-vs-app.png`, `QA/ui-v2/SCORES.md`: every screen ≥ 8 on every axis); new 3D app icon (candidate c) and 3D splash.
+- Store screenshots regenerated with the v2 UI: 36 images (iPad 13" + iPhone 6.9", en/de/ja) captured with `npm run screenshots` (seeded "Mia" state) and captioned in Fredoka/cocoa by `tools/screenshots/compose.py`. `npm run check` (407 tests), `npm run e2e` (6/6) and `npm run store:check` pass.

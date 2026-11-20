@@ -8,14 +8,14 @@ appId: click.flyme.scribbit
     optional: true
 - tapOn:
     id: theme-animals
-- scrollUntilVisible:
-    element:
-      id: lesson-animals-sleepy-fox
-    direction: DOWN
-    visibilityPercentage: 100
-    optional: true
+# The seeded state (tools/ui-v2-state.json) makes the Sleepy Fox the "Next" lesson: open it from the
+# world's bottom bar (a card half behind the bar reads as fully visible to Maestro on phones).
 - tapOn:
-    id: lesson-animals-sleepy-fox
+    id: world-draw
+- extendedWaitUntil:
+    visible:
+      id: mode-paper
+    timeout: 15000
 - tapOn:
     id: mode-paper
 - tapOn:

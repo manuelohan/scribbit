@@ -9,11 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RAW = os.path.join(ROOT, 'store/screenshots/raw')
 OUT = os.path.join(ROOT, 'store/screenshots')
 NM = os.path.join(ROOT, 'node_modules/@expo-google-fonts')
-FONTS = {'latin': f'{NM}/nunito/900Black/Nunito_900Black.ttf', 'ja': f'{NM}/noto-sans-jp/900Black/NotoSansJP_900Black.ttf'}
+FONTS = {'latin': os.path.join(ROOT, 'assets/fonts/Fredoka_600SemiBold.ttf'), 'ja': f'{NM}/noto-sans-jp/700Bold/NotoSansJP_700Bold.ttf'}
 SIZES = {'ipad13': (2064, 2752), 'iphone69': (1320, 2868)}
 LOCALES = {'en': 'en-US', 'de': 'de-DE', 'ja': 'ja-JP'}
-INK = (43, 37, 32)
-CREAM = (255, 247, 236)
+INK = (59, 42, 26)  # v2 cocoa
+CREAM = (255, 248, 230)  # v2 cream
 
 # Order fixed by the spec: lesson, paper, alive, colour + dance, home, grown-ups.
 SHOTS = [

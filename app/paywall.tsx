@@ -43,7 +43,8 @@ export default function Paywall() {
   const everythingOwned = owned.includes(EVERYTHING_PRODUCT_ID);
   const packs = theme ? [theme] : THEMES;
   const innerW = Math.min(L.width - L.gutter * 2, 720);
-  const tileW = (innerW - space.md * 2 - (L.isTablet ? 0 : 0)) / 3 - 1;
+  // Three across: card padding on both sides and two gaps between tiles.
+  const tileW = Math.floor((innerW - space.md * 2 - space.sm * 2) / 3) - 1;
 
   const restore = async () => {
     setRestoring('busy');
