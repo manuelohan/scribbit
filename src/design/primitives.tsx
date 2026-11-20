@@ -29,12 +29,14 @@ type TxtProps = {
   fit?: boolean;
   /** Grown-ups area text follows Dynamic Type; child text does not. */
   scalable?: boolean;
+  testID?: string;
 };
 
-export function Txt({ children, variant = 'body', color = 'ink', align, style, numberOfLines, fit, scalable = false }: TxtProps) {
+export function Txt({ children, variant = 'body', color = 'ink', align, style, numberOfLines, fit, scalable = false, testID }: TxtProps) {
   const { text, isJapanese } = useTypography();
   return (
     <Text
+      testID={testID}
       allowFontScaling={scalable}
       maxFontSizeMultiplier={scalable ? 1.6 : undefined}
       numberOfLines={fit ? (numberOfLines ?? 1) : numberOfLines}

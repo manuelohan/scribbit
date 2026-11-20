@@ -141,5 +141,14 @@
   "a11y.canvas": "Malfläche",
   "a11y.lessonCard": "{{title}}, {{level}}",
   "a11y.lockedCard": "{{title}}, gesperrt",
-  "a11y.done": "Fertig gemalt"
+  "a11y.done": "Fertig gemalt",
+  "theme.complete": "Du hast alle {{theme}}-Bilder gemalt!",
+  "certificate.ask": "Meine Urkunde drucken",
+  "certificate.namePlaceholder": "Namen eingeben",
+  "grownups.photosDenied": "Der Zugriff auf Fotos wurde nicht erlaubt. Das lässt sich in den Einstellungen ändern.",
+  "grownups.printFailed": "Der Druck ist nicht gestartet. Bitte erneut versuchen.",
+  "grownups.sections.unlock": "Zeichnungen",
+  "grownups.sections.settings": "Einstellungen",
+  "grownups.sections.sketchbook": "Skizzenbuch",
+  "grownups.sections.about": "Info"
 }

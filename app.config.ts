@@ -96,6 +96,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-sqlite',
     'expo-iap',
     './plugins/withOpenIapPin',
+    './plugins/withStoreKitConfig',
     ['expo-audio', { microphonePermission: false, recordAudioAndroid: false }],
     [
       'expo-camera',

@@ -1,0 +1,28 @@
+# Restore on a fresh install brings back the family's purchases.
+# Prep: tools/e2e-prep.sh ipad success en click.flyme.scribbit.everything
+appId: click.flyme.scribbit
+---
+- runFlow: _launch.yaml
+- tapOn:
+    id: grownups-entry
+- tapOn:
+    id: gate-key-1
+- tapOn:
+    id: gate-key-3
+- tapOn:
+    id: grownups-restore
+- extendedWaitUntil:
+    visible:
+      id: grownups-note
+    timeout: 15000
+- assertVisible: "Purchases restored."
+- tapOn:
+    id: grownups-done
+- tapOn:
+    id: theme-monsters
+- tapOn:
+    id: lesson-monsters-snow-yeti
+- extendedWaitUntil:
+    visible:
+      id: step-next
+    timeout: 15000

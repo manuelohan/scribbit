@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { Lesson } from '../content/schema';
 import { EVERYTHING_PRODUCT_ID } from '../content/themes';
+import { reduce, type EntState, type StoreEvent } from './purchaseReducer';
 
 export function packProductId(theme: string): string {
   return `click.flyme.scribbit.pack.${theme}`;
@@ -14,36 +15,27 @@ export function isUnlocked(lesson: Pick<Lesson, 'free' | 'theme'>, owned: readon
   return lesson.free || owned.includes(EVERYTHING_PRODUCT_ID) || owned.includes(packProductId(lesson.theme));
 }
 
-export type PurchaseState = 'idle' | 'purchasing' | 'pending' | 'failed' | 'done';
+type Store = EntState & { dispatch: (e: StoreEvent) => void };
 
-type EntitlementState = {
-  /** Product ids the family owns, mirrored from StoreKit and kept offline. */
-  owned: string[];
-  /** Products waiting on Ask to Buy approval. */
-  pending: string[];
-  grant: (ids: string[]) => void;
-  revoke: (ids: string[]) => void;
-  /** Replace with StoreKit's current entitlements (after a successful sync). */
-  replaceAll: (ids: string[]) => void;
-  setPending: (id: string, on: boolean) => void;
-};
-
-export const useEntitlements = create<EntitlementState>()(
+/** What the family owns, mirrored from StoreKit and kept in SQLite so the app works offline. */
+export const useEntitlements = create<Store>()(
   persist(
     (set, get) => ({
       owned: [],
       pending: [],
-      grant: (ids) =>
-        set({
-          owned: [...new Set([...get().owned, ...ids])],
-          pending: get().pending.filter((p) => !ids.includes(p)),
-        }),
-      revoke: (ids) => set({ owned: get().owned.filter((o) => !ids.includes(o)) }),
-      replaceAll: (ids) => set({ owned: [...new Set(ids)], pending: get().pending.filter((p) => !ids.includes(p)) }),
-      setPending: (id, on) =>
-        set({ pending: on ? [...new Set([...get().pending, id])] : get().pending.filter((p) => p !== id) }),
+      status: {},
+      dispatch: (e) => {
+        const { owned, pending, status } = get();
+        set(reduce({ owned, pending, status }, e));
+      },
     }),
-    { name: 'scribbit.entitlements.v1', storage: createJSONStorage(() => Storage), version: 1 },
+    {
+      name: 'scribbit.entitlements.v1',
+      storage: createJSONStorage(() => Storage),
+      version: 1,
+      // Purchase progress is per session; ownership and Ask to Buy survive restarts.
+      partialize: (s) => ({ owned: s.owned, pending: s.pending }),
+    },
   ),
 );
 

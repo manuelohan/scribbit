@@ -1,0 +1,229 @@
+{
+  "identifier": "5C1A3B9E",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "50812A9D-A4CE-5ED2-ABD7-4FE2EA53922D",
+      "localizations": [
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Animals pack",
+          "locale": "en_US"
+        },
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Animals pack",
+          "locale": "en_GB"
+        },
+        {
+          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "displayName": "Paket Tiere",
+          "locale": "de"
+        },
+        {
+          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
+          "displayName": "\u3069\u3046\u3076\u3064\u30d1\u30c3\u30af",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.pack.animals",
+      "referenceName": "Animals pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "E4394ADB-559E-53E6-8F47-A883FA6C6CF5",
+      "localizations": [
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Dinosaurs pack",
+          "locale": "en_US"
+        },
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Dinosaurs pack",
+          "locale": "en_GB"
+        },
+        {
+          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "displayName": "Paket Dinos",
+          "locale": "de"
+        },
+        {
+          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
+          "displayName": "\u304d\u3087\u3046\u308a\u3085\u3046\u30d1\u30c3\u30af",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.pack.dinosaurs",
+      "referenceName": "Dinosaurs pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "CEAE833A-5A04-5449-BE65-893C47F991AA",
+      "localizations": [
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Vehicles pack",
+          "locale": "en_US"
+        },
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Vehicles pack",
+          "locale": "en_GB"
+        },
+        {
+          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "displayName": "Paket Fahrzeuge",
+          "locale": "de"
+        },
+        {
+          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
+          "displayName": "\u306e\u308a\u3082\u306e\u30d1\u30c3\u30af",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.pack.vehicles",
+      "referenceName": "Vehicles pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "F023DAC5-7AD7-5DC3-84A5-2A8371EE56CD",
+      "localizations": [
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Monsters pack",
+          "locale": "en_US"
+        },
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Monsters pack",
+          "locale": "en_GB"
+        },
+        {
+          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "displayName": "Paket Monster",
+          "locale": "de"
+        },
+        {
+          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
+          "displayName": "\u30e2\u30f3\u30b9\u30bf\u30fc\u30d1\u30c3\u30af",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.pack.monsters",
+      "referenceName": "Monsters pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "83969FA9-FE51-5812-ADF1-60E0D87D9A95",
+      "localizations": [
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Space pack",
+          "locale": "en_US"
+        },
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Space pack",
+          "locale": "en_GB"
+        },
+        {
+          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "displayName": "Paket Weltall",
+          "locale": "de"
+        },
+        {
+          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
+          "displayName": "\u3046\u3061\u3085\u3046\u30d1\u30c3\u30af",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.pack.space",
+      "referenceName": "Space pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "BA807BFC-1B82-52F7-AA98-4D8A374B3D65",
+      "localizations": [
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Ocean pack",
+          "locale": "en_US"
+        },
+        {
+          "description": "10 step-by-step drawing lessons.",
+          "displayName": "Ocean pack",
+          "locale": "en_GB"
+        },
+        {
+          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "displayName": "Paket Meer",
+          "locale": "de"
+        },
+        {
+          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
+          "displayName": "\u3046\u307f\u30d1\u30c3\u30af",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.pack.ocean",
+      "referenceName": "Ocean pack",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": true,
+      "internalID": "ABFE0491-4A93-5491-9E76-3081467399E4",
+      "localizations": [
+        {
+          "description": "Every lesson now, plus every new one.",
+          "displayName": "Everything, forever",
+          "locale": "en_US"
+        },
+        {
+          "description": "Every lesson now, plus every new one.",
+          "displayName": "Everything, forever",
+          "locale": "en_GB"
+        },
+        {
+          "description": "Alle Lektionen und jede neue dazu.",
+          "displayName": "Alles, f\u00fcr immer",
+          "locale": "de"
+        },
+        {
+          "description": "\u4eca\u3042\u308b\u3059\u3079\u3066\u306e\u30ec\u30c3\u30b9\u30f3\u3068\u3001\u3053\u308c\u304b\u3089\u5897\u3048\u308b\u30ec\u30c3\u30b9\u30f3\u3002",
+          "displayName": "\u305c\u3093\u3076\u3001\u305a\u3063\u3068",
+          "locale": "ja"
+        }
+      ],
+      "productID": "click.flyme.scribbit.everything",
+      "referenceName": "Everything, forever",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_GB",
+    "_storefront": "GBR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

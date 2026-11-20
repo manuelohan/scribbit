@@ -1,0 +1,7 @@
+# Shared: wait for the app (tools/e2e-prep.sh launches it against the local Metro server).
+appId: click.flyme.scribbit
+---
+- extendedWaitUntil:
+    visible:
+      id: grownups-entry
+    timeout: 60000

@@ -1,0 +1,32 @@
+# Ask to Buy: the purchase waits for approval and nothing unlocks yet.
+# Prep: tools/e2e-prep.sh ipad pending
+appId: click.flyme.scribbit
+---
+- runFlow: _launch.yaml
+- tapOn:
+    id: grownups-entry
+- tapOn:
+    id: gate-key-1
+- tapOn:
+    id: gate-key-3
+- tapOn:
+    id: grownups-unlock
+- extendedWaitUntil:
+    visible:
+      id: buy-click.flyme.scribbit.everything
+    timeout: 15000
+- tapOn:
+    id: buy-click.flyme.scribbit.everything
+- extendedWaitUntil:
+    visible: "Ask to Buy is on.*"
+    timeout: 15000
+- tapOn:
+    id: paywall-close
+- tapOn:
+    id: grownups-done
+- tapOn:
+    id: theme-ocean
+- tapOn:
+    id: lesson-ocean-crab
+- assertNotVisible:
+    id: step-next

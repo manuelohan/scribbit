@@ -21,3 +21,4 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 ## Google Play
 - [ ] Create the Google Play listing (`click.flyme.scribbit`), Families programme, target audience 5–8, Teacher Approved notes in `STORE_CHECKLIST.md`.
 - [ ] Create the 7 managed products with the same ids.
+- [ ] Sandbox-test real StoreKit on a device (sandbox Apple Account): buy a pack, buy Everything, Ask to Buy with a child account in a Family Sharing group, restore on a second device, and a refund/revocation via App Store Connect's sandbox tools. Local Xcode runs use `ios/Products.storekit` automatically.

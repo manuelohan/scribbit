@@ -141,5 +141,14 @@
   "a11y.canvas": "Drawing area",
   "a11y.lessonCard": "{{title}}, {{level}}",
   "a11y.lockedCard": "{{title}}, locked",
-  "a11y.done": "Finished"
+  "a11y.done": "Finished",
+  "theme.complete": "You finished every {{theme}} drawing!",
+  "certificate.ask": "Print my certificate",
+  "certificate.namePlaceholder": "Type a name",
+  "grownups.photosDenied": "Photos access was not allowed. You can change this in Settings.",
+  "grownups.printFailed": "Printing did not start. Please try again.",
+  "grownups.sections.unlock": "Drawings",
+  "grownups.sections.settings": "Settings",
+  "grownups.sections.sketchbook": "Sketchbook",
+  "grownups.sections.about": "About"
 }

@@ -7,14 +7,14 @@ import { Icon } from '../../design/icons';
 import { useLayout } from '../../design/layout';
 import { PressableScale, Sheet, Txt } from '../../design/primitives';
 import { colors, radii, space, touch } from '../../design/tokens';
-import { checkAnswer, makeQuestion } from './question';
+import { checkAnswer, makeQuestion, qaFixedQuestion } from './question';
 
 /** Grown-ups gate: a random addition (answer 10–18) and a 0–9 keypad. No lockout. */
 export function GateSheet({ onPass, onCancel }: { onPass: () => void; onCancel: () => void }) {
   const { t } = useTranslation();
   const L = useLayout();
   const reduce = useReducedMotion();
-  const [q, setQ] = useState(() => makeQuestion());
+  const [q, setQ] = useState(() => qaFixedQuestion() ?? makeQuestion());
   const [typed, setTyped] = useState('');
   const [wrong, setWrong] = useState(false);
   const shake = useSharedValue(0);

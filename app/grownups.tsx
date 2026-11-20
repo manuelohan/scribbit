@@ -1,5 +1,207 @@
-import { View } from 'react-native';
+import { Camera } from 'expo-camera';
+import Constants from 'expo-constants';
+import { router } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Linking, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export default function Pending() {
-  return <View style={{ flex: 1 }} />;
+import { lessonById } from '@/content/catalogue';
+import { THEMES } from '@/content/themes';
+import { Icon, type IconName } from '@/design/icons';
+import { useLayout } from '@/design/layout';
+import { calmEnter } from '@/design/motion';
+import { liftShadow, PressableScale, RoundButton, Txt } from '@/design/primitives';
+import { colors, radii, space, touch } from '@/design/tokens';
+import { closeGate } from '@/features/gate/session';
+import { useGateGuard } from '@/features/gate/useGateGuard';
+import { openStudioApp } from '@/features/grownups/crossPromo';
+import { finishedThemes, printSketchbook, saveAllToPhotos, shareSketchbook, sketchbookHtml } from '@/features/grownups/exports';
+import { LANGUAGE_CODES, type Language } from '@/i18n';
+import { store } from '@/store/iap';
+import { useApp } from '@/store/useApp';
+
+function Row({ icon, label, detail, onPress, right, testID }: {
+  icon: IconName; label: string; detail?: string; onPress?: () => void; right?: React.ReactNode; testID?: string;
+}) {
+  const body = (
+    <>
+      <Icon name={icon} size={30} />
+      <View style={{ flex: 1, marginLeft: space.md }}>
+        <Txt variant="body" scalable>{label}</Txt>
+        {detail ? <Txt variant="caption" color="inkSoft" scalable>{detail}</Txt> : null}
+      </View>
+      {right ?? (onPress ? <Icon name="next" size={26} color="inkSoft" /> : null)}
+    </>
+  );
+  return onPress ? (
+    <PressableScale style={styles.row} onPress={onPress} accessibilityLabel={label} testID={testID}>{body}</PressableScale>
+  ) : (
+    <View style={styles.row} accessible accessibilityLabel={label}>{body}</View>
+  );
 }
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <View style={{ gap: space.xs }}>
+      <Txt variant="label" color="inkSoft" scalable style={{ marginLeft: space.sm }}>{title}</Txt>
+      <View style={[styles.section, liftShadow('rest')]}>{children}</View>
+    </View>
+  );
+}
+
+export default function GrownUps() {
+  const ok = useGateGuard('grownups');
+  const { t, i18n } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const L = useLayout();
+  const app = useApp();
+  const [camera, setCamera] = useState<'granted' | 'ask' | 'blocked'>('ask');
+  const [note, setNote] = useState<string | null>(null);
+  const [view, setView] = useState<'main' | 'privacy' | 'about'>('main');
+
+  useEffect(() => {
+    Camera.getCameraPermissionsAsync().then((p) =>
+      setCamera(p.granted ? 'granted' : p.canAskAgain ? 'ask' : 'blocked'),
+    );
+  }, []);
+
+  if (!ok) return null;
+  const done = () => {
+    closeGate();
+    router.dismissTo('/');
+  };
+  const html = () => sketchbookHtml(app.sketchbook, (id) => t(lessonById(id)?.titleKey ?? ''));
+  const hasPictures = app.sketchbook.some((e) => e.pictureUri);
+  const themesDone = finishedThemes(THEMES.map((th) => th.id), app.completed);
+  const version = Constants.expoConfig?.version ?? '1.0.0';
+
+  if (view !== 'main') {
+    return (
+      <View style={[styles.screen, { paddingTop: insets.top + space.sm, paddingHorizontal: L.gutter }]}>
+        <View style={styles.top}>
+          <RoundButton label={t('lesson.back')} size={touch.grownup} onPress={() => setView('main')}>
+            <Icon name="back" size={28} />
+          </RoundButton>
+          <Txt variant="title" scalable style={{ marginLeft: space.md }}>{t(view === 'privacy' ? 'privacy.title' : 'about.title')}</Txt>
+        </View>
+        <Animated.View entering={calmEnter} style={[styles.section, styles.prose]}>
+          <Txt variant="body" scalable>{view === 'privacy' ? t('privacy.body') : t('about.body', { version })}</Txt>
+        </Animated.View>
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.screen, { paddingTop: insets.top + space.sm }]}>
+      <View style={[styles.top, { paddingHorizontal: L.gutter }]}>
+        <Txt variant="title" scalable style={{ flex: 1 }}>{t('grownups.title')}</Txt>
+        <PressableScale onPress={done} style={[styles.done, liftShadow('rest')]} accessibilityLabel={t('grownups.done')} testID="grownups-done">
+          <Txt variant="label" color="paper" scalable>{t('grownups.done')}</Txt>
+        </PressableScale>
+      </View>
+      <ScrollView contentContainerStyle={[styles.body, { paddingHorizontal: L.gutter, paddingBottom: insets.bottom + space.xxl }]}>
+        <Animated.View entering={calmEnter} style={{ gap: space.lg, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
+          {note && <Txt variant="body" align="center" scalable testID="grownups-note">{note}</Txt>}
+
+          <Section title={t('grownups.sections.unlock')}>
+            <Row icon="sparkles" label={t('grownups.unlock')} onPress={() => router.push('/paywall')} testID="grownups-unlock" />
+            <Row icon="restore" label={t('grownups.restore')} testID="grownups-restore" onPress={async () => {
+              setNote(t('grownups.restoring'));
+              const n = await store().restore().catch(() => 0);
+              setNote(n > 0 ? t('grownups.restored') : t('grownups.restoreNone'));
+            }} />
+          </Section>
+
+          <Section title={t('grownups.sections.settings')}>
+            <Row icon="speaker" label={t('grownups.sounds')} right={<Switch value={app.sounds} onValueChange={app.setSounds} trackColor={{ true: colors.mint }} testID="toggle-sounds" />} />
+            <Row icon="music" label={t('grownups.music')} right={<Switch value={app.music} onValueChange={app.setMusic} trackColor={{ true: colors.mint }} testID="toggle-music" />} />
+            <View style={styles.row}>
+              <Icon name="globe" size={30} />
+              <Txt variant="body" scalable style={{ flex: 1, marginLeft: space.md }}>{t('grownups.language')}</Txt>
+              <View style={styles.langs}>
+                {LANGUAGE_CODES.map((code: Language) => (
+                  <PressableScale key={code} onPress={() => app.setLanguage(code)} accessibilityLabel={t(`lang.${code}`)}
+                    accessibilityState={{ selected: i18n.language === code }} testID={`lang-${code}`}
+                    style={[styles.lang, i18n.language === code && { backgroundColor: colors.ink }]}>
+                    <Txt variant="label" color={i18n.language === code ? 'paper' : 'ink'} scalable>{t(`lang.${code}`)}</Txt>
+                  </PressableScale>
+                ))}
+              </View>
+            </View>
+            <Row
+              icon="camera"
+              label={t('grownups.camera')}
+              detail={`${t(camera === 'granted' ? 'grownups.cameraOn' : 'grownups.cameraOff')}\n${t('grownups.cameraWhy')}`}
+              onPress={camera === 'granted' ? undefined : async () => {
+                if (camera === 'ask') {
+                  const p = await Camera.requestCameraPermissionsAsync();
+                  app.setCameraAsked();
+                  setCamera(p.granted ? 'granted' : p.canAskAgain ? 'ask' : 'blocked');
+                } else Linking.openSettings();
+              }}
+              testID="grownups-camera"
+            />
+          </Section>
+
+          <Section title={t('grownups.sections.sketchbook')}>
+            {!hasPictures && <Row icon="book" label={t('grownups.emptySketchbook')} />}
+            {hasPictures && (
+              <>
+                <Row icon="save" label={t('grownups.savePhotos')} onPress={async () => {
+                  const n = await saveAllToPhotos(app.sketchbook);
+                  setNote(n < 0 ? t('grownups.photosDenied') : t('grownups.saved', { count: n }));
+                }} />
+                <Row icon="print" label={t('grownups.print')} onPress={() => printSketchbook(html()).catch(() => setNote(t('grownups.printFailed')))} />
+                <Row icon="share" label={t('grownups.share')} onPress={() => shareSketchbook(html()).catch(() => {})} />
+              </>
+            )}
+            {themesDone.length === 0 ? (
+              <Row icon="certificate" label={t('grownups.certificates')} detail={t('grownups.certificatesNone')} />
+            ) : (
+              themesDone.map((th) => (
+                <Row key={th} icon="certificate" label={`${t('grownups.certificates')}: ${t(`theme.${th}`)}`} onPress={() => router.push(`/certificate/${th}`)} />
+              ))
+            )}
+          </Section>
+
+          <Section title={t('grownups.sections.about')}>
+            <Row icon="shield" label={t('grownups.privacy')} onPress={() => setView('privacy')} testID="grownups-privacy" />
+            <Row icon="info" label={t('grownups.about')} onPress={() => setView('about')} />
+          </Section>
+
+          <Section title={t('grownups.moreFrom')}>
+            <PressableScale style={styles.promo} onPress={() => openStudioApp('tinyTints')} accessibilityLabel={t('grownups.tinyTints')} testID="tiny-tints">
+              <View style={styles.promoIcon}><Icon name="rainbow" size={40} color="coral" /></View>
+              <View style={{ flex: 1, marginLeft: space.md }}>
+                <Txt variant="body" scalable>{t('grownups.tinyTints')}</Txt>
+                <Txt variant="caption" color="inkSoft" scalable>{t('grownups.tinyTintsDesc')}</Txt>
+              </View>
+              <Icon name="next" size={26} color="inkSoft" />
+            </PressableScale>
+          </Section>
+
+          <Txt variant="caption" color="inkSoft" align="center" scalable>{t('grownups.facts')}</Txt>
+        </Animated.View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.cream },
+  top: { flexDirection: 'row', alignItems: 'center', marginBottom: space.md, minHeight: touch.grownup },
+  body: { paddingTop: space.sm },
+  section: { backgroundColor: colors.paper, borderRadius: radii.md, overflow: 'hidden' },
+  prose: { padding: space.xl, marginTop: space.md },
+  row: {
+    flexDirection: 'row', alignItems: 'center', minHeight: touch.grownup + 8, paddingHorizontal: space.lg, paddingVertical: space.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line,
+  },
+  langs: { flexDirection: 'row', gap: space.xs },
+  lang: { minHeight: touch.grownup, minWidth: 64, paddingHorizontal: space.sm, borderRadius: radii.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cream },
+  done: { minHeight: touch.grownup, paddingHorizontal: space.lg, borderRadius: radii.pill, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
+  promo: { flexDirection: 'row', alignItems: 'center', padding: space.lg, minHeight: touch.grownup + 24 },
+  promoIcon: { width: 64, height: 64, borderRadius: 16, backgroundColor: colors.sunSoft, alignItems: 'center', justifyContent: 'center' },
+});

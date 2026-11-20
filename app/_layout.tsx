@@ -10,6 +10,7 @@ import { colors } from '@/design/tokens';
 import { FONT_FILES } from '@/design/typography';
 import { useQaRoute } from '@/features/qa/useQaRoute';
 import { initI18n } from '@/i18n';
+import { syncOnLaunch } from '@/store/iap';
 import { useApp } from '@/store/useApp';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -26,7 +27,10 @@ export default function RootLayout() {
   const ready = fontsLoaded && hydrated;
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => {});
+    if (!ready) return;
+    SplashScreen.hideAsync().catch(() => {});
+    // Mirror StoreKit's current entitlements (refunds, revocations, Ask to Buy approvals).
+    syncOnLaunch();
   }, [ready]);
   useQaRoute(ready);
 

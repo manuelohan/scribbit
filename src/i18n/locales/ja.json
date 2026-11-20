@@ -141,5 +141,14 @@
   "a11y.canvas": "おえかき エリア",
   "a11y.lessonCard": "{{title}}、{{level}}",
   "a11y.lockedCard": "{{title}}、まだ ひらいていない",
-  "a11y.done": "かきおわった"
+  "a11y.done": "かきおわった",
+  "theme.complete": "{{theme}}の えを ぜんぶ かいたね！",
+  "certificate.ask": "しょうじょうを いんさつ",
+  "certificate.namePlaceholder": "名前を入力",
+  "grownups.photosDenied": "写真へのアクセスが許可されていません。設定で変更できます。",
+  "grownups.printFailed": "印刷を開始できませんでした。もう一度お試しください。",
+  "grownups.sections.unlock": "レッスン",
+  "grownups.sections.settings": "設定",
+  "grownups.sections.sketchbook": "スケッチブック",
+  "grownups.sections.about": "このアプリについて"
 }

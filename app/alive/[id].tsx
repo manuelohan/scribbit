@@ -27,6 +27,7 @@ import { inkSnapshot, loadSkImage, savePicture, snapshotFigure } from '@/feature
 import { DanceRail, StickerRail, SwatchRail, ToolRail } from '@/features/colour/ColourRails';
 import { SWATCHES, WIDTHS, type Tool } from '@/features/colour/tools';
 import { useFigureEdits } from '@/features/colour/useFigureEdits';
+import { finishedThemes } from '@/features/grownups/exports';
 import { useSession } from '@/features/lesson/session';
 import { Mascot } from '@/features/mascot/Mascot';
 import { useApp } from '@/store/useApp';
@@ -187,11 +188,14 @@ export default function AliveScreen() {
     const entryId = `${lesson.id}-${Date.now()}`;
     const files = await savePicture(entryId, { ...loaded, palette, strokes: edits.strokes, stickers: placed }, session.lift.linesPng, session.lift.regionsPng, session.lift.bbox);
     app.addEntry({ id: entryId, lessonId: lesson.id, linesUri: files.linesUri, regionsUri: files.regionsUri, pictureUri: files.pictureUri, createdAt: Date.now(), source: session.source });
+    const before = finishedThemes([lesson.theme], app.completed).length > 0;
     app.completeLesson(lesson.id);
+    const after = finishedThemes([lesson.theme], useApp.getState().completed).length > 0;
     const reward = rewardFor(lesson.id, app.stickers);
     const isNew = app.addSticker(reward);
     sfx('stamp');
-    router.replace(`/sketchbook?new=${entryId}${isNew ? `&sticker=${encodeURIComponent(reward)}` : ''}`);
+    const extra = `${isNew ? `&sticker=${encodeURIComponent(reward)}` : ''}${!before && after ? `&themeDone=${lesson.theme}` : ''}`;
+    router.replace(`/sketchbook?new=${entryId}${extra}`);
   };
 
   if (failed) {
