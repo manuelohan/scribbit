@@ -1,116 +1,113 @@
 import { Image } from 'expo-image';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
-  cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence,
-  withSpring, withTiming,
+  cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat,
+  withSequence, withSpring, withTiming,
 } from 'react-native-reanimated';
 
 import { springs } from '../../design/motion';
 
-export type MascotPose = 'idle' | 'wave' | 'point' | 'think' | 'jump';
+/** The six 3D bunny poses. Old names map in: idle → wave, jump/celebrate → cheer, drawing → draw. */
+export type MascotPose = 'wave' | 'pencil' | 'point' | 'think' | 'cheer' | 'draw';
+type LegacyPose = 'idle' | 'jump' | 'celebrate' | 'drawing';
 
-const FRAMES = {
-  idle: require('../../../assets/content/art/mascot/idle.png'),
-  idleBlink: require('../../../assets/content/art/mascot/idle-blink.png'),
-  idleEar: require('../../../assets/content/art/mascot/idle-ear.png'),
+const LEGACY: Record<LegacyPose, MascotPose> = { idle: 'wave', jump: 'cheer', celebrate: 'cheer', drawing: 'draw' };
+
+const FRAMES: Record<MascotPose, number> = {
   wave: require('../../../assets/content/art/mascot/wave.png'),
-  waveBlink: require('../../../assets/content/art/mascot/wave-blink.png'),
+  pencil: require('../../../assets/content/art/mascot/pencil.png'),
   point: require('../../../assets/content/art/mascot/point.png'),
-  pointBlink: require('../../../assets/content/art/mascot/point-blink.png'),
   think: require('../../../assets/content/art/mascot/think.png'),
-  jump: require('../../../assets/content/art/mascot/jump.png'),
-} as const;
+  cheer: require('../../../assets/content/art/mascot/cheer.png'),
+  draw: require('../../../assets/content/art/mascot/draw.png'),
+};
 
-const BLINK: Partial<Record<MascotPose, keyof typeof FRAMES>> = { idle: 'idleBlink', wave: 'waveBlink', point: 'pointBlink' };
-/** How long an event gesture shows before settling back to idle (think is held while asked). */
-const EVENT_MS: Record<MascotPose, number> = { idle: 0, wave: 1200, point: 900, think: 0, jump: 900 };
-const ASPECT: Record<MascotPose, number> = { idle: 407 / 753, wave: 517 / 781, point: 557 / 813, think: 408 / 802, jump: 544 / 751 };
+/** Width / height of each pose PNG. */
+const ASPECT: Record<MascotPose, number> = {
+  wave: 249 / 367, pencil: 282 / 367, point: 292 / 369, think: 187 / 371, cheer: 243 / 371, draw: 271 / 386,
+};
 
 /**
- * Scribbit the bunny: present, but not too much. Idle breathing, a blink every 4–7 s and an ear
- * twitch at most every 15 s; one event gesture at a time; still while the child draws.
- * Reduce Motion: no breathing, blink or twitch; events only swap the pose.
+ * Scribbit the bunny: one pose per screen, never boxed. Idle: breathes (scale 1 → 1.02 over 3.2 s)
+ * with a tiny bob. Entrance: springs up from below. `cheer` hops once per `eventKey`. Still while
+ * the child draws (`frozen`). Reduce Motion: no breathing, bob, entrance or hop; the pose only swaps.
  */
-export function Mascot({ pose = 'idle', size = 200, frozen = false, eventKey = 0 }: {
-  pose?: MascotPose; size?: number; frozen?: boolean;
-  /** Change to replay the same gesture (e.g. point again when a new step starts). */
+export function Mascot({ pose = 'wave', size = 200, frozen = false, eventKey = 0, entrance = true, style }: {
+  pose?: MascotPose | LegacyPose;
+  /** Height in points. */
+  size?: number;
+  frozen?: boolean;
+  /** Change to replay the pose's gesture (e.g. cheer again). */
   eventKey?: number | string;
+  entrance?: boolean;
+  style?: StyleProp<ViewStyle>;
 }) {
   const { t } = useTranslation();
   const reduce = useReducedMotion();
-  const [shown, setShown] = useState<MascotPose>(pose);
-  const [frame, setFrame] = useState<keyof typeof FRAMES>(pose);
+  const p: MascotPose = (LEGACY as Record<string, MascotPose>)[pose] ?? (pose as MascotPose);
+  const [shown, setShown] = useState<MascotPose>(p);
   const breathe = useSharedValue(1);
+  const bob = useSharedValue(0);
+  const rise = useSharedValue(entrance && !reduce ? size * 0.35 : 0);
+  const appear = useSharedValue(entrance && !reduce ? 0 : 1);
   const hop = useSharedValue(0);
-  const lastTwitch = useRef(0);
 
-  // Each new pose is one event: show it, then settle back to idle (think stays while requested).
   useEffect(() => {
-    setShown(pose);
-    setFrame(pose);
-    if (pose === 'jump' && !reduce && !frozen) {
-      hop.value = withSequence(withSpring(-size * 0.12, springs.tap), withSpring(0, springs.card));
-    }
-    const ms = EVENT_MS[pose];
-    if (!ms) return;
-    const timer = setTimeout(() => {
-      setShown('idle');
-      setFrame('idle');
-    }, ms);
-    return () => clearTimeout(timer);
+    if (!entrance || reduce) return;
+    rise.value = withSpring(0, { damping: 14, stiffness: 160, mass: 0.9 });
+    appear.value = withTiming(1, { duration: 220 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pose, eventKey]);
+  }, []);
 
-  // Idle life: breathing, blinks, the occasional ear twitch.
+  useEffect(() => {
+    setShown(p);
+    if (p === 'cheer' && !reduce && !frozen) {
+      hop.value = withSequence(withSpring(-size * 0.1, springs.tap), withSpring(0, springs.card));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p, eventKey]);
+
   useEffect(() => {
     if (reduce || frozen) {
       cancelAnimation(breathe);
+      cancelAnimation(bob);
       breathe.value = withTiming(1, { duration: 200 });
+      bob.value = withTiming(0, { duration: 200 });
       return;
     }
-    breathe.value = withRepeat(withTiming(1.02, { duration: 1500, easing: Easing.inOut(Easing.sin) }), -1, true);
-    let timer: ReturnType<typeof setTimeout>;
-    const schedule = () => {
-      timer = setTimeout(() => {
-        const now = Date.now();
-        const blinkFrame = BLINK[shown];
-        if (shown === 'idle' && now - lastTwitch.current > 15000 && Math.random() < 0.35) {
-          lastTwitch.current = now;
-          setFrame('idleEar');
-          timer = setTimeout(() => {
-            setFrame('idle');
-            schedule();
-          }, 400);
-          return;
-        }
-        if (blinkFrame) {
-          setFrame(blinkFrame);
-          timer = setTimeout(() => {
-            setFrame(shown);
-            schedule();
-          }, 120);
-          return;
-        }
-        schedule();
-      }, 4000 + Math.random() * 3000);
-    };
-    schedule();
-    return () => clearTimeout(timer);
-  }, [reduce, frozen, shown, breathe]);
+    const half = 1600; // 3.2 s per breath
+    breathe.value = withRepeat(withTiming(1.02, { duration: half, easing: Easing.inOut(Easing.sin) }), -1, true);
+    bob.value = withDelay(400, withRepeat(withTiming(-size * 0.012, { duration: half, easing: Easing.inOut(Easing.sin) }), -1, true));
+  }, [reduce, frozen, breathe, bob, size]);
 
-  const style = useAnimatedStyle(() => ({
-    transform: [{ translateY: hop.value }, { translateY: (size * (1 - breathe.value)) / 2 }, { scaleY: breathe.value }],
+  const anim = useAnimatedStyle(() => ({
+    opacity: appear.value,
+    transform: [
+      { translateY: rise.value + hop.value + bob.value },
+      // Breathe from the feet: scale about the bottom edge.
+      { translateY: (size * (1 - breathe.value)) / 2 },
+      { scale: breathe.value },
+    ],
   }));
   const w = size * ASPECT[shown];
 
   return (
-    <View style={{ width: Math.max(w, size * 0.72), height: size, alignItems: 'center', justifyContent: 'flex-end' }}
-      accessible accessibilityRole="image" accessibilityLabel={t('a11y.mascot')}>
-      <Animated.View style={[{ width: w, height: size }, style]}>
-        <Image source={FRAMES[frame]} style={{ width: w, height: size }} contentFit="contain" contentPosition="bottom" transition={0} />
+    <View
+      style={[{ width: w, height: size }, style]}
+      pointerEvents="none"
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={t('a11y.mascot')}
+    >
+      <Animated.View style={[{ width: w, height: size }, anim]}>
+        <Image source={FRAMES[shown]} style={{ width: w, height: size }} contentFit="contain" contentPosition="bottom" transition={0} />
       </Animated.View>
     </View>
   );
+}
+
+export function mascotWidth(pose: MascotPose, size: number) {
+  return size * ASPECT[pose];
 }

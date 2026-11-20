@@ -1,3 +1,4 @@
+import { GOAL_ART } from './goalRegistry';
 import { LESSONS } from './registry';
 import type { Lesson } from './schema';
 
@@ -25,4 +26,9 @@ export function todaysLesson(date = new Date()): Lesson {
 
 export function allStrokes(lesson: Lesson): string[] {
   return lesson.steps.flatMap((s) => s.strokes);
+}
+
+/** The lesson's coloured-pencil goal sticker (World cards, Home hero, the lesson's goal card, certificate). */
+export function goalArt(lessonId: string): number | undefined {
+  return GOAL_ART[lessonId];
 }
