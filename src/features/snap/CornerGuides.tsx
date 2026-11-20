@@ -22,7 +22,7 @@ export function CornerGuides({ width, height, found }: { width: number; height: 
     if (found && !reduce) breathe.value = withSequence(withSpring(1.12, springs.tap), withSpring(1, springs.card));
   }, [found, reduce, tint, breathe]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: breathe.value }] }));
-  const corner = useAnimatedStyle(() => ({ borderColor: interpolateColor(tint.value, [0, 1], [colors.sun, colors.mint]) }));
+  const corner = useAnimatedStyle(() => ({ borderColor: interpolateColor(tint.value, [0, 1], [colors.honey, colors.mint]) }));
   const len = Math.min(width, height) * 0.22;
   const pos = [
     { top: 0, left: 0, borderTopWidth: 22, borderLeftWidth: 22, borderTopLeftRadius: 36 },

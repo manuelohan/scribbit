@@ -1,48 +1,38 @@
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
-  Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming,
+  Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { say } from '@/audio/narration';
 import { sfx } from '@/audio/sfx';
 import { lessonById } from '@/content/catalogue';
-import { stickerSource } from '@/content/stickers';
+import { Art } from '@/design/art';
 import { Icon } from '@/design/icons';
 import { useLayout } from '@/design/layout';
-import { calmEnter, durations, springs, thud } from '@/design/motion';
-import { BigButton, RoundButton, Sheet, SpeechBubble, Txt } from '@/design/primitives';
-import { colors, radii, space } from '@/design/tokens';
+import { calmEnter, durations } from '@/design/motion';
+import { ScreenBackground } from '@/design/paper';
+import { Button, Card, RoundButton, SpeechBubble, Txt } from '@/design/primitives';
+import { colors } from '@/design/tokens';
+import { TabBar, tabBarSpace } from '@/features/home/TabBar';
 import { Mascot } from '@/features/mascot/Mascot';
 import { useApp } from '@/store/useApp';
 
+/** The child's drawings, one polaroid per page; pages turn like a book. */
 export default function Sketchbook() {
-  const { new: fresh, sticker, themeDone } = useLocalSearchParams<{ new?: string; sticker?: string; themeDone?: string }>();
-  const { t, i18n } = useTranslation();
+  const { new: fresh, themeDone } = useLocalSearchParams<{ new?: string; themeDone?: string }>();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const L = useLayout();
   const reduce = useReducedMotion();
   const entries = useApp((s) => s.sketchbook);
+  const name = useApp((s) => s.childName);
   const [page, setPage] = useState(() => Math.max(0, entries.findIndex((e) => e.id === fresh)));
   const flip = useSharedValue(0);
   const fade = useSharedValue(1);
-  const stamp = useSharedValue(sticker ? 0 : 1);
-
-  useEffect(() => {
-    if (!sticker) return;
-    const t0 = setTimeout(() => {
-      thud();
-      sfx('stamp');
-      if (reduce) stamp.value = withTiming(1, { duration: durations.fade });
-      else stamp.value = withSequence(withTiming(1.4, { duration: 1 }), withSpring(0.92, springs.tap), withSpring(1, springs.tap));
-      say(['stickers.new'], i18n.language);
-    }, 500);
-    return () => clearTimeout(t0);
-  }, [sticker, reduce, stamp, i18n.language]);
 
   const turn = (dir: 1 | -1) => {
     const next = page + dir;
@@ -64,77 +54,85 @@ export default function Sketchbook() {
 
   const pageStyle = useAnimatedStyle(() => ({
     opacity: fade.value,
-    transform: [{ perspective: 1200 }, { rotateY: `${flip.value}deg` }],
-  }));
-  const stampStyle = useAnimatedStyle(() => ({
-    opacity: Math.min(1, stamp.value * 2),
-    transform: [{ scale: stamp.value }, { rotate: `${(1 - Math.min(1, stamp.value)) * -8}deg` }],
+    transform: [{ perspective: 1200 }, { rotateY: `${flip.value}deg` }, { rotate: '-2deg' }],
   }));
 
   const entry = entries[page];
-  const size = Math.min(L.width - L.gutter * 2 - (L.isTablet ? 220 : 0), L.height - insets.top - insets.bottom - 260);
-  const stickerSrc = sticker ? stickerSource(sticker) : undefined;
+  const headTop = insets.top + (L.isTablet ? L.s(12) : 8);
+  const bottom = tabBarSpace(L.isTablet, L.s, insets.bottom) + (themeDone ? (L.isTablet ? 110 : 96) : 0);
+  const navW = L.isTablet ? L.s(64) : 52;
+  const size = Math.min(
+    L.width - L.gutter * 2 - (navW + 16) * 2,
+    L.height - headTop - (L.isTablet ? L.s(80) : 64) - bottom - (L.isTablet ? L.s(110) : 70),
+  );
+  const title = entry ? t(lessonById(entry.lessonId)?.titleKey ?? '') : '';
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top + space.sm, paddingBottom: insets.bottom + space.sm, paddingHorizontal: insets.left + L.gutter }]}>
-      <View style={styles.top}>
-        <RoundButton label={t('lesson.exit')} onPress={() => router.dismissTo('/')} testID="sketchbook-home">
-          <Icon name="home" size={38} />
-        </RoundButton>
-        <Txt variant="title" style={{ flex: 1, marginLeft: space.md }} numberOfLines={1} fit>{t('sketchbook.title')}</Txt>
-        {entries.length > 0 && <Txt variant="label" color="inkSoft">{t('sketchbook.page', { n: page + 1, total: entries.length })}</Txt>}
+    <View style={styles.screen}>
+      <ScreenBackground name="sticker" />
+      <View style={[styles.top, { paddingTop: headTop, paddingHorizontal: L.gutter }]}>
+        <Txt variant="title" style={{ flex: 1 }} numberOfLines={1} fit>{t('sketchbook.title')}</Txt>
+        {entries.length > 0 && <Txt variant="label" color="cocoaSoft">{t('sketchbook.page', { n: page + 1, total: entries.length })}</Txt>}
       </View>
 
       {!entry ? (
-        <View style={styles.empty}>
-          <Mascot pose="point" size={220} />
-          <SpeechBubble tail="bottom" maxWidth={460}>
-            <Txt variant="heading" align="center">{t('sketchbook.empty')}</Txt>
+        <View style={[styles.empty, { paddingBottom: bottom }]}>
+          <Mascot pose="pencil" size={L.isTablet ? 240 : 180} />
+          <SpeechBubble tail="topLeft" style={{ maxWidth: 460 }}>
+            <Txt variant="subheading" align="center">{t('sketchbook.empty')}</Txt>
           </SpeechBubble>
-          <BigButton label={t('home.letsDraw')} icon={<Icon name="pencil" size={32} />} onPress={() => router.dismissTo('/')} />
+          <Button label={t('home.letsDraw')} onPress={() => router.dismissTo('/')} />
         </View>
       ) : (
-        <View style={styles.book}>
-          <RoundButton label={t('sketchbook.prev')} onPress={() => turn(-1)} disabled={page === 0} style={{ opacity: page === 0 ? 0.4 : 1 }} testID="page-prev">
-            <Icon name="back" size={40} />
+        <View style={[styles.book, { paddingBottom: bottom, gap: 16 }]}>
+          <RoundButton label={t('sketchbook.prev')} size={navW} onPress={() => turn(-1)} disabled={page === 0} testID="page-prev">
+            <Icon name="back" size={26} />
           </RoundButton>
           <Animated.View style={pageStyle}>
-            <Sheet style={{ width: size, height: size, borderRadius: radii.lg, padding: space.lg }} seed={page + 3}>
-              {entry.pictureUri ? (
-                <Image source={{ uri: entry.pictureUri }} style={{ flex: 1 }} contentFit="contain" />
-              ) : null}
-              <Txt variant="label" color="inkSoft" align="center">{t(lessonById(entry.lessonId)?.titleKey ?? '')}</Txt>
-            </Sheet>
+            <Card radius={18} hard={8} hardColor="rgba(176,116,18,0.25)" style={{ width: size, padding: 16, paddingBottom: 12 }}>
+              <View style={[styles.photo, { height: size - 32 }]}>
+                {entry.pictureUri ? <Image source={{ uri: entry.pictureUri }} style={StyleSheet.absoluteFill} contentFit="contain" /> : null}
+              </View>
+              <Txt variant="subheading" align="center" numberOfLines={1} fit style={{ marginTop: 10 }}>
+                {title}
+                {name ? <Txt variant="body" color="cocoaSoft">{`  ${t('complete.by', { name })}`}</Txt> : null}
+              </Txt>
+            </Card>
           </Animated.View>
-          <RoundButton label={t('sketchbook.nextPage')} onPress={() => turn(1)} disabled={page >= entries.length - 1} style={{ opacity: page >= entries.length - 1 ? 0.4 : 1 }} testID="page-next">
-            <Icon name="next" size={40} />
+          <RoundButton label={t('sketchbook.nextPage')} size={navW} onPress={() => turn(1)} disabled={page >= entries.length - 1} testID="page-next">
+            <Icon name="next" size={26} />
           </RoundButton>
+        </View>
+      )}
+
+      {entry && L.isTablet && (
+        <View style={{ position: 'absolute', left: L.gutter - 6, bottom: tabBarSpace(L.isTablet, L.s, insets.bottom) + 8 }} pointerEvents="none">
+          <Mascot pose="draw" size={L.s(150)} />
         </View>
       )}
 
       {themeDone && (
-        <Animated.View entering={calmEnter} style={styles.themeDone}>
-          <Txt variant="heading" align="center">{t('theme.complete', { theme: t(`theme.${themeDone}`) })}</Txt>
-          <BigButton label={t('certificate.ask')} color="sun" icon={<Icon name="certificate" size={32} />}
-            onPress={() => router.push(`/gate?next=certificate&theme=${themeDone}`)} testID="certificate-ask" />
+        <Animated.View entering={calmEnter} style={[styles.themeDone, { left: L.gutter, right: L.gutter, bottom: tabBarSpace(L.isTablet, L.s, insets.bottom) + 12 }]}>
+          <Card radius={28} style={styles.themeCard}>
+            <Art name="trophy" size={56} />
+            <Txt variant="label" style={{ flex: 1 }} numberOfLines={2}>{t('theme.complete', { theme: t(`theme.${themeDone}`) })}</Txt>
+            <Button kind="secondary" size="md" label={t('certificate.ask')} icon={<Icon name="lock" size={20} />}
+              onPress={() => router.push(`/gate?next=certificate&theme=${themeDone}`)} testID="certificate-ask" />
+          </Card>
         </Animated.View>
       )}
 
-      {stickerSrc && (
-        <Animated.View style={[styles.stamp, stampStyle]} pointerEvents="none">
-          <Image source={stickerSrc} style={{ width: 170, height: 170 }} contentFit="contain" />
-          <Txt variant="heading" color="coral" align="center">{t('stickers.new')}</Txt>
-        </Animated.View>
-      )}
+      <TabBar active="drawings" testPrefix="sketchbook" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.lilacSoft },
-  top: { flexDirection: 'row', alignItems: 'center' },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.lg },
-  book: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.md },
-  stamp: { position: 'absolute', right: space.xl, bottom: space.xxl, alignItems: 'center' },
-  themeDone: { alignItems: 'center', gap: space.sm, paddingBottom: space.md },
+  screen: { flex: 1, backgroundColor: colors.cream },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 20, paddingHorizontal: 24 },
+  book: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  photo: { backgroundColor: colors.paper, borderRadius: 10, overflow: 'hidden' },
+  themeDone: { position: 'absolute' },
+  themeCard: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 16 },
 });

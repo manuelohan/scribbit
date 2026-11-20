@@ -5,7 +5,7 @@ import { colors, type ColorName } from '../design/tokens';
 import { combined } from './paths';
 
 /** Static render of a lesson's finished line drawing, scaled into a square. */
-export function DrawingPreview({ strokes, size, color = 'ink', strokeWidth = 11, opacity = 0.9 }: {
+export function DrawingPreview({ strokes, size, color = 'cocoa', strokeWidth = 11, opacity = 0.9 }: {
   strokes: string[]; size: number; color?: ColorName; strokeWidth?: number; opacity?: number;
 }) {
   const path = combined(strokes);

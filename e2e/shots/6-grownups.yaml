@@ -4,10 +4,12 @@ appId: click.flyme.scribbit
     id: alive-save
 - extendedWaitUntil:
     visible:
-      id: sketchbook-home
+      id: complete-keep
     timeout: 20000
 - tapOn:
-    id: sketchbook-home
+    id: complete-keep
+- tapOn:
+    id: back
 - tapOn:
     id: grownups-entry
 - tapOn:

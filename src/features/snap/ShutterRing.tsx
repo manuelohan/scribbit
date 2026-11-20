@@ -20,9 +20,10 @@ export function ShutterRing({ label, count, fill, disabled, onPress }: {
   const end = useDerivedValue(() => fill.value);
   return (
     <PressableScale accessibilityLabel={label} testID="shutter" onPress={onPress} disabled={disabled} style={styles.wrap}>
+      <View style={styles.hard} />
       <View style={styles.outer} />
       <Canvas style={StyleSheet.absoluteFill}>
-        <Path path={ring} style="stroke" strokeWidth={10} strokeCap="round" color={colors.paper} start={0} end={end} />
+        <Path path={ring} style="stroke" strokeWidth={10} strokeCap="round" color={colors.white} start={0} end={end} />
       </Canvas>
       <View style={styles.inner}>{count !== null && <Txt variant="title">{String(count)}</Txt>}</View>
     </PressableScale>
@@ -31,6 +32,7 @@ export function ShutterRing({ label, count, fill, disabled, onPress }: {
 
 const styles = StyleSheet.create({
   wrap: { width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' },
+  hard: { ...StyleSheet.absoluteFillObject, top: 7, bottom: -7, borderRadius: SIZE / 2, backgroundColor: colors.coralShadow },
   outer: { ...StyleSheet.absoluteFillObject, borderRadius: SIZE / 2, backgroundColor: colors.coral },
-  inner: { width: SIZE - 40, height: SIZE - 40, borderRadius: (SIZE - 40) / 2, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center' },
+  inner: { width: SIZE - 40, height: SIZE - 40, borderRadius: (SIZE - 40) / 2, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
 });

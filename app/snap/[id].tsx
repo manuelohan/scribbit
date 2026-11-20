@@ -8,10 +8,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sfx } from '@/audio/sfx';
 import { lessonById } from '@/content/catalogue';
+import { Art, type ArtName } from '@/design/art';
 import { Icon } from '@/design/icons';
 import { useLayout } from '@/design/layout';
 import { calmEnter } from '@/design/motion';
-import { BigButton, Pill, RoundButton, SpeechBubble, Txt } from '@/design/primitives';
+import { Button, Clay, RoundButton, SpeechBubble, Txt } from '@/design/primitives';
 import { colors, space } from '@/design/tokens';
 import { liftPhoto, MIN_CONFIDENCE, qaPhoto } from '@/engine/alive/lift';
 import { useSession } from '@/features/lesson/session';
@@ -19,6 +20,16 @@ import { Mascot } from '@/features/mascot/Mascot';
 import { CornerGuides } from '@/features/snap/CornerGuides';
 import { ShutterRing } from '@/features/snap/ShutterRing';
 import { useApp } from '@/store/useApp';
+
+/** A small white chip with a 3D icon (privacy note, photo tips). */
+function Chip({ art, icon, label }: { art?: ArtName; icon?: React.ReactNode; label: string }) {
+  return (
+    <Clay level="chip" radius={24} style={styles.chip} accessible accessibilityLabel={label}>
+      {art ? <Art name={art} size={32} /> : icon}
+      <Txt variant="label" numberOfLines={2} style={{ flexShrink: 1 }}>{label}</Txt>
+    </Clay>
+  );
+}
 
 type Phase = 'ready' | 'counting' | 'thinking' | 'found' | 'retry' | 'noCamera';
 
@@ -110,14 +121,14 @@ export default function SnapScreen() {
       {showCamera ? (
         <CameraView ref={camera} style={StyleSheet.absoluteFill} facing="back" animateShutter={false} />
       ) : (
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.ink }]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.cocoa }]} />
       )}
       <View style={[styles.top, { paddingHorizontal: L.gutter }]}>
-        <RoundButton label={t('lesson.back')} onPress={() => router.back()} testID="snap-back">
-          <Icon name="back" size={38} />
+        <RoundButton label={t('lesson.back')} size={L.isTablet ? 64 : 52} onPress={() => router.back()} testID="snap-back">
+          <Icon name="back" size={26} />
         </RoundButton>
-        <Pill label={t('snap.private')} icon={<Icon name="shield" size={26} color="mint" />} minHeight={52} disabled />
-        <View style={{ width: 88 }} />
+        <Chip icon={<Icon name="shield" size={26} color="mint" />} label={t('snap.private')} />
+        <View style={{ width: L.isTablet ? 64 : 52 }} />
       </View>
 
       <View style={styles.middle}>
@@ -126,33 +137,33 @@ export default function SnapScreen() {
         </View>
         {L.isTablet && (
           <View style={styles.helper}>
-            <SpeechBubble tail="bottom" maxWidth={240}>
-              <Txt variant="heading">{line}</Txt>
+            <SpeechBubble tail="bottomLeft">
+              <Txt variant="subheading">{line}</Txt>
             </SpeechBubble>
-            <Mascot pose={phase === 'thinking' ? 'think' : phase === 'found' ? 'jump' : 'point'} size={200} />
+            <Mascot pose={phase === 'thinking' ? 'think' : phase === 'found' ? 'cheer' : 'point'} size={200} />
           </View>
         )}
       </View>
 
       {!L.isTablet && (
         <View style={styles.phoneLine}>
-          <SpeechBubble tail="bottom" maxWidth={L.width - 40}>
-            <Txt variant="label">{line}</Txt>
+          <SpeechBubble tail="none" style={{ maxWidth: L.width - 40 }}>
+            <Txt variant="subheading">{line}</Txt>
           </SpeechBubble>
         </View>
       )}
 
       {phase === 'retry' && (
         <Animated.View entering={calmEnter} style={styles.tips}>
-          <Pill label={t('snap.tipLight')} icon={<Icon name="sparkles" size={26} color="sun" />} minHeight={52} disabled />
-          <Pill label={t('snap.tipFlat')} icon={<Icon name="paper" size={26} />} minHeight={52} disabled />
-          <Pill label={t('snap.tipFill')} icon={<Icon name="camera" size={26} />} minHeight={52} disabled />
+          <Chip art="bolt" label={t('snap.tipLight')} />
+          <Chip art="pencil" label={t('snap.tipFlat')} />
+          <Chip art="camera" label={t('snap.tipFill')} />
         </Animated.View>
       )}
 
       <View style={styles.bottom}>
         {phase === 'noCamera' || (phase === 'retry' && failures >= 2) ? (
-          <BigButton label={t('snap.onScreen')} color="sun" icon={<Icon name="tablet" size={34} />} onPress={drawOnScreen} testID="draw-on-screen" />
+          <Button label={t('snap.onScreen')} art="pencil" onPress={drawOnScreen} testID="draw-on-screen" />
         ) : (
           <ShutterRing label={t('snap.shutter')} count={count} fill={fill} disabled={phase === 'counting' || phase === 'thinking' || phase === 'found'} onPress={shoot} />
         )}
@@ -162,10 +173,11 @@ export default function SnapScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.ink },
+  screen: { flex: 1, backgroundColor: colors.cocoa },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, paddingHorizontal: 16, paddingVertical: 6, maxWidth: 360 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   middle: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.lg },
-  helper: { alignItems: 'center', width: 240 },
+  helper: { alignItems: 'center', width: 260, gap: 12 },
   phoneLine: { alignItems: 'center', marginBottom: space.sm },
   tips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.sm, paddingHorizontal: space.md, marginBottom: space.md },
   bottom: { alignItems: 'center', minHeight: 140, justifyContent: 'center' },
