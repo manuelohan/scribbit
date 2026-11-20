@@ -81,6 +81,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'android.permission.READ_MEDIA_IMAGES',
       'android.permission.READ_EXTERNAL_STORAGE',
       'android.permission.ACCESS_MEDIA_LOCATION',
+      'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+      'android.permission.SYSTEM_ALERT_WINDOW',
       'com.google.android.gms.permission.AD_ID',
     ],
   },
