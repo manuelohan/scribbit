@@ -18,3 +18,10 @@ export function rewardFor(lessonId: string, owned: readonly StickerId[]): Sticke
   const pool = fresh.length ? fresh : UNIVERSAL_IDS;
   return pool[Math.floor(Math.random() * pool.length)] ?? 'u:star';
 }
+
+/** A universal sticker the child does not have yet (challenge rewards). */
+export function universalReward(owned: readonly StickerId[]): StickerId {
+  const fresh = UNIVERSAL_IDS.filter((u) => !owned.includes(u));
+  const pool = fresh.length ? fresh : UNIVERSAL_IDS;
+  return pool[Math.floor(Math.random() * pool.length)] ?? 'u:star';
+}

@@ -1,21 +1,22 @@
-import type { IconName } from '../../design/icons';
+import type { ArtName } from '../../design/art';
 
-export type Tool = 'fill' | 'crayon' | 'glitter' | 'rainbow' | 'sticker';
+export type Tool = 'fill' | 'crayon' | 'brush' | 'glitter' | 'rainbow' | 'sticker';
 
-export const TOOLS: { id: Tool; icon: IconName; labelKey: string }[] = [
-  { id: 'fill', icon: 'bucket', labelKey: 'tool.fill' },
-  { id: 'crayon', icon: 'crayon', labelKey: 'tool.crayon' },
-  { id: 'glitter', icon: 'glitter', labelKey: 'tool.glitter' },
-  { id: 'rainbow', icon: 'rainbow', labelKey: 'tool.rainbow' },
-  { id: 'sticker', icon: 'star', labelKey: 'tool.sticker' },
+/** Fill / Crayon / Brush / Glitter / Magic (rainbow) in 3D, then the child's stickers. */
+export const TOOLS: { id: Tool; art: ArtName; labelKey: string }[] = [
+  { id: 'fill', art: 'bucket', labelKey: 'tool.fill' },
+  { id: 'crayon', art: 'crayon', labelKey: 'tool.crayon' },
+  { id: 'brush', art: 'brush', labelKey: 'tool.brush' },
+  { id: 'glitter', art: 'glitter', labelKey: 'tool.glitter' },
+  { id: 'rainbow', art: 'wand', labelKey: 'tool.magic' },
+  { id: 'sticker', art: 'star', labelKey: 'tool.sticker' },
 ];
 
-/** Twelve friendly pencil-box colours (mockup 5), each with a spoken-free swatch. */
+/** Ten big pencil-box colours (v2 palette card). */
 export const SWATCHES = [
-  '#FFC93C', '#F7C98B', '#FF9F45', '#FF6B57',
-  '#6CBF4E', '#5ED3A0', '#4FB3FF', '#C2416B',
-  '#A98BFF', '#C9A7FF', '#9B6A3C', '#3B302A',
+  '#FF7A59', '#FFC23D', '#FFE45C', '#5CC8A8', '#6EC3F5',
+  '#7C8CF8', '#C78BFA', '#FF9EC4', '#A0673A', '#4A3F35',
 ];
 
 /** Tool widths in lifted-image pixels (the lift is ~1024 px on its long side). */
-export const WIDTHS = { crayon: 22, glitter: 18, rainbow: 26 } as const;
+export const WIDTHS = { crayon: 22, brush: 44, glitter: 18, rainbow: 26 } as const;

@@ -1,5 +1,5 @@
 import {
-  AlphaType, Canvas, ColorType, Group, Oval, Path, Skia, type SkImage,
+  AlphaType, Canvas, ColorType, Group, Path, Rect, Shadow, Skia, type SkImage,
 } from '@shopify/react-native-skia';
 import React, { useMemo } from 'react';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -43,11 +43,11 @@ type Props = {
 
 /** Fits the drawing (not the whole photo) into the stage with breathing room. */
 function fitBox(rig: RigInput, w: number, h: number) {
-  const k = Math.min((w * 0.78) / rig.box.width, (h * 0.8) / rig.box.height);
+  const k = Math.min((w * 0.66) / rig.box.width, (h * 0.7) / rig.box.height);
   return {
     k,
     ox: w / 2 - (rig.box.x + rig.box.width / 2) * k,
-    oy: h * 0.47 - (rig.box.y + rig.box.height / 2) * k,
+    oy: h * 0.5 - (rig.box.y + rig.box.height / 2) * k,
   };
 }
 
@@ -98,7 +98,7 @@ export function AliveStage(p: Props) {
     p.onFill(id, prev);
   };
 
-  const drawing = p.mode === 'colour' && (p.tool === 'crayon' || p.tool === 'glitter' || p.tool === 'rainbow');
+  const drawing = p.mode === 'colour' && (p.tool === 'crayon' || p.tool === 'brush' || p.tool === 'glitter' || p.tool === 'rainbow');
   const tap = Gesture.Tap()
     .maxDuration(400)
     .onEnd((e) => {
@@ -151,18 +151,19 @@ export function AliveStage(p: Props) {
     ];
   });
   const liveColor = p.tool === 'glitter' ? colors.sun : p.tool === 'rainbow' ? colors.sky : p.color;
-  const groundW = p.rig.box.width * k * 1.25;
+  const paperSide = Math.min(Math.max(p.rig.box.width, p.rig.box.height) * k * 1.32, p.width * 0.86, p.height * 0.96);
+  const paperCx = ox + (p.rig.box.x + p.rig.box.width / 2) * k;
+  const paperCy = oy + (p.rig.box.y + p.rig.box.height / 2) * k;
 
   return (
     <GestureDetector gesture={gesture}>
       <Canvas style={{ width: p.width, height: p.height }}>
-        <Oval
-          x={p.width / 2 - groundW / 2}
-          y={oy + (p.rig.box.y + p.rig.box.height) * k - 22}
-          width={groundW}
-          height={52}
-          color={colors.mintSoft}
-        />
+        {/* The child's sheet of paper, tilted −4°, under the drawing. */}
+        <Group transform={[{ translateX: paperCx }, { translateY: paperCy }, { rotate: -0.07 }]}>
+          <Rect x={-paperSide / 2} y={-paperSide / 2} width={paperSide} height={paperSide} color="#EDEBE6">
+            <Shadow dx={0} dy={6} blur={10} color="rgba(120,80,30,0.18)" />
+          </Rect>
+        </Group>
         <Group transform={figureTransform}>
           {p.mode === 'alive' && p.texture ? (
             <MeshFigure

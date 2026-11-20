@@ -5,7 +5,7 @@ import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
 
 import { colors } from '../../design/tokens';
 
-const COLORS = [colors.coral, colors.sun, colors.sky, colors.mint, colors.lilac];
+const COLORS = [colors.coral, colors.honeyDeep, colors.sky, colors.mint, colors.grape];
 
 type Particle = { x: number; y: number; vx: number; vy: number; spin: number; size: number; c: number };
 

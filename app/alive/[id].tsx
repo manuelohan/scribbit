@@ -11,11 +11,12 @@ import { say, stop } from '@/audio/narration';
 import { sfx } from '@/audio/sfx';
 import { MUSIC_FILES } from '@/audio/sfxFiles';
 import { lessonById } from '@/content/catalogue';
-import { rewardFor, stickerSource, UNIVERSAL_IDS } from '@/content/stickers';
+import { rewardFor, stickerSource, universalReward, UNIVERSAL_IDS } from '@/content/stickers';
 import { Icon } from '@/design/icons';
 import { useLayout } from '@/design/layout';
 import { springs } from '@/design/motion';
-import { BigButton, SpeechBubble, Txt } from '@/design/primitives';
+import { ScreenBackground } from '@/design/paper';
+import { Button, Card, RoundButton, SpeechBubble, Txt } from '@/design/primitives';
 import { colors, space } from '@/design/tokens';
 import { alignAnchors, eyeRadius } from '@/engine/alive/align';
 import { Confetti } from '@/engine/alive/Confetti';
@@ -24,7 +25,8 @@ import { liftPhoto, qaColour } from '@/engine/alive/lift';
 import type { Motion, RigInput } from '@/engine/alive/rig';
 import { AliveStage, type StageMode } from '@/features/alive/AliveStage';
 import { inkSnapshot, loadSkImage, savePicture, snapshotFigure } from '@/features/alive/compose';
-import { DanceRail, StickerRail, SwatchRail, ToolRail } from '@/features/colour/ColourRails';
+import { StageDecor } from '@/features/alive/StageDecor';
+import { MoveChips, PaletteCard } from '@/features/colour/Palette';
 import { SWATCHES, WIDTHS, type Tool } from '@/features/colour/tools';
 import { useFigureEdits } from '@/features/colour/useFigureEdits';
 import { finishedThemes } from '@/features/grownups/exports';
@@ -50,7 +52,7 @@ export default function AliveScreen() {
   const [mode, setMode] = useState<StageMode>('alive');
   const [dancing, setDancing] = useState(false);
   const [tool, setTool] = useState<Tool>('fill');
-  const [color, setColor] = useState(SWATCHES[3]!);
+  const [color, setColor] = useState(SWATCHES[0]!);
   const [sticker, setSticker] = useState(UNIVERSAL_IDS[0] ?? 'u:star');
   const [stickerImages, setStickerImages] = useState<Record<string, SkImage>>({});
   const [texture, setTexture] = useState<SkImage | null>(null);
@@ -126,6 +128,7 @@ export default function AliveScreen() {
     if (!reduce) setConfetti((c) => c + 1);
     sfx('happy');
     say(['alive.title'], i18n.language);
+    if (lesson) app.earnStars(lesson.id, 'alive');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded, texture]);
 
@@ -157,13 +160,6 @@ export default function AliveScreen() {
   }, [stickerImages]);
 
   if (!lesson) return null;
-  const landscape = L.isTablet && L.isLandscape;
-  const sideW = landscape ? 2 * (88 + space.sm) : 0;
-  const stageW = L.width - insets.left - insets.right - L.gutter * 2 - (landscape ? sideW * 2 + space.lg * 2 : 0);
-  const titleH = L.isTablet ? 84 : 56;
-  const bottomH = 88 + space.lg;
-  const railsH = landscape ? 0 : 2 * (88 + space.md);
-  const stageH = L.height - insets.top - insets.bottom - titleH - bottomH - railsH - space.lg;
   const ownedStickers = [...app.stickers.filter((s) => s.startsWith('l:')), ...UNIVERSAL_IDS];
 
   const goColour = () => {
@@ -171,20 +167,17 @@ export default function AliveScreen() {
     setDancing(false);
     motion.value = 'still';
   };
-  const goDance = () => {
+  const pickMove = (m: Motion) => {
     // Dev-only: colour the drawing first so store screenshots are reproducible.
     if (qaColour() && session.lift && edits.strokes.length === 0 && Object.keys(edits.fills).length === 0) {
       const kid = ['#FF9F45', '#FF9F45', '#FFC93C', '#F7C98B', '#FF6B57', '#A98BFF', '#4FB3FF', '#6CBF4E', '#C2416B', '#5ED3A0'];
       for (let r = 1; r <= Math.min(10, session.lift.regionCount); r++) edits.fill(r, kid[r - 1]!);
     }
+    setMotionJs(m);
     setMode('alive');
     setDancing(true);
-    motion.value = reduce ? 'pulse' : motionJs;
-    if (!reduce) hop.value = withSequence(withSpring(1, springs.tap), withSpring(0, springs.card));
-  };
-  const pickDance = (m: Motion) => {
-    setMotionJs(m);
     motion.value = reduce ? 'pulse' : m;
+    if (!reduce) hop.value = withSequence(withSpring(1, springs.tap), withSpring(0, springs.card));
   };
   const save = async () => {
     if (!loaded || !session.lift || saving) return;
@@ -196,113 +189,190 @@ export default function AliveScreen() {
     const before = finishedThemes([lesson.theme], app.completed).length > 0;
     app.completeLesson(lesson.id);
     const after = finishedThemes([lesson.theme], useApp.getState().completed).length > 0;
-    const reward = rewardFor(lesson.id, app.stickers);
+    // Stars for doing it (never for how it looks), then today's sticker challenges.
+    app.earnStars(lesson.id, 'alive');
+    app.earnStars(lesson.id, 'saved');
+    const gained = (useApp.getState().stars[lesson.id] ?? 0) - session.starsAtStart;
+    const used = [...Object.values(edits.fills), ...edits.strokes.map((x) => x.color)];
+    const challengesDone = app.recordSave(lesson.id, lesson.theme, used);
+    const reward = rewardFor(lesson.id, useApp.getState().stickers);
     const isNew = app.addSticker(reward);
+    challengesDone.forEach(() => app.addSticker(universalReward(useApp.getState().stickers)));
     sfx('stamp');
-    const extra = `${isNew ? `&sticker=${encodeURIComponent(reward)}` : ''}${!before && after ? `&themeDone=${lesson.theme}` : ''}`;
-    router.replace(`/sketchbook?new=${entryId}${extra}`);
+    const q = new URLSearchParams({ gained: String(Math.max(0, gained)) });
+    if (isNew) q.set('sticker', reward);
+    if (challengesDone.length) q.set('challenges', String(challengesDone.length));
+    if (!before && after) q.set('themeDone', lesson.theme);
+    router.replace(`/complete/${entryId}?${q.toString()}`);
+  };
+  const drawAgain = () => {
+    stop();
+    useSession.setState({ lessonId: null });
+    router.replace(`/lesson/${lesson.id}`);
   };
 
   if (failed) {
     return (
       <View style={[styles.screen, styles.center, { paddingTop: insets.top }]}>
+        <ScreenBackground name="alive" />
         <Mascot pose="think" size={220} />
-        <SpeechBubble tail="bottom">
+        <SpeechBubble>
           <Txt variant="heading">{t('snap.retry')}</Txt>
         </SpeechBubble>
-        <BigButton label={t('lesson.back')} color="sun" icon={<Icon name="back" size={32} />} onPress={() => router.back()} />
+        <Button kind="secondary" label={t('lesson.back')} icon={<Icon name="back" size={24} />} onPress={() => router.back()} />
       </View>
     );
   }
 
-  const colourRails = mode === 'colour';
-  const leftRail = colourRails ? (
-    <ToolRail tool={tool} onTool={(x) => { setTool(x); if (x === 'sticker') ensureSticker(sticker); }} onUndo={edits.undo} canUndo={edits.canUndo} horizontal={!landscape} />
-  ) : null;
-  const rightRail = colourRails ? (
-    tool === 'sticker' ? (
-      <StickerRail stickers={ownedStickers} selected={sticker} onPick={(s) => { setSticker(s); ensureSticker(s); }} horizontal={!landscape} />
-    ) : (
-      <SwatchRail color={color} onColor={setColor} horizontal={!landscape} />
-    )
-  ) : dancing ? (
-    <DanceRail motion={motionJs} onMotion={pickDance} horizontal={!landscape} />
-  ) : null;
+  // Layout (v2 reference): title, the photo card, move chips, the palette card, then the buttons.
+  // Landscape iPads put the chips, palette and buttons in a column beside the stage.
+  const landscape = L.isTablet && L.isLandscape;
+  const headH = L.isTablet ? L.s(64) : 52;
+  const top = insets.top + (L.isTablet ? L.s(10) : 6);
+  const stageTop = top + headH + (L.isTablet ? L.s(36) : 14);
+  const chipsH = L.isTablet ? L.s(61) : 51;
+  const paletteH = L.isTablet ? L.s(212) : 128;
+  const buttonsH = L.isTablet ? L.s(75) : 63;
+  const bottom = (L.isTablet ? L.s(40) : 10) + insets.bottom;
+  const gapA = L.isTablet ? L.s(26) : 12;
+  const gapB = L.isTablet ? L.s(25) : 12;
+  const gapC = L.isTablet ? L.s(30) : 14;
+  const innerW = L.width - insets.left - insets.right - L.gutter * 2;
+  const railW = landscape ? Math.min(L.s(520), innerW * 0.46) : innerW;
+  const stageW = landscape ? innerW - railW - L.s(28) : innerW;
+  const stageH = landscape
+    ? L.height - stageTop - bottom
+    : L.height - stageTop - gapA - chipsH - gapB - paletteH - gapC - buttonsH - bottom;
+  const showMotion: Motion | null = dancing ? motionJs : null;
+  const radius = L.isTablet ? L.s(40) : 28;
+
+  const stage = (
+    <Card radius={radius} bg={colors.paper} style={{ width: stageW, height: stageH }}>
+      <View style={[StyleSheet.absoluteFill, { borderRadius: radius, overflow: 'hidden' }]}>
+        {loaded && rig ? (
+          <AliveStage
+            width={stageW}
+            height={stageH}
+            image={{ ...loaded, palette }}
+            texture={texture}
+            mode={mode}
+            rig={rig}
+            motion={motion}
+            hop={hop}
+            lift={lift}
+            eyeRadius={eyeR}
+            strokes={edits.strokes}
+            stickers={placed}
+            fills={edits.fills}
+            tool={tool}
+            color={color}
+            toolWidth={WIDTHS[tool as keyof typeof WIDTHS] ?? WIDTHS.crayon}
+            onFill={(region) => {
+              sfx('fill', 0.7);
+              edits.fill(region, color);
+            }}
+            onStroke={(points) => {
+              const kind = tool === 'glitter' || tool === 'rainbow' || tool === 'brush' ? tool : 'crayon';
+              edits.addStroke({ tool: kind, color, points, width: WIDTHS[kind] });
+            }}
+            onStickerTap={(x, y) => {
+              const size = Math.max(rig.box.width, rig.box.height) * 0.2;
+              sfx('stamp', 0.8);
+              ensureSticker(sticker);
+              edits.addSticker({ key: `${Date.now()}`, sticker, x, y, size, rotate: (Math.random() - 0.5) * 0.4 });
+            }}
+            onFigureTap={(x, y) => {
+              sfx('pop', 0.7);
+              setSparkle((s) => ({ n: s.n + 1, x, y }));
+              if (!reduce) hop.value = withSequence(withSpring(0.6, springs.tap), withDelay(80, withSpring(0, springs.card)));
+            }}
+          />
+        ) : (
+          <View style={styles.center}>
+            <Mascot pose="think" size={L.isTablet ? 200 : 140} />
+            <Txt variant="subheading" color="cocoaSoft">{t('snap.thinking')}</Txt>
+          </View>
+        )}
+        {loaded && <StageDecor width={stageW} height={stageH} motion={showMotion} />}
+        {sparkle.n > 0 && <Confetti trigger={sparkle.n} width={stageW} height={stageH} burst={{ x: sparkle.x, y: sparkle.y }} />}
+      </View>
+      <View style={[styles.photoChip, { left: L.isTablet ? L.s(24) : 14, top: L.isTablet ? L.s(22) : 12, height: L.isTablet ? L.s(40) : 32 }]} pointerEvents="none">
+        <View style={styles.photoDot} />
+        <Txt variant="small" color="white" numberOfLines={1}>{t(session.source === 'paper' ? 'alive.photoChip' : 'alive.screenChip')}</Txt>
+      </View>
+    </Card>
+  );
+
+  const controls = (
+    <>
+      <MoveChips motion={showMotion} onMotion={pickMove} />
+      <View style={{ height: gapB }} />
+      <PaletteCard
+        color={color}
+        onColor={(c) => {
+          setColor(c);
+          if (tool === 'sticker') setTool('fill');
+          goColour();
+        }}
+        tool={mode === 'colour' ? tool : null}
+        onTool={(x) => {
+          setTool(x);
+          if (x === 'sticker') ensureSticker(sticker);
+          goColour();
+        }}
+        stickers={ownedStickers}
+        sticker={sticker}
+        onSticker={(x) => {
+          setSticker(x);
+          ensureSticker(x);
+        }}
+      />
+      <View style={{ height: gapC }} />
+      <View style={[styles.buttons, { gap: L.isTablet ? L.s(16) : 10 }]}>
+        <Button kind="secondary" label={t('alive.drawAgain')} onPress={drawAgain} testID="alive-again" style={{ flex: 1 }} size={L.isTablet ? 'lg' : 'md'} />
+        <Button label={t('alive.save')} onPress={save} disabled={saving || !loaded} testID="alive-save" style={{ flex: 1.6 }} size={L.isTablet ? 'lg' : 'md'} />
+      </View>
+    </>
+  );
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top + space.xs, paddingBottom: insets.bottom + space.sm, paddingHorizontal: insets.left + L.gutter }]}>
-      <View style={[styles.title, { height: titleH }]}>
-        <Animated.View entering={reduce ? undefined : ZoomIn.springify().damping(10)}>
-          <Txt variant={L.isTablet ? 'display' : 'title'} color="coral">{t('alive.title')}</Txt>
-        </Animated.View>
-        <View style={styles.mascot} pointerEvents="none">
-          <Mascot pose="jump" eventKey={`${!!texture}-${dancing}`} size={L.isTablet ? 120 : 72} />
+    <View style={styles.screen}>
+      <ScreenBackground name="alive" />
+      <View style={[styles.head, { top, left: insets.left + L.gutter, right: insets.right + L.gutter, height: headH }]}>
+        <RoundButton label={t('lesson.back')} size={headH} onPress={() => router.back()} testID="alive-back">
+          <Icon name="back" size={L.isTablet ? 26 : 22} />
+        </RoundButton>
+        <View style={{ flex: 1, alignItems: 'center', minWidth: 0 }}>
+          <Animated.View entering={reduce ? undefined : ZoomIn.springify().damping(12)}>
+            <Txt variant="title" numberOfLines={1} fit style={!L.isTablet ? { fontSize: 30, lineHeight: 34 } : undefined}>{t('alive.title')}</Txt>
+          </Animated.View>
+          <Txt variant="bodyBold" color="cocoaSoft" numberOfLines={1} fit style={{ marginTop: 4, fontSize: L.isTablet ? L.s(17) : 15 }}>
+            {t('alive.subtitle', { title: t(lesson.titleKey) })}
+          </Txt>
         </View>
+        <RoundButton label={t('lesson.hearAgain')} size={headH} onPress={() => say(['alive.title'], i18n.language)} testID="alive-speak">
+          <Icon name="speaker" size={L.isTablet ? 26 : 22} />
+        </RoundButton>
       </View>
 
-      <View style={[styles.middle, { gap: space.lg }]}>
-        {landscape && <View style={[styles.side, { width: sideW }]}>{leftRail}</View>}
-        <View style={{ width: stageW, height: stageH }}>
-          {loaded && rig ? (
-            <AliveStage
-              width={stageW}
-              height={stageH}
-              image={{ ...loaded, palette }}
-              texture={texture}
-              mode={mode}
-              rig={rig}
-              motion={motion}
-              hop={hop}
-              lift={lift}
-              eyeRadius={eyeR}
-              strokes={edits.strokes}
-              stickers={placed}
-              fills={edits.fills}
-              tool={tool}
-              color={color}
-              toolWidth={tool === 'crayon' ? WIDTHS.crayon : tool === 'glitter' ? WIDTHS.glitter : WIDTHS.rainbow}
-              onFill={(region) => {
-                sfx('fill', 0.7);
-                edits.fill(region, color);
-              }}
-              onStroke={(points) => edits.addStroke({ tool: tool === 'glitter' ? 'glitter' : tool === 'rainbow' ? 'rainbow' : 'crayon', color, points, width: tool === 'crayon' ? WIDTHS.crayon : tool === 'glitter' ? WIDTHS.glitter : WIDTHS.rainbow })}
-              onStickerTap={(x, y) => {
-                const size = Math.max(rig.box.width, rig.box.height) * 0.2;
-                sfx('stamp', 0.8);
-                ensureSticker(sticker);
-                edits.addSticker({ key: `${Date.now()}`, sticker, x, y, size, rotate: (Math.random() - 0.5) * 0.4 });
-              }}
-              onFigureTap={(x, y) => {
-                sfx('pop', 0.7);
-                setSparkle((s) => ({ n: s.n + 1, x, y }));
-                if (!reduce) hop.value = withSequence(withSpring(0.6, springs.tap), withDelay(80, withSpring(0, springs.card)));
-              }}
-            />
-          ) : (
-            <View style={styles.center}>
-              <Mascot pose="think" size={200} />
-              <Txt variant="heading" color="inkSoft">{t('snap.thinking')}</Txt>
-            </View>
-          )}
-          {sparkle.n > 0 && <Confetti trigger={sparkle.n} width={stageW} height={stageH} burst={{ x: sparkle.x, y: sparkle.y }} />}
-        </View>
-        {landscape && <View style={[styles.side, { width: sideW }]}>{rightRail}</View>}
+      <View style={{ position: 'absolute', top: stageTop, left: insets.left + L.gutter, flexDirection: 'row', gap: L.s(28) }}>
+        {stage}
+        {landscape && <View style={{ width: railW, justifyContent: 'center' }}>{controls}</View>}
       </View>
 
-      {!landscape && (mode === 'colour' || dancing) && (
-        <View style={{ height: railsH, justifyContent: 'center' }}>
-          {leftRail}
-          {rightRail}
+      {/* Bunny cheers from the right edge, peeking over the stage. */}
+      <View
+        style={{ position: 'absolute', right: -(L.isTablet ? L.s(14) : 10), top: stageTop + stageH - (L.isTablet ? L.s(150) : 86), transform: [{ rotate: '8deg' }] }}
+        pointerEvents="none"
+      >
+        <Mascot pose="cheer" eventKey={`${!!texture}-${dancing}`} size={L.isTablet ? L.s(210) : 110} />
+      </View>
+
+      {!landscape && (
+        <View style={{ position: 'absolute', top: stageTop + stageH + gapA, left: insets.left + L.gutter, right: insets.right + L.gutter }}>
+          {controls}
         </View>
       )}
-
-      <View style={[styles.bottom, { height: bottomH }]}>
-        <BigButton label={t('alive.color')} color="sky" textColor="paper" icon={<Icon name="bucket" size={L.isTablet ? 32 : 44} color="paper" />} iconOnly={!L.isTablet} onPress={goColour} testID="alive-colour"
-          style={[styles.grow, mode === 'colour' && styles.on]} />
-        <BigButton label={t('alive.dance')} color="lilac" textColor="paper" icon={<Icon name="dance" size={L.isTablet ? 32 : 44} color="paper" />} iconOnly={!L.isTablet} onPress={goDance} testID="alive-dance"
-          style={[styles.grow, dancing && styles.on]} />
-        <BigButton label={t('alive.save')} color="sun" icon={<Icon name="book" size={L.isTablet ? 32 : 44} />} iconOnly={!L.isTablet} onPress={save} disabled={saving || !loaded} testID="alive-save" style={styles.grow} />
-      </View>
       {confetti > 0 && <Confetti trigger={confetti} width={L.width} height={L.height} />}
     </View>
   );
@@ -311,11 +381,11 @@ export default function AliveScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.cream },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.lg },
-  title: { alignItems: 'center', justifyContent: 'center' },
-  mascot: { position: 'absolute', right: 0, top: 0 },
-  middle: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  side: { alignItems: 'center', justifyContent: 'center' },
-  bottom: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, paddingTop: space.md },
-  on: { borderWidth: 4, borderColor: colors.ink },
-  grow: { flex: 1, minWidth: 0, paddingHorizontal: space.md },
+  head: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 16 },
+  photoChip: {
+    position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16,
+    borderRadius: 999, backgroundColor: colors.mint,
+  },
+  photoDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.white },
+  buttons: { flexDirection: 'row', alignItems: 'center' },
 });

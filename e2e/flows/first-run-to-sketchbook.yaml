@@ -1,4 +1,4 @@
-# First run: pick a drawing → follow 4 narrated steps → snap the paper → it's alive → colour → sketchbook.
+# First run: pick a drawing → follow 4 narrated steps → snap the paper → it's alive → colour → dance → complete → sketchbook.
 # Prep: tools/e2e-prep.sh ipad success (drops a fixture photo in place of the simulator camera)
 appId: click.flyme.scribbit
 ---
@@ -36,13 +36,19 @@ appId: click.flyme.scribbit
       id: alive-save
     timeout: 25000
 - tapOn:
-    id: alive-colour
-- tapOn:
     id: swatch-0
+- tapOn:
+    id: dance-bounce
 - tapOn:
     id: alive-save
 - extendedWaitUntil:
     visible:
+      id: complete-sketchbook
+    timeout: 20000
+- assertVisible: "Great drawing!"
+- tapOn:
+    id: complete-sketchbook
+- extendedWaitUntil:
+    visible:
       id: sketchbook-home
     timeout: 20000
-- assertVisible: "New sticker!"

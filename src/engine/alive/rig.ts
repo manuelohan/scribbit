@@ -22,7 +22,7 @@ export type RigInput = {
 };
 
 /** `pulse` is the Reduce Motion dance: a gentle two-beat scale. */
-export type Motion = 'still' | 'idle' | 'bounce' | 'sway' | 'spin' | 'pulse';
+export type Motion = 'still' | 'idle' | 'bounce' | 'sway' | 'jump' | 'spin' | 'pulse';
 
 export const LOCAL_CAP = 0.04;
 export const BEAT_MS = 600;
@@ -97,7 +97,7 @@ export function localOffset(r: RigInput, x: number, y: number, t: number): Pt {
 
 export type Global = { scaleX: number; scaleY: number; rotate: number; tx: number; ty: number };
 
-/** Whole-figure motion: breathing, the intro hop and the three dances. */
+/** Whole-figure motion: breathing, the intro hop and the four moves (dance, wave, jump, spin). */
 export function globalMotion(r: RigInput, motion: Motion, t: number, hop: number): Global {
   'worklet';
   const size = Math.max(r.box.width, r.box.height);
@@ -122,6 +122,22 @@ export function globalMotion(r: RigInput, motion: Motion, t: number, hop: number
     const phase = (t % (BEAT_MS * 2)) / (BEAT_MS * 2);
     rotate = 0.12 * Math.sin(2 * Math.PI * phase);
     tx = size * 0.04 * Math.sin(2 * Math.PI * phase);
+  } else if (motion === 'jump') {
+    // One big hop every two beats: crouch, leap, squash on landing.
+    const phase = (t % (BEAT_MS * 2)) / (BEAT_MS * 2);
+    if (phase < 0.2) {
+      const c = Math.sin((Math.PI * phase) / 0.2);
+      scaleY -= 0.07 * c;
+      scaleX += 0.05 * c;
+    } else if (phase < 0.8) {
+      const u = (phase - 0.2) / 0.6;
+      ty -= size * 0.16 * Math.sin(Math.PI * u);
+      scaleY += 0.04 * Math.sin(Math.PI * u);
+    } else {
+      const c = Math.sin((Math.PI * (phase - 0.8)) / 0.2);
+      scaleY -= 0.05 * c;
+      scaleX += 0.04 * c;
+    }
   } else if (motion === 'pulse') {
     const b = 0.03 * (0.5 - 0.5 * Math.cos((2 * Math.PI * t) / (BEAT_MS * 2)));
     scaleX += b;

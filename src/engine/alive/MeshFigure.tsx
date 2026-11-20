@@ -88,8 +88,8 @@ export function MeshFigure({ texture, width, height, rig, motion, hop, eyeRadius
       <Vertices vertices={vertices} textures={textures} indices={indices} mode="triangles">
         <ImageShader image={texture} tx="clamp" ty="clamp" fit="none" />
       </Vertices>
-      <Path path={lidPath} color={colors.paperWarm} />
-      <Path path={lashPath} style="stroke" strokeWidth={Math.max(3, eyeRadius * 0.18)} strokeCap="round" color={colors.ink} opacity={0.85} />
+      <Path path={lidPath} color={colors.paper} />
+      <Path path={lashPath} style="stroke" strokeWidth={Math.max(3, eyeRadius * 0.18)} strokeCap="round" color={colors.cocoa} opacity={0.85} />
     </Group>
   );
 }

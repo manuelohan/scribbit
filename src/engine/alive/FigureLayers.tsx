@@ -9,7 +9,7 @@ import type { SharedValue } from 'react-native-reanimated';
 import { colors } from '../../design/tokens';
 import { inkPath } from '../draw/ink';
 
-export type ToolStroke = { tool: 'crayon' | 'glitter' | 'rainbow'; color: string; points: number[]; width: number };
+export type ToolStroke = { tool: 'crayon' | 'brush' | 'glitter' | 'rainbow'; color: string; points: number[]; width: number };
 export type PlacedSticker = { key: string; image: SkImage; x: number; y: number; size: number; rotate: number };
 
 /** Region id → RGBA, as a 256×4 texture (ids up to 1023). Alpha 0 = not coloured yet. */
@@ -85,6 +85,10 @@ export function ToolStrokeView({ s }: { s: ToolStroke }) {
       </Path>
     );
   }
+  if (s.tool === 'brush') {
+    // A soft paint brush: wide, round and a little see-through.
+    return <Path path={path} style="stroke" strokeWidth={s.width} strokeCap="round" strokeJoin="round" color={s.color} opacity={0.78} />;
+  }
   return (
     <Path path={path} style="stroke" strokeWidth={s.width} strokeCap="round" strokeJoin="round" color={s.color} opacity={0.88}>
       <DiscretePathEffect length={6} deviation={1.6} />
@@ -148,7 +152,7 @@ export function FigureLayers({ width, height, lines, regions, palette, uniforms,
             </Paint>
           }
         >
-          <Group layer={<Paint><BlendColor color={colors.paperWarm} mode="srcIn" /></Paint>}>
+          <Group layer={<Paint><BlendColor color={colors.paper} mode="srcIn" /></Paint>}>
             <Image image={regions} x={0} y={0} width={width} height={height} fit="fill" />
             <Image image={lines} x={0} y={0} width={width} height={height} fit="fill" />
           </Group>
