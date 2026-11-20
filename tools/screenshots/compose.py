@@ -126,10 +126,21 @@ def paper_scene(size, raw_shot, lang, text):
     top = int(sh * 0.02)
     screen = raw_shot.crop((0, top, sw, min(sh, top + crop_h))).resize((x1 - x0 + 1, y1 - y0 + 1), Image.LANCZOS)
     art.paste(screen, (x0, y0))
-    s = max(w / art.width, h / art.height)
-    art = art.resize((int(art.width * s) + 1, int(art.height * s) + 1), Image.LANCZOS)
-    cx = (art.width - w) // 2
-    canvas = art.crop((cx, art.height - h, cx + w, art.height)).convert('RGBA')
+    if w / h < 0.6:
+        # Phones: the whole scene at full width, sitting on the bottom edge under a cream caption area.
+        s = w * 1.2 / art.width
+        art = art.resize((int(art.width * s), int(art.height * s)), Image.LANCZOS)
+        cx = (art.width - w) // 2
+        art = art.crop((cx, 0, cx + w, art.height))
+        canvas = Image.new('RGBA', (w, h), CREAM + (255,))
+        top_band = art.crop((0, 0, w, 1)).resize((w, h - art.height))
+        canvas.paste(top_band, (0, 0))
+        canvas.paste(art, (0, h - art.height))
+    else:
+        s = max(w / art.width, h / art.height)
+        art = art.resize((int(art.width * s) + 1, int(art.height * s) + 1), Image.LANCZOS)
+        cx = (art.width - w) // 2
+        canvas = art.crop((cx, art.height - h, cx + w, art.height)).convert('RGBA')
     band = Image.new('RGBA', (w, int(h * 0.2)), CREAM + (225,))
     canvas.alpha_composite(band, (0, 0))
     caption(canvas, text, lang, int(h * 0.035), int(h * 0.13))

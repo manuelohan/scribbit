@@ -297,11 +297,11 @@ export default function AliveScreen() {
       )}
 
       <View style={[styles.bottom, { height: bottomH }]}>
-        <BigButton label={t('alive.color')} color="sky" textColor="paper" icon={<Icon name="bucket" size={32} color="paper" />} onPress={goColour} testID="alive-colour"
+        <BigButton label={t('alive.color')} color="sky" textColor="paper" icon={<Icon name="bucket" size={L.isTablet ? 32 : 44} color="paper" />} iconOnly={!L.isTablet} onPress={goColour} testID="alive-colour"
           style={[styles.grow, mode === 'colour' && styles.on]} />
-        <BigButton label={t('alive.dance')} color="lilac" textColor="paper" icon={<Icon name="dance" size={32} color="paper" />} onPress={goDance} testID="alive-dance"
+        <BigButton label={t('alive.dance')} color="lilac" textColor="paper" icon={<Icon name="dance" size={L.isTablet ? 32 : 44} color="paper" />} iconOnly={!L.isTablet} onPress={goDance} testID="alive-dance"
           style={[styles.grow, dancing && styles.on]} />
-        <BigButton label={t('alive.save')} color="sun" icon={<Icon name="book" size={32} />} onPress={save} disabled={saving || !loaded} testID="alive-save" style={styles.grow} />
+        <BigButton label={t('alive.save')} color="sun" icon={<Icon name="book" size={L.isTablet ? 32 : 44} />} iconOnly={!L.isTablet} onPress={save} disabled={saving || !loaded} testID="alive-save" style={styles.grow} />
       </View>
       {confetti > 0 && <Confetti trigger={confetti} width={L.width} height={L.height} />}
     </View>

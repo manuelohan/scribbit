@@ -97,5 +97,5 @@ const styles = StyleSheet.create({
   body: { paddingVertical: space.lg, alignItems: 'flex-start' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   mascot: { alignSelf: 'flex-end', marginBottom: -space.sm },
-  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: space.md },
+  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: space.md, backgroundColor: colors.cream },
 });

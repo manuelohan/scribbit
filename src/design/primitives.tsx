@@ -154,10 +154,12 @@ type BigButtonProps = Omit<PressableScaleProps, 'children'> & {
   iconAfter?: boolean;
   size?: 'child' | 'grownup';
   wide?: boolean;
+  /** Icon only (the label stays as the accessibility label), for tight phone rows. */
+  iconOnly?: boolean;
 };
 
 /** The one primary action on a screen. Child size is ≥ 88 pt tall. */
-export function BigButton({ label, color = 'sun', textColor = 'ink', icon, iconAfter, size = 'child', wide, style, ...rest }: BigButtonProps) {
+export function BigButton({ label, color = 'sun', textColor = 'ink', icon, iconAfter, size = 'child', wide, iconOnly, style, ...rest }: BigButtonProps) {
   const { scale, isTablet } = useLayout();
   const h = size === 'child' ? touch.child : touch.grownup;
   return (
@@ -178,10 +180,12 @@ export function BigButton({ label, color = 'sun', textColor = 'ink', icon, iconA
       ]}
       {...rest}
     >
-      {icon && !iconAfter && <View style={{ marginRight: space.sm }}>{icon}</View>}
-      <Txt variant={size === 'child' ? 'button' : 'label'} color={textColor} fit style={{ flexShrink: 1 }}>
-        {label}
-      </Txt>
+      {icon && !iconAfter && <View style={{ marginRight: iconOnly ? 0 : space.sm }}>{icon}</View>}
+      {!iconOnly && (
+        <Txt variant={size === 'child' ? 'button' : 'label'} color={textColor} fit style={{ flexShrink: 1 }}>
+          {label}
+        </Txt>
+      )}
       {icon && iconAfter && <View style={{ marginLeft: space.sm }}>{icon}</View>}
       <PencilOutline radius={h / 2} seed={label.length} opacity={0.35} width={2} />
     </PressableScale>
