@@ -57,3 +57,19 @@ Template: "A single cute die-cut sticker of <SUBJECT>. Style: soft coloured-penc
 - **screenshot-bg-a-r2** (used as screenshot-bg-1): same, doodles "small five-point stars, spirals, little loops and tiny hearts", plus "Only simple shapes: no handwriting, no scribbled words, no letters, no numbers, no signatures."
 - **screenshot-bg-b** (screenshot-bg-2): "… faint pencil doodles in very light pastel coloured pencil (soft yellow, sky blue, coral) of little stars, spirals, wavy lines and dots scattered only along the top and bottom edges, leaving the centre calm and empty. …"
 - **screenshot-bg-c** (screenshot-bg-3): "… a faint hand-drawn pencil border of tiny swirls, sparkles, stars and little clouds running around all four edges like a sketchbook frame, the centre calm and empty. Very low contrast light graphite …"
+
+## Lesson stickers (60, one per lesson; `lessons/<lessonId>` in the manifest)
+
+Reference images: `build/finals/<lessonId>.png` flattened onto white (the RGBA original has a transparent background), then `DOCS/scribbit-mascot-sheet.png` for style. 1:1. Two separate count-1 calls per lesson (`scribbit-lesson-<id>-a.png` / `-b.png`).
+
+Template ({TITLE} from `tools/art/lesson-list.txt`, sometimes with a short subject note such as "a hot-air balloon with a basket"):
+"Make a cute die-cut sticker of exactly the line drawing in the first reference image ({TITLE}): keep the same shapes, proportions, pose, face and every detail of that drawing, nothing added or removed. Colour it in with soft coloured pencils in friendly, natural, clearly visible colours that suit this subject, with a soft graphite pencil outline, in the hand-drawn coloured-pencil style of the second reference image (use the second image for style only, do not draw the bunny). Thick even white sticker border around the whole shape (die-cut outline). Flat solid mid-grey (#808080) background everywhere outside the white border, uniform, no shadow, no gradient. Sticker centred, filling about 75% of the square canvas. No text, no letters."
+
+Variations:
+- happy-cat (the pilot) said "friendly natural colours"; from chick onwards "friendly, natural, clearly visible colours that suit this subject"; monsters, space and ocean say "friendly, cheerful, clearly visible colours".
+- Drawings with several separate parts (mama-and-baby, ringed-planet, star-friend, rocket-launch, little-fish): "One thick even white sticker border around the whole group as a single die-cut shape."
+- sleepy-fox and sleepy-moon: "nothing else added, except leave out the small "z" sleep letter(s)", because the sticker must carry no text.
+- friendly-ghost: "(a soft pale lilac or pale blue tint, not plain white)"; snow-yeti: "(icy pale blue fur with a warm face, not plain white)"; friendly-shark: "smiling and gentle, not scary".
+- Vehicles and space: "no logos" added; school-bus "no words on the bus"; fire-truck/airplane/helicopter/tractor/train "no numbers"; astronaut "no flags, no patches"; moon-rover "the flag is a plain single colour with no national symbol".
+
+Key settings for all 60: `--bg auto --tol 28 --pocket-tol 8 --min-pocket 300 --max 512`.

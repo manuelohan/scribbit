@@ -24,3 +24,9 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 - [ ] Sandbox-test real StoreKit on a device (sandbox Apple Account): buy a pack, buy Everything, Ask to Buy with a child account in a Family Sharing group, restore on a second device, and a refund/revocation via App Store Connect's sandbox tools. Local Xcode runs use `ios/Products.storekit` automatically.
 - [ ] Measure on real hardware: cold start < 1.8 s on an iPhone 12, step reveal ≥ 60 fps, lift < 1.5 s on an A14 iPad (Xcode Instruments, Release build).
 - [ ] Android smoke test: install Android Studio (SDK 35, an API 35 emulator), then `npx expo run:android`. The Android `paper-lift` module is a stub, so photos fall back to "Draw it on screen instead"; on-screen drawing, lessons, colouring and purchases are shared code. A Kotlin port of `PaperLiftCore.swift` is the follow-up before a Play release.
+
+## Store assets
+- [ ] Review the composed screenshots in `store/screenshots/<locale>/{ipad13,iphone69}/` and the app preview in `store/preview/`, then upload them in App Store Connect (iPad 13" and iPhone 6.9" sets for en-US, de-DE, ja-JP; en-GB/en-AU/en-CA can reuse en-US images).
+- [ ] Paste `store/metadata/<locale>/*.txt` into App Store Connect for en-US, en-GB, en-AU, en-CA, de-DE and ja-JP, and `store/REVIEW_NOTES.md` into App Review Information → Notes.
+- [ ] Host `store/PRIVACY.md` at a public URL (e.g. flyme.click/scribbit/privacy) and set it as the Privacy Policy URL; set the support URL.
+- [ ] Mirror the Tiny Tints cross-promo in Tiny Tints' grown-ups area once Scribbit has an App Store id (`src/features/grownups/crossPromo.ts` shows the shape).

@@ -538,6 +538,1446 @@
       "chosen": 0,
       "crop_pct": 0,
       "reason": "2K render; sketchbook frame border"
+    },
+    {
+      "asset": "lessons/animals-happy-cat",
+      "out": "assets/content/stickers/lessons/animals-happy-cat.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-happy-cat.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Cat",
+      "reference_images": [
+        "build/finals/animals-happy-cat.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-happy-cat-a.png",
+        "scribbit-lesson-animals-happy-cat-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: ginger patches give clearer colour; same pose as B",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-little-chick",
+      "out": "assets/content/stickers/lessons/animals-little-chick.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-little-chick.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Chick",
+      "reference_images": [
+        "build/finals/animals-little-chick.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-little-chick-a.png",
+        "scribbit-lesson-animals-little-chick-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: keeps the ringed eyes and single tuft of the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-smiley-pig",
+      "out": "assets/content/stickers/lessons/animals-smiley-pig.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-smiley-pig.png",
+      "prompt": "lesson-sticker",
+      "title": "Smiley Pig",
+      "reference_images": [
+        "build/finals/animals-smiley-pig.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-smiley-pig-a.png",
+        "scribbit-lesson-animals-smiley-pig-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: pinker, reads instantly as a pig",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-round-owl",
+      "out": "assets/content/stickers/lessons/animals-round-owl.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-round-owl.png",
+      "prompt": "lesson-sticker",
+      "title": "Round Owl",
+      "reference_images": [
+        "build/finals/animals-round-owl.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-round-owl-a.png",
+        "scribbit-lesson-animals-round-owl-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: shape and ear tufts closest to the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-sleepy-fox",
+      "out": "assets/content/stickers/lessons/animals-sleepy-fox.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-sleepy-fox.png",
+      "prompt": "lesson-sticker",
+      "title": "Sleepy Fox",
+      "reference_images": [
+        "build/finals/animals-sleepy-fox.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-sleepy-fox-a.png",
+        "scribbit-lesson-animals-sleepy-fox-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: more vivid orange; z marks left out as asked",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-puppy",
+      "out": "assets/content/stickers/lessons/animals-puppy.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-puppy.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Puppy",
+      "reference_images": [
+        "build/finals/animals-puppy.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-puppy-a.png",
+        "scribbit-lesson-animals-puppy-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: warmer coat, eye patch and collar tag kept",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-teddy-bear",
+      "out": "assets/content/stickers/lessons/animals-teddy-bear.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-teddy-bear.png",
+      "prompt": "lesson-sticker",
+      "title": "Cuddly Bear",
+      "reference_images": [
+        "build/finals/animals-teddy-bear.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-teddy-bear-a.png",
+        "scribbit-lesson-animals-teddy-bear-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: warmer brown with cheeks",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-jumpy-frog",
+      "out": "assets/content/stickers/lessons/animals-jumpy-frog.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-jumpy-frog.png",
+      "prompt": "lesson-sticker",
+      "title": "Jumpy Frog",
+      "reference_images": [
+        "build/finals/animals-jumpy-frog.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-jumpy-frog-a.png",
+        "scribbit-lesson-animals-jumpy-frog-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: feet and smile closest to the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-brave-lion",
+      "out": "assets/content/stickers/lessons/animals-brave-lion.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-brave-lion.png",
+      "prompt": "lesson-sticker",
+      "title": "Brave Lion",
+      "reference_images": [
+        "build/finals/animals-brave-lion.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-brave-lion-a.png",
+        "scribbit-lesson-animals-brave-lion-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: richer mane colour",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/animals-baby-elephant",
+      "out": "assets/content/stickers/lessons/animals-baby-elephant.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/animals-baby-elephant.png",
+      "prompt": "lesson-sticker",
+      "title": "Baby Elephant",
+      "reference_images": [
+        "build/finals/animals-baby-elephant.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-animals-baby-elephant-a.png",
+        "scribbit-lesson-animals-baby-elephant-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: trunk clearly visible (faint in B)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-hatchling",
+      "out": "assets/content/stickers/lessons/dinosaurs-hatchling.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-hatchling.png",
+      "prompt": "lesson-sticker",
+      "title": "Hello Hatchling",
+      "reference_images": [
+        "build/finals/dinosaurs-hatchling.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-hatchling-a.png",
+        "scribbit-lesson-dinosaurs-hatchling-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: brighter green, egg crack matches the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-long-neck",
+      "out": "assets/content/stickers/lessons/dinosaurs-long-neck.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-long-neck.png",
+      "prompt": "lesson-sticker",
+      "title": "Long-Neck Dino",
+      "reference_images": [
+        "build/finals/dinosaurs-long-neck.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-long-neck-a.png",
+        "scribbit-lesson-dinosaurs-long-neck-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: round head and neck closest to the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-stegosaurus",
+      "out": "assets/content/stickers/lessons/dinosaurs-stegosaurus.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-stegosaurus.png",
+      "prompt": "lesson-sticker",
+      "title": "Friendly Stego",
+      "reference_images": [
+        "build/finals/dinosaurs-stegosaurus.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-stegosaurus-a.png",
+        "scribbit-lesson-dinosaurs-stegosaurus-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: bright yellow plates read well small",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-ankylosaurus",
+      "out": "assets/content/stickers/lessons/dinosaurs-ankylosaurus.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-ankylosaurus.png",
+      "prompt": "lesson-sticker",
+      "title": "Bumpy Ankylo",
+      "reference_images": [
+        "build/finals/dinosaurs-ankylosaurus.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-ankylosaurus-a.png",
+        "scribbit-lesson-dinosaurs-ankylosaurus-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: lighter shell, face and club tail clearer",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-t-rex",
+      "out": "assets/content/stickers/lessons/dinosaurs-t-rex.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-t-rex.png",
+      "prompt": "lesson-sticker",
+      "title": "Smiley T-Rex",
+      "reference_images": [
+        "build/finals/dinosaurs-t-rex.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-t-rex-a.png",
+        "scribbit-lesson-dinosaurs-t-rex-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: keeps the ringed eye of the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-triceratops",
+      "out": "assets/content/stickers/lessons/dinosaurs-triceratops.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-triceratops.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Triceratops",
+      "reference_images": [
+        "build/finals/dinosaurs-triceratops.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-triceratops-a.png",
+        "scribbit-lesson-dinosaurs-triceratops-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: frill shape matches the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-pterodactyl",
+      "out": "assets/content/stickers/lessons/dinosaurs-pterodactyl.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-pterodactyl.png",
+      "prompt": "lesson-sticker",
+      "title": "Flappy Ptero",
+      "reference_images": [
+        "build/finals/dinosaurs-pterodactyl.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-pterodactyl-a.png",
+        "scribbit-lesson-dinosaurs-pterodactyl-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: warmer colours, clearer face",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-spinosaurus",
+      "out": "assets/content/stickers/lessons/dinosaurs-spinosaurus.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-spinosaurus.png",
+      "prompt": "lesson-sticker",
+      "title": "Sail-Back Spino",
+      "reference_images": [
+        "build/finals/dinosaurs-spinosaurus.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-spinosaurus-a.png",
+        "scribbit-lesson-dinosaurs-spinosaurus-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: brighter, yellow belly",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-parasaurolophus",
+      "out": "assets/content/stickers/lessons/dinosaurs-parasaurolophus.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-parasaurolophus.png",
+      "prompt": "lesson-sticker",
+      "title": "Trumpet Parasaur",
+      "reference_images": [
+        "build/finals/dinosaurs-parasaurolophus.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-parasaurolophus-a.png",
+        "scribbit-lesson-dinosaurs-parasaurolophus-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: face and smile clearer",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/dinosaurs-mama-and-baby",
+      "out": "assets/content/stickers/lessons/dinosaurs-mama-and-baby.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/dinosaurs-mama-and-baby.png",
+      "prompt": "lesson-sticker",
+      "title": "Mama and Baby",
+      "reference_images": [
+        "build/finals/dinosaurs-mama-and-baby.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-dinosaurs-mama-and-baby-a.png",
+        "scribbit-lesson-dinosaurs-mama-and-baby-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: both dinos and heart clearly separated",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-little-car",
+      "out": "assets/content/stickers/lessons/vehicles-little-car.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-little-car.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Car",
+      "reference_images": [
+        "build/finals/vehicles-little-car.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-little-car-a.png",
+        "scribbit-lesson-vehicles-little-car-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: keeps the eyes in the window (A lost the face)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-sailboat",
+      "out": "assets/content/stickers/lessons/vehicles-sailboat.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-sailboat.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Sailboat",
+      "reference_images": [
+        "build/finals/vehicles-sailboat.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-sailboat-a.png",
+        "scribbit-lesson-vehicles-sailboat-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: larger face, same boat and waves",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-hot-air-balloon",
+      "out": "assets/content/stickers/lessons/vehicles-hot-air-balloon.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-hot-air-balloon.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Balloon",
+      "reference_images": [
+        "build/finals/vehicles-hot-air-balloon.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-hot-air-balloon-a.png",
+        "scribbit-lesson-vehicles-hot-air-balloon-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: more colourful panels and cheeks",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-digger",
+      "out": "assets/content/stickers/lessons/vehicles-digger.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-digger.png",
+      "prompt": "lesson-sticker",
+      "title": "Busy Digger",
+      "reference_images": [
+        "build/finals/vehicles-digger.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-digger-a.png",
+        "scribbit-lesson-vehicles-digger-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: orange bucket, brighter",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-school-bus",
+      "out": "assets/content/stickers/lessons/vehicles-school-bus.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-school-bus.png",
+      "prompt": "lesson-sticker",
+      "title": "School Bus",
+      "reference_images": [
+        "build/finals/vehicles-school-bus.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-school-bus-a.png",
+        "scribbit-lesson-vehicles-school-bus-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: stronger school-bus yellow",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-fire-truck",
+      "out": "assets/content/stickers/lessons/vehicles-fire-truck.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-fire-truck.png",
+      "prompt": "lesson-sticker",
+      "title": "Brave Fire Truck",
+      "reference_images": [
+        "build/finals/vehicles-fire-truck.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-fire-truck-a.png",
+        "scribbit-lesson-vehicles-fire-truck-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: stronger red, ladder clear",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-airplane",
+      "out": "assets/content/stickers/lessons/vehicles-airplane.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-airplane.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Airplane",
+      "reference_images": [
+        "build/finals/vehicles-airplane.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-airplane-a.png",
+        "scribbit-lesson-vehicles-airplane-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: brighter, windows read clearly",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-helicopter",
+      "out": "assets/content/stickers/lessons/vehicles-helicopter.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-helicopter.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Helicopter",
+      "reference_images": [
+        "build/finals/vehicles-helicopter.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-helicopter-a.png",
+        "scribbit-lesson-vehicles-helicopter-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: yellow body, eyes match the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-tractor",
+      "out": "assets/content/stickers/lessons/vehicles-tractor.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-tractor.png",
+      "prompt": "lesson-sticker",
+      "title": "Friendly Tractor",
+      "reference_images": [
+        "build/finals/vehicles-tractor.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-tractor-a.png",
+        "scribbit-lesson-vehicles-tractor-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: green and yellow, more cheerful",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/vehicles-steam-train",
+      "out": "assets/content/stickers/lessons/vehicles-steam-train.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/vehicles-steam-train.png",
+      "prompt": "lesson-sticker",
+      "title": "Puffy Steam Train",
+      "reference_images": [
+        "build/finals/vehicles-steam-train.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-vehicles-steam-train-a.png",
+        "scribbit-lesson-vehicles-steam-train-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: bright blue with yellow wheels",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-one-eye-blob",
+      "out": "assets/content/stickers/lessons/monsters-one-eye-blob.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-one-eye-blob.png",
+      "prompt": "lesson-sticker",
+      "title": "One-Eye Blob",
+      "reference_images": [
+        "build/finals/monsters-one-eye-blob.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-one-eye-blob-a.png",
+        "scribbit-lesson-monsters-one-eye-blob-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: pastel with yellow eye; B (green body, big blue iris) looked too close to a famous film monster",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-friendly-ghost",
+      "out": "assets/content/stickers/lessons/monsters-friendly-ghost.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-friendly-ghost.png",
+      "prompt": "lesson-sticker",
+      "title": "Friendly Ghost",
+      "reference_images": [
+        "build/finals/monsters-friendly-ghost.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-friendly-ghost-a.png",
+        "scribbit-lesson-monsters-friendly-ghost-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: pale lilac, cheek dots kept",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-fuzzy-monster",
+      "out": "assets/content/stickers/lessons/monsters-fuzzy-monster.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-fuzzy-monster.png",
+      "prompt": "lesson-sticker",
+      "title": "Fuzzy Monster",
+      "reference_images": [
+        "build/finals/monsters-fuzzy-monster.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-fuzzy-monster-a.png",
+        "scribbit-lesson-monsters-fuzzy-monster-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: mouth and feet match the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-jelly-monster",
+      "out": "assets/content/stickers/lessons/monsters-jelly-monster.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-jelly-monster.png",
+      "prompt": "lesson-sticker",
+      "title": "Jelly Monster",
+      "reference_images": [
+        "build/finals/monsters-jelly-monster.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-jelly-monster-a.png",
+        "scribbit-lesson-monsters-jelly-monster-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: spots match the drawing (A added many bubbles)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-horn-monster",
+      "out": "assets/content/stickers/lessons/monsters-horn-monster.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-horn-monster.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Horns",
+      "reference_images": [
+        "build/finals/monsters-horn-monster.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-horn-monster-a.png",
+        "scribbit-lesson-monsters-horn-monster-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: cheek dots and body shape closest",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-three-eyes",
+      "out": "assets/content/stickers/lessons/monsters-three-eyes.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-three-eyes.png",
+      "prompt": "lesson-sticker",
+      "title": "Three-Eyed Pip",
+      "reference_images": [
+        "build/finals/monsters-three-eyes.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-three-eyes-a.png",
+        "scribbit-lesson-monsters-three-eyes-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: exactly three eyes (A drew five)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-bat-wing-monster",
+      "out": "assets/content/stickers/lessons/monsters-bat-wing-monster.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-bat-wing-monster.png",
+      "prompt": "lesson-sticker",
+      "title": "Flappy Bat Monster",
+      "reference_images": [
+        "build/finals/monsters-bat-wing-monster.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-bat-wing-monster-a.png",
+        "scribbit-lesson-monsters-bat-wing-monster-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: cheerful purple, wings clear",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-tooth-monster",
+      "out": "assets/content/stickers/lessons/monsters-tooth-monster.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-tooth-monster.png",
+      "prompt": "lesson-sticker",
+      "title": "Toothy Grin",
+      "reference_images": [
+        "build/finals/monsters-tooth-monster.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-tooth-monster-a.png",
+        "scribbit-lesson-monsters-tooth-monster-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: single tooth like the drawing (B has fangs)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-friendly-dragon",
+      "out": "assets/content/stickers/lessons/monsters-friendly-dragon.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-friendly-dragon.png",
+      "prompt": "lesson-sticker",
+      "title": "Friendly Dragon",
+      "reference_images": [
+        "build/finals/monsters-friendly-dragon.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-friendly-dragon-a.png",
+        "scribbit-lesson-monsters-friendly-dragon-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: green with yellow belly, wings and tail clear",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/monsters-snow-yeti",
+      "out": "assets/content/stickers/lessons/monsters-snow-yeti.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/monsters-snow-yeti.png",
+      "prompt": "lesson-sticker",
+      "title": "Snowy Yeti",
+      "reference_images": [
+        "build/finals/monsters-snow-yeti.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-monsters-snow-yeti-a.png",
+        "scribbit-lesson-monsters-snow-yeti-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: icy blue fur reads better than A's near-white",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-rocket",
+      "out": "assets/content/stickers/lessons/space-rocket.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-rocket.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Rocket",
+      "reference_images": [
+        "build/finals/space-rocket.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-rocket-a.png",
+        "scribbit-lesson-space-rocket-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: face in a round window, bright red and blue",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-ringed-planet",
+      "out": "assets/content/stickers/lessons/space-ringed-planet.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-ringed-planet.png",
+      "prompt": "lesson-sticker",
+      "title": "Ring Planet",
+      "reference_images": [
+        "build/finals/space-ringed-planet.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-ringed-planet-a.png",
+        "scribbit-lesson-space-ringed-planet-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: blue planet with yellow craters, more colourful",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-star-friend",
+      "out": "assets/content/stickers/lessons/space-star-friend.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-star-friend.png",
+      "prompt": "lesson-sticker",
+      "title": "Star Friend",
+      "reference_images": [
+        "build/finals/space-star-friend.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-star-friend-a.png",
+        "scribbit-lesson-space-star-friend-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: warmer yellow, twinkles kept",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-sleepy-moon",
+      "out": "assets/content/stickers/lessons/space-sleepy-moon.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-sleepy-moon.png",
+      "prompt": "lesson-sticker",
+      "title": "Sleepy Moon",
+      "reference_images": [
+        "build/finals/space-sleepy-moon.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-sleepy-moon-a.png",
+        "scribbit-lesson-space-sleepy-moon-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: yellow moon and blue nightcap; z left out as asked",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-little-alien",
+      "out": "assets/content/stickers/lessons/space-little-alien.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-little-alien.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Alien",
+      "reference_images": [
+        "build/finals/space-little-alien.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-little-alien-a.png",
+        "scribbit-lesson-space-little-alien-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: waving arms like the drawing, cheerful green",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-ufo",
+      "out": "assets/content/stickers/lessons/space-ufo.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-ufo.png",
+      "prompt": "lesson-sticker",
+      "title": "Friendly UFO",
+      "reference_images": [
+        "build/finals/space-ufo.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-ufo-a.png",
+        "scribbit-lesson-space-ufo-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: pale dome keeps the face readable (A's dome is dark grey)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-astronaut",
+      "out": "assets/content/stickers/lessons/space-astronaut.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-astronaut.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Astronaut",
+      "reference_images": [
+        "build/finals/space-astronaut.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-astronaut-a.png",
+        "scribbit-lesson-space-astronaut-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: face clearly visible in the helmet",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-moon-rover",
+      "out": "assets/content/stickers/lessons/space-moon-rover.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-moon-rover.png",
+      "prompt": "lesson-sticker",
+      "title": "Moon Rover",
+      "reference_images": [
+        "build/finals/space-moon-rover.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-moon-rover-a.png",
+        "scribbit-lesson-space-moon-rover-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: smile and red wheels read well",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-space-cat",
+      "out": "assets/content/stickers/lessons/space-space-cat.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-space-cat.png",
+      "prompt": "lesson-sticker",
+      "title": "Space Cat",
+      "reference_images": [
+        "build/finals/space-space-cat.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-space-cat-a.png",
+        "scribbit-lesson-space-space-cat-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: orange cat stands out inside the helmet",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/space-rocket-launch",
+      "out": "assets/content/stickers/lessons/space-rocket-launch.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/space-rocket-launch.png",
+      "prompt": "lesson-sticker",
+      "title": "Rocket Blast-Off",
+      "reference_images": [
+        "build/finals/space-rocket-launch.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-space-rocket-launch-a.png",
+        "scribbit-lesson-space-rocket-launch-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: keeps the face in the window (B lost it)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-little-fish",
+      "out": "assets/content/stickers/lessons/ocean-little-fish.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-little-fish.png",
+      "prompt": "lesson-sticker",
+      "title": "Little Fish",
+      "reference_images": [
+        "build/finals/ocean-little-fish.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-little-fish-a.png",
+        "scribbit-lesson-ocean-little-fish-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: keeps the drop fin and gill line of the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-crab",
+      "out": "assets/content/stickers/lessons/ocean-crab.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-crab.png",
+      "prompt": "lesson-sticker",
+      "title": "Happy Crab",
+      "reference_images": [
+        "build/finals/ocean-crab.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-crab-a.png",
+        "scribbit-lesson-ocean-crab-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: stronger orange, eye stalks clear",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-jellyfish",
+      "out": "assets/content/stickers/lessons/ocean-jellyfish.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-jellyfish.png",
+      "prompt": "lesson-sticker",
+      "title": "Wobbly Jellyfish",
+      "reference_images": [
+        "build/finals/ocean-jellyfish.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-jellyfish-a.png",
+        "scribbit-lesson-ocean-jellyfish-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: simple and matches the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-starfish",
+      "out": "assets/content/stickers/lessons/ocean-starfish.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-starfish.png",
+      "prompt": "lesson-sticker",
+      "title": "Smiley Starfish",
+      "reference_images": [
+        "build/finals/ocean-starfish.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-starfish-a.png",
+        "scribbit-lesson-ocean-starfish-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: dots at the tips like the drawing (B added extra dots)",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-octopus",
+      "out": "assets/content/stickers/lessons/ocean-octopus.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-octopus.png",
+      "prompt": "lesson-sticker",
+      "title": "Silly Octopus",
+      "reference_images": [
+        "build/finals/ocean-octopus.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-octopus-a.png",
+        "scribbit-lesson-ocean-octopus-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: head spots like the drawing, purple tentacles read well",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-whale",
+      "out": "assets/content/stickers/lessons/ocean-whale.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-whale.png",
+      "prompt": "lesson-sticker",
+      "title": "Big Blue Whale",
+      "reference_images": [
+        "build/finals/ocean-whale.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-whale-a.png",
+        "scribbit-lesson-ocean-whale-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: face and spout closest to the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-turtle",
+      "out": "assets/content/stickers/lessons/ocean-turtle.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-turtle.png",
+      "prompt": "lesson-sticker",
+      "title": "Tiny Turtle",
+      "reference_images": [
+        "build/finals/ocean-turtle.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-turtle-a.png",
+        "scribbit-lesson-ocean-turtle-b.png"
+      ],
+      "chosen": 1,
+      "reason": "B: brighter head and feet",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-pufferfish",
+      "out": "assets/content/stickers/lessons/ocean-pufferfish.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-pufferfish.png",
+      "prompt": "lesson-sticker",
+      "title": "Puffy Pufferfish",
+      "reference_images": [
+        "build/finals/ocean-pufferfish.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-pufferfish-a.png",
+        "scribbit-lesson-ocean-pufferfish-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: eye and spikes closest to the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-friendly-shark",
+      "out": "assets/content/stickers/lessons/ocean-friendly-shark.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-friendly-shark.png",
+      "prompt": "lesson-sticker",
+      "title": "Friendly Shark",
+      "reference_images": [
+        "build/finals/ocean-friendly-shark.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-friendly-shark-a.png",
+        "scribbit-lesson-ocean-friendly-shark-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: lighter and friendlier, gill marks clear",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
+    },
+    {
+      "asset": "lessons/ocean-narwhal",
+      "out": "assets/content/stickers/lessons/ocean-narwhal.png",
+      "candidate_out": "assets/_candidates/content/stickers/lessons/ocean-narwhal.png",
+      "prompt": "lesson-sticker",
+      "title": "Sweet Narwhal",
+      "reference_images": [
+        "build/finals/ocean-narwhal.png (flattened on white)",
+        "DOCS/scribbit-mascot-sheet.png"
+      ],
+      "candidates": [
+        "scribbit-lesson-ocean-narwhal-a.png",
+        "scribbit-lesson-ocean-narwhal-b.png"
+      ],
+      "chosen": 0,
+      "reason": "A: head spots and calm smile like the drawing",
+      "key": {
+        "bg": "auto",
+        "tol": 28,
+        "pocket_tol": 8,
+        "min_pocket": 300,
+        "max": 512
+      }
     }
   ]
 }
