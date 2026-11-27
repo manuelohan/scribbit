@@ -1,14 +1,20 @@
 import type { ArtName } from '../../design/art';
 
-export type Tool = 'fill' | 'crayon' | 'brush' | 'glitter' | 'rainbow' | 'sticker';
+export type Tool = 'fill' | 'crayon' | 'brush' | 'glitter' | 'rainbow' | 'eraser' | 'sticker';
 
-/** Fill / Crayon / Brush / Glitter / Magic (rainbow) in 3D, then the child's stickers. */
+/** Tools that paint with a finger (and so take a size). */
+export const STROKE_TOOLS = ['crayon', 'brush', 'glitter', 'rainbow', 'eraser'] as const;
+export type StrokeTool = (typeof STROKE_TOOLS)[number];
+export const isStrokeTool = (t: Tool): t is StrokeTool => (STROKE_TOOLS as readonly string[]).includes(t);
+
+/** Fill / Crayon / Brush / Glitter / Magic (rainbow) / Eraser in 3D, then the child's stickers. */
 export const TOOLS: { id: Tool; art: ArtName; labelKey: string }[] = [
   { id: 'fill', art: 'bucket', labelKey: 'tool.fill' },
   { id: 'crayon', art: 'crayon', labelKey: 'tool.crayon' },
   { id: 'brush', art: 'brush', labelKey: 'tool.brush' },
   { id: 'glitter', art: 'glitter', labelKey: 'tool.glitter' },
   { id: 'rainbow', art: 'wand', labelKey: 'tool.magic' },
+  { id: 'eraser', art: 'eraser', labelKey: 'tool.eraser' },
   { id: 'sticker', art: 'star', labelKey: 'tool.sticker' },
 ];
 
@@ -19,4 +25,7 @@ export const SWATCHES = [
 ];
 
 /** Tool widths in lifted-image pixels (the lift is ~1024 px on its long side). */
-export const WIDTHS = { crayon: 22, brush: 44, glitter: 18, rainbow: 26 } as const;
+export const WIDTHS: Record<StrokeTool, number> = { crayon: 22, brush: 44, glitter: 18, rainbow: 26, eraser: 40 };
+
+/** Thin, middle and thick: multipliers on a tool's width. */
+export const SIZES = [0.55, 1, 1.8] as const;

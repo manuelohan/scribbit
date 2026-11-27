@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { todaysLesson } from '../../content/catalogue';
 import { Art, type ArtName } from '../../design/art';
-import { Icon } from '../../design/icons';
 import { useLayout } from '../../design/layout';
 import { PressableScale, Txt } from '../../design/primitives';
 import { colors } from '../../design/tokens';
@@ -14,7 +13,7 @@ import { colors } from '../../design/tokens';
 export type Tab = 'home' | 'draw' | 'drawings' | 'stickers';
 
 const TABS: { id: Tab; art?: ArtName; label: string }[] = [
-  { id: 'home', label: 'tabs.home' },
+  { id: 'home', art: 'home', label: 'tabs.home' },
   { id: 'draw', art: 'pencil', label: 'tabs.draw' },
   { id: 'drawings', art: 'camera', label: 'tabs.drawings' },
   { id: 'stickers', art: 'medal', label: 'tabs.stickers' },
@@ -65,7 +64,7 @@ export function TabBar({ active, testPrefix = 'home' }: { active: Tab; testPrefi
             style={styles.item}
           >
             <View style={[styles.pad, { width: icon * 1.46, height: icon }, on && { backgroundColor: colors.honeyPad }]}>
-              {tab.art ? <Art name={tab.art} size={on ? icon * 0.82 : icon} style={{ opacity: on ? 1 : 0.85 }} /> : <Icon name="home" size={icon * 0.5} />}
+              {tab.art && <Art name={tab.art} size={on ? icon * 0.82 : icon} style={{ opacity: on ? 1 : 0.85 }} />}
             </View>
             <Txt variant="label" style={{ fontSize: L.isTablet ? L.s(15) : 14 }} numberOfLines={1} fit>{t(tab.label)}</Txt>
           </PressableScale>

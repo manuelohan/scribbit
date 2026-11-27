@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
@@ -11,7 +11,7 @@ import { softTap, springs } from '../../design/motion';
 import { Card, ChipButton, Txt } from '../../design/primitives';
 import { colors } from '../../design/tokens';
 import type { Motion } from '../../engine/alive/rig';
-import { SWATCHES, TOOLS, type Tool } from './tools';
+import { SIZES, SWATCHES, TOOLS, type Tool } from './tools';
 
 /** A colour dot that scale-pops when picked; the chosen one gets a white ring and a coral ring. */
 function Swatch({ c, i, on, d, onPress }: { c: string; i: number; on: boolean; d: number; onPress: () => void }) {
@@ -47,8 +47,11 @@ export function PaletteCard({ color, onColor, tool, onTool, stickers, sticker, o
   const { t } = useTranslation();
   const L = useLayout();
   const d = L.isTablet ? L.s(46) : 28;
-  const art = L.isTablet ? L.s(70) : 44;
-  const slotW = L.isTablet ? L.s(96) : 54;
+  // Seven tools share the row: the slots shrink to fit a narrow phone or the landscape rail.
+  const [rowW, setRowW] = useState(0);
+  const maxSlot = L.isTablet ? L.s(96) : 54;
+  const slotW = rowW > 0 ? Math.min(maxSlot, Math.floor(rowW / TOOLS.length)) : maxSlot;
+  const art = Math.min(L.isTablet ? L.s(70) : 44, slotW * 0.84);
   return (
     <Card radius={L.isTablet ? L.s(36) : 26} style={{ paddingVertical: L.isTablet ? L.s(22) : 14, paddingHorizontal: L.isTablet ? L.s(26) : 12 }}>
       {tool === 'sticker' ? (
@@ -65,7 +68,8 @@ export function PaletteCard({ color, onColor, tool, onTool, stickers, sticker, o
           {SWATCHES.map((c, i) => <Swatch key={c} c={c} i={i} on={c === color} d={d} onPress={() => onColor(c)} />)}
         </View>
       )}
-      <View style={[styles.tools, { marginTop: L.isTablet ? L.s(14) : 10 }]} accessibilityRole="radiogroup">
+      <View style={[styles.tools, { marginTop: L.isTablet ? L.s(14) : 10 }]} accessibilityRole="radiogroup"
+        onLayout={(e) => setRowW(e.nativeEvent.layout.width)}>
         {TOOLS.map((x) => {
           const on = tool === x.id;
           return (
@@ -79,6 +83,28 @@ export function PaletteCard({ color, onColor, tool, onTool, stickers, sticker, o
         })}
       </View>
     </Card>
+  );
+}
+
+/** Thin, middle and thick: three dots in the paint colour on a white pill. */
+export function SizePicker({ size, onSize, color }: { size: number; onSize: (i: number) => void; color: string }) {
+  const { t } = useTranslation();
+  const L = useLayout();
+  const slot = L.isTablet ? L.s(56) : 44;
+  return (
+    <View style={[styles.sizes, { height: slot, borderRadius: slot / 2, paddingHorizontal: L.isTablet ? L.s(6) : 4 }]} accessibilityRole="radiogroup">
+      {SIZES.map((_, i) => {
+        const on = i === size;
+        const dot = slot * [0.24, 0.38, 0.56][i]!;
+        return (
+          <Pressable key={i} onPress={() => { softTap(); onSize(i); }} accessibilityRole="radio" accessibilityState={{ selected: on }}
+            accessibilityLabel={t(['tool.sizeThin', 'tool.sizeMiddle', 'tool.sizeThick'][i]!)} testID={`size-${i}`}
+            style={[styles.sizeSlot, { width: slot, height: slot, borderRadius: slot / 2 }, on && styles.sizeOn]}>
+            <View style={{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: color }} />
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -111,4 +137,10 @@ const styles = StyleSheet.create({
   sticker: { borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cream },
   stickerOn: { borderWidth: 3, borderColor: colors.grape },
   moves: { flexDirection: 'row' },
+  sizes: {
+    flexDirection: 'row', alignItems: 'center', backgroundColor: colors.white,
+    shadowColor: '#8A5A2B', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+  },
+  sizeSlot: { alignItems: 'center', justifyContent: 'center' },
+  sizeOn: { backgroundColor: colors.grapePad, borderWidth: 3, borderColor: colors.grape },
 });

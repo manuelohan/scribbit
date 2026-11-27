@@ -1,0 +1,253 @@
+"""Panorama store screenshots: one continuous artwork runs across all seven screenshots (honey
+gradient, dot paper, the coral dotted guide winding through the gaps, 3D clay friends sitting on
+the seams), with a large caption on each and a real app capture in a device frame.
+
+Run: uv run --with pillow tools/screenshots/panorama.py
+Reads store/screenshots/raw/<dev>/<lang>/<n>-<name>.png (tools/screenshots.sh) and writes
+store/screenshots/<locale>/<target>/NN-<name>.png. Sizes: store/SPECS.md.
+"""
+import math
+import os
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+RAW = os.path.join(ROOT, 'store/screenshots/raw')
+OUT = os.path.join(ROOT, 'store/screenshots')
+NM = os.path.join(ROOT, 'node_modules/@expo-google-fonts')
+FONT = {'latin': os.path.join(ROOT, 'assets/fonts/Fredoka_600SemiBold.ttf'), 'ja': f'{NM}/noto-sans-jp/700Bold/NotoSansJP_700Bold.ttf'}
+
+# target -> (size, raw device folder)
+TARGETS = {
+    'iphone69': ((1320, 2868), 'iphone69'),
+    'ipad13': ((2064, 2752), 'ipad13'),
+    'play-phone': ((1080, 1920), 'iphone69'),
+}
+LOCALES = {'en': 'en-US', 'de': 'de-DE', 'ja': 'ja-JP'}
+
+HONEY = (255, 201, 77)
+SUN = (255, 229, 138)
+CREAM = (255, 248, 230)
+COCOA = (59, 42, 26)
+CORAL = (255, 122, 89)
+DOT = (233, 220, 192)
+
+# Order: the three differentiators first (Apple 4.3: visible in screenshots 1 to 3).
+SHOTS = [
+    ('01-lesson', '2-lesson', {'en': 'Watch each step draw itself', 'de': 'Jeder Schritt malt sich vor', 'ja': '線が 1本ずつ 描かれていくよ'}),
+    ('02-paper', '3-paper', {'en': 'Then draw it on real paper', 'de': 'Dann auf echtem Papier malen', 'ja': 'ほんものの 紙に 描こう'}),
+    ('03-alive', '4-alive', {'en': 'Snap it, and your drawing comes alive!', 'de': 'Foto machen, und dein Bild lebt!', 'ja': '写真をとると 絵が 動き出す！'}),
+    ('04-colour-dance', '5-dance', {'en': 'Color it in and make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'}),
+    ('05-rewards', '6-complete', {'en': 'Stars and stickers, never any pressure', 'de': 'Sterne und Sticker, ganz ohne Druck', 'ja': 'ほしと シール、せかさない ごほうび'}),
+    ('06-worlds', '1-home', {'en': '60 drawings in 6 worlds, 12 free', 'de': '60 Bilder in 6 Welten, 12 gratis', 'ja': '6つの せかいに 60の絵。12回は 無料'}),
+    ('07-grownups', '7-grownups', {'en': 'One-time purchases. No ads. No accounts.', 'de': 'Einmalkauf. Keine Werbung. Kein Konto.', 'ja': '買い切り。広告なし。アカウント不要。'}),
+]
+
+ART = {
+    'wave': 'assets/content/art/mascot/wave.png', 'cheer': 'assets/content/art/mascot/cheer.png',
+    'point': 'assets/content/art/mascot/point.png', 'pencil': 'assets/content/art/mascot/pencil.png',
+    'star': 'assets/ui/rw-star.png', 'crayons': 'assets/ui/rw-crayons.png', 'rainbow': 'assets/ui/rw-rainbow.png',
+    'gift': 'assets/ui/rw-gift.png', 'crayon': 'assets/ui/tool-crayon.png', 'pencilTool': 'assets/ui/tool-pencil.png',
+}
+_cache = {}
+
+
+def art(name):
+    if name not in _cache:
+        _cache[name] = Image.open(os.path.join(ROOT, ART[name])).convert('RGBA')
+    return _cache[name]
+
+
+def place(canvas, name, cx, cy, h, rot=0):
+    im = art(name)
+    w = round(im.width * h / im.height)
+    im = im.resize((w, round(h)), Image.LANCZOS)
+    if rot:
+        im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+    # Pad before blurring, so the soft shadow is never clipped into a hard-edged box.
+    pad = round(h * 0.12)
+    alpha = Image.new('L', (im.width + pad * 2, im.height + pad * 2), 0)
+    alpha.paste(im.getchannel('A').point(lambda a: a * 0.22), (pad, pad))
+    shadow = Image.new('RGBA', alpha.size, (150, 90, 20, 0))
+    shadow.putalpha(alpha.filter(ImageFilter.GaussianBlur(h * 0.04)))
+    layer = Image.new('RGBA', canvas.size)
+    layer.paste(shadow, (round(cx - im.width / 2) - pad, round(cy - im.height / 2 + h * 0.05) - pad))
+    canvas.alpha_composite(layer)
+    canvas.alpha_composite(im, (round(cx - im.width / 2), round(cy - im.height / 2)))
+
+
+def background(W, H, n):
+    """The whole panorama strip: gradient, dot paper and the winding coral guide."""
+    total = W * n
+    strip = Image.new('RGBA', (total, H))
+    grad = Image.new('RGB', (1, H))
+    for y in range(H):
+        t = y / H
+        c = [round(SUN[i] + (CREAM[i] - SUN[i]) * min(1, t * 1.4)) for i in range(3)]
+        grad.putpixel((0, y), tuple(c))
+    strip.paste(grad.resize((total, H)), (0, 0))
+    d = ImageDraw.Draw(strip)
+    gap = round(W * 0.034)
+    r = max(2, round(W * 0.0022))
+    for y in range(gap // 2, H, gap):
+        for x in range(gap // 2, total, gap):
+            d.ellipse((x - r, y - r, x + r, y + r), fill=DOT + (150,))
+    # The coral dotted guide: low under the devices, rising through each seam.
+    pts = []
+    for x in range(0, total, 2):
+        seam = (x / W) % 1
+        lift = math.cos((seam - 0.0) * 2 * math.pi) * 0.5 + 0.5  # 1 at the seams, 0 mid-panel
+        y = H * (0.93 - 0.42 * lift ** 3) + math.sin(x / W * 2.3) * H * 0.012
+        pts.append((x, y))
+    dot_r = max(4, round(W * 0.0085))
+    step = dot_r * 4.2
+    acc = 0.0
+    last = pts[0]
+    for p in pts[1:]:
+        acc += math.hypot(p[0] - last[0], p[1] - last[1])
+        if acc >= step:
+            acc = 0
+            d.ellipse((p[0] - dot_r, p[1] - dot_r, p[0] + dot_r, p[1] + dot_r), fill=CORAL + (235,))
+        last = p
+    return strip
+
+
+def decorate(strip, W, H):
+    """3D friends on the seams (so the set reads as one artwork), drawn before the devices."""
+    u = W / 1320
+    items = [
+        ('star', 1.0, 0.24, 120, -12), ('wave', 1.0, 0.62, 330, 0), ('crayons', 2.0, 0.40, 150, 18),
+        ('star', 2.0, 0.80, 100, 14), ('cheer', 3.0, 0.62, 320, 6), ('rainbow', 4.0, 0.25, 110, 0),
+        ('crayon', 4.0, 0.70, 170, -30), ('point', 5.0, 0.62, 320, 0), ('star', 5.0, 0.25, 110, -8),
+        ('pencil', 6.0, 0.62, 330, 0), ('gift', 6.0, 0.25, 110, 8),
+    ]
+    for name, sx, sy, h, rot in items:
+        place(strip, name, sx * W, sy * H, h * u, rot)
+
+
+def wrap(draw, text, font, max_w):
+    if draw.textlength(text, font=font) <= max_w:
+        return [text]
+    cuts = [i for i, ch in enumerate(text) if ch == ' '] + [i + 1 for i, ch in enumerate(text) if ch in '。、！' and i + 1 < len(text)]
+    best = None
+    for i in sorted(set(cuts)):
+        a, b = text[:i].strip(), text[i:].strip()
+        m = max(draw.textlength(a, font=font), draw.textlength(b, font=font))
+        if m <= max_w and (best is None or m < best[0]):
+            best = (m, [a, b])
+    return best[1] if best else [text]
+
+
+def caption(canvas, text, lang, top, height):
+    d = ImageDraw.Draw(canvas)
+    W = canvas.width
+    size = round(W * (0.068 if W < 1500 else 0.056))
+    path = FONT['ja' if lang == 'ja' else 'latin']
+    while True:
+        font = ImageFont.truetype(path, size)
+        lines = wrap(d, text, font, W * 0.86)
+        lh = round(size * 1.16)
+        if (len(lines) <= 2 and lh * len(lines) <= height) or size < 36:
+            break
+        size -= 4
+    y = top + (height - lh * len(lines)) // 2
+    for line in lines:
+        tw = d.textlength(line, font=font)
+        d.text(((W - tw) / 2, y), line, font=font, fill=COCOA)
+        y += lh
+
+
+def rounded(im, r):
+    m = Image.new('L', im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], r, fill=255)
+    out = Image.new('RGBA', im.size)
+    out.paste(im, (0, 0), m)
+    return out
+
+
+def device(canvas, shot, top, bottom, max_w):
+    avail = bottom - top
+    s = min(max_w / shot.width, avail / shot.height)
+    sw, sh = round(shot.width * s), round(shot.height * s)
+    r = round(sw * 0.07)
+    bezel = max(10, round(sw * 0.024))
+    frame = Image.new('RGBA', (sw + bezel * 2, sh + bezel * 2))
+    ImageDraw.Draw(frame).rounded_rectangle([0, 0, frame.width - 1, frame.height - 1], r + bezel, fill=COCOA + (255,))
+    frame.alpha_composite(rounded(shot.resize((sw, sh), Image.LANCZOS).convert('RGBA'), r), (bezel, bezel))
+    x = (canvas.width - frame.width) // 2
+    y = top + (avail - frame.height) // 2
+    sh_layer = Image.new('RGBA', canvas.size)
+    ImageDraw.Draw(sh_layer).rounded_rectangle([x, y + round(sh * 0.012), x + frame.width, y + frame.height + round(sh * 0.012)], r + bezel, fill=(176, 116, 18, 90))
+    canvas.alpha_composite(sh_layer.filter(ImageFilter.GaussianBlur(round(canvas.width * 0.02))))
+    canvas.alpha_composite(frame, (x, y))
+
+
+def paper_scene(canvas, lesson_shot, top, bottom):
+    """3D clay scene of a child drawing on paper, the real lesson screen on the tablet."""
+    sc = Image.open(os.path.join(ROOT, 'assets/brand/screenshot-paper-v2.png')).convert('RGB')
+    import numpy as np
+    a = np.asarray(sc).astype(int)
+    mask = (a[..., 0] > 245) & (a[..., 1] > 245) & (a[..., 2] > 245)
+    h = a.shape[0]
+    rows = np.where(mask[: h // 2].sum(1) > a.shape[1] * 0.25)[0]
+    band = mask[rows.min(): rows.max()]
+    cols = np.where(band.sum(0) > (rows.max() - rows.min()) * 0.6)[0]
+    x0, y0, x1, y1 = cols.min() + 6, rows.min() + 6, cols.max() - 6, rows.max() - 6
+    # Landscape crop of the lesson (the canvas card and its guide) for the tablet screen.
+    lw, lh = lesson_shot.size
+    crop_h = round(lw * (y1 - y0) / (x1 - x0))
+    ty = round(lh * 0.09)
+    screen = lesson_shot.crop((0, ty, lw, min(lh, ty + crop_h))).resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    sc.paste(rounded(screen.convert('RGBA'), round((x1 - x0) * 0.04)), (x0, y0), rounded(screen.convert('RGBA'), round((x1 - x0) * 0.04)))
+    W = canvas.width
+    avail = bottom - top
+    s = min(W * 0.9 / sc.width, avail / sc.height)
+    sw, shh = round(sc.width * s), round(sc.height * s)
+    card = rounded(sc.resize((sw, shh), Image.LANCZOS).convert('RGBA'), round(sw * 0.06))
+    x = (W - sw) // 2
+    y = top + (avail - shh) // 2
+    sh_layer = Image.new('RGBA', canvas.size)
+    ImageDraw.Draw(sh_layer).rounded_rectangle([x, y + 20, x + sw, y + shh + 20], round(sw * 0.06), fill=(176, 116, 18, 90))
+    canvas.alpha_composite(sh_layer.filter(ImageFilter.GaussianBlur(round(W * 0.02))))
+    canvas.alpha_composite(card, (x, y))
+
+
+def main():
+    count = 0
+    for target, ((W, H), rawdev) in TARGETS.items():
+        for lang, loc in LOCALES.items():
+            src = os.path.join(RAW, rawdev, lang)
+            missing = [raw for _, raw, _ in SHOTS if not os.path.exists(os.path.join(src, f'{raw}.png'))]
+            if missing:
+                print('skipped', target, lang, 'missing', missing)
+                continue
+            strip = background(W, H, len(SHOTS))
+            dest = os.path.join(OUT, loc, target)
+            os.makedirs(dest, exist_ok=True)
+            dev_top, dev_bottom = round(H * 0.19), round(H * 0.97)
+            max_w = W * (0.74 if target != 'ipad13' else 0.80)
+            # Devices first, then the 3D friends on top of the seams, then the captions.
+            for i, (name, raw, caps) in enumerate(SHOTS):
+                panel = strip.crop((i * W, 0, (i + 1) * W, H))
+                shot = Image.open(os.path.join(src, f'{raw}.png')).convert('RGB')
+                if name == '02-paper':
+                    paper_scene(panel, shot, dev_top, dev_bottom)
+                else:
+                    device(panel, shot, dev_top, dev_bottom, max_w)
+                strip.paste(panel, (i * W, 0))
+            decorate(strip, W, H)
+            for i, (name, raw, caps) in enumerate(SHOTS):
+                panel = strip.crop((i * W, 0, (i + 1) * W, H))
+                caption(panel, caps[lang], lang, round(H * 0.045), round(H * 0.13))
+                panel.convert('RGB').save(os.path.join(dest, f'{name}.png'), optimize=True)
+                count += 1
+            strip_preview = Image.new('RGB', (W * len(SHOTS) // 4, H // 4))
+            for i in range(len(SHOTS)):
+                p = Image.open(os.path.join(dest, f'{SHOTS[i][0]}.png')).resize((W // 4, H // 4))
+                strip_preview.paste(p, (i * W // 4, 0))
+            os.makedirs(os.path.join(ROOT, 'QA/launch'), exist_ok=True)
+            strip_preview.save(os.path.join(ROOT, f'QA/launch/panorama-{target}-{lang}.png'))
+    print(count, 'panorama screenshots')
+
+
+main()

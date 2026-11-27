@@ -28,8 +28,10 @@ type Props = {
   size: number;
   /** Increment to replay the current step's reveal at 0.7× speed. */
   replayToken?: number;
-  /** In on-screen mode the lesson sits faintly under the child's own lines. */
+  /** In on-screen mode the earlier pencil lines sit faintly under the child's own; the guide stays bright. */
   faint?: boolean;
+  /** The child traced this step on screen: the guide turns mint. */
+  done?: boolean;
   onRevealDone?: () => void;
 };
 
@@ -50,7 +52,7 @@ export function PencilLines({ path, opacity = 1 }: { path: SkPath; opacity?: num
  * guide (dash 1/20, width 10, round caps) with a numbered start dot and a small direction arrow.
  * The guide draws itself in (`StrokeReveal`), then pulses gently. Reduce Motion: fades only.
  */
-export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = false, onRevealDone }: Props) {
+export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = false, done: traced = false, onRevealDone }: Props) {
   const reduce = useReducedMotion();
   const font = useFont(require('../../../assets/fonts/Fredoka_600SemiBold.ttf'), 24);
   const scale = size / 1000;
@@ -128,27 +130,38 @@ export function StrokeReveal({ lesson, step, size, replayToken = 0, faint = fals
     return { x: s.samples[0]!, y: s.samples[1]!, r: r * unit, numbered: r >= 12, shown: px >= 120 };
   });
   const showArrow = (data[0]?.length ?? 0) * scale > 140;
-  const base = faint ? 0.3 : 1;
+  // Only the finished graphite lines fade under the child's own drawing; the coral guide, its start
+  // dots and arrow always stay at full strength, so the guide never looks "erased".
+  const pencilOpacity = faint ? 0.4 : 1;
+  const guideColor = traced ? colors.mint : colors.coral;
 
   return (
     <Canvas style={{ width: size, height: size }} pointerEvents="none">
-      <Group transform={[{ scale }]} opacity={base}>
-        <PencilLines path={settled} />
-        <PencilLines path={previous} opacity={settle} />
+      <Group transform={[{ scale }]}>
+        <Group opacity={pencilOpacity}>
+          <PencilLines path={settled} />
+          <PencilLines path={previous} opacity={settle} />
+        </Group>
+        {/* The guide in both colours; only the layers' opacity switches when the child has traced it.
+            Changing the colour of a path whose `end` is animated would reset `end` and hide it. */}
         <Group opacity={guideOpacity}>
-          {data.map((s, i) => (
-            <Path key={`${step}-${i}`} path={s.path} style="stroke" strokeWidth={10 * unit} strokeCap="round" color={colors.coral} start={0} end={ends[i]!}>
-              <DashPathEffect intervals={[1 * unit, 20 * unit]} />
-            </Path>
+          {[colors.coral, colors.mint].map((c) => (
+            <Group key={c} opacity={(c === colors.mint) === traced ? 1 : 0}>
+              {data.map((s, i) => (
+                <Path key={`${step}-${i}`} path={s.path} style="stroke" strokeWidth={10 * unit} strokeCap="round" color={c} start={0} end={ends[i]!}>
+                  <DashPathEffect intervals={[1 * unit, 20 * unit]} />
+                </Path>
+              ))}
+            </Group>
           ))}
         </Group>
         <Group opacity={showArrow ? arrowOpacity : 0}>
-          <Path path={arrowPath} style="stroke" strokeWidth={5 * unit} strokeCap="round" strokeJoin="round" color={colors.coral} opacity={0.9} />
+          <Path path={arrowPath} style="stroke" strokeWidth={5 * unit} strokeCap="round" strokeJoin="round" color={guideColor} opacity={0.9} />
         </Group>
         {starts.map((p, i) => p.shown && (
           <Group key={`dot-${step}-${i}`}>
             <Circle cx={p.x} cy={p.y} r={p.r + 3 * unit} color={colors.white} />
-            <Circle cx={p.x} cy={p.y} r={p.r} color={colors.coral} />
+            <Circle cx={p.x} cy={p.y} r={p.r} color={guideColor} />
             {font && p.numbered && (
               <Group transform={[{ translateX: p.x }, { translateY: p.y }, { scale: unit }]}>
                 <Text font={font} text={String(i + 1)} x={-font.measureText(String(i + 1)).width / 2} y={8.5} color={colors.white} />

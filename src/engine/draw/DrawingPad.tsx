@@ -25,8 +25,11 @@ function StrokePath({ path, style }: { path: ReturnType<typeof Skia.Path.Make> |
       strokeWidth={TOOL_WIDTH[style.tool]}
       strokeCap="round"
       strokeJoin="round"
-      color={eraser ? colors.paper : style.color}
-      opacity={style.tool === 'crayon' ? 0.9 : style.tool === 'brush' ? 0.85 : 0.95}
+      color={eraser ? colors.cocoa : style.color}
+      // The eraser clears the child's ink back to transparent, so the lesson guide under this layer
+      // always shows through (it never paints over the dotted guide).
+      blendMode={eraser ? 'clear' : undefined}
+      opacity={eraser ? 1 : style.tool === 'crayon' ? 0.9 : style.tool === 'brush' ? 0.85 : 0.95}
     />
   );
 }
@@ -34,7 +37,8 @@ function StrokePath({ path, style }: { path: ReturnType<typeof Skia.Path.Make> |
 /**
  * Finger or Apple Pencil drawing with pencil, crayon, brush and eraser. Points are collected and
  * drawn on the UI thread, so the JS thread stays idle mid-stroke. Palm rejection: once a pencil
- * touches, fingers are ignored. The eraser paints paper colour (it is white in the lift snapshot).
+ * touches, fingers are ignored. The eraser clears only the child's own ink (it is white in the lift
+ * snapshot); the lesson guide is a separate canvas underneath and is never erased.
  */
 export function DrawingPad({ size, strokes, styles, style, onStroke, onDrawingChange }: Props) {
   const points = useSharedValue<number[]>([]);
@@ -83,7 +87,8 @@ export function DrawingPad({ size, strokes, styles, style, onStroke, onDrawingCh
   return (
     <GestureDetector gesture={pan}>
       <Canvas style={{ width: size, height: size }}>
-        <Group transform={[{ scale: size / 1000 }]}>
+        {/* One offscreen layer for the child's ink, so 'clear' erases ink only, not what lies below. */}
+        <Group transform={[{ scale: size / 1000 }]} layer>
           {committed.map((p, i) => (
             <StrokePath key={i} path={p} style={styles[i] ?? DEFAULT_STYLE} />
           ))}

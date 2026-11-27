@@ -205,6 +205,9 @@
   "tool.brush": "Brush",
   "tool.eraser": "Eraser",
   "tool.magic": "Magic",
+  "tool.sizeThin": "Thin",
+  "tool.sizeMiddle": "Middle",
+  "tool.sizeThick": "Thick",
   "complete.title": "Great drawing!",
   "complete.by": "by {{name}}",
   "complete.plusA11y": "{{count}} new stars",
@@ -230,5 +233,11 @@
   "sticker.crown": "Crown",
   "sticker.paint-drop": "Paint Drop",
   "sticker.rainbow": "Rainbow",
-  "complete.newSticker": "New sticker"
+  "complete.newSticker": "New sticker",
+  "grownups.sections.child": "Your child",
+  "grownups.childName": "Child's first name",
+  "grownups.childNamePlaceholder": "For example, Mia",
+  "grownups.childNameWhy": "Shown only in the app (\"Hi, Mia!\"). It stays on this device.",
+  "paywall.notAvailable": "Not available yet",
+  "lesson.tapArrow": "Done? Tap the arrow!"
 }

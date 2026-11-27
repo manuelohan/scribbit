@@ -4,7 +4,7 @@ import lessonsJa from '../../i18n/locales/lessons/ja.json';
 import { CLIPS } from '../clips';
 import { MUSIC_FILES, SFX_FILES } from '../sfxFiles';
 
-const SPOKEN_UI = ['alive.title', 'stickers.new', 'snap.retry', 'snap.thinking', 'mascot.hello', 'locked.ask'];
+const SPOKEN_UI = ['alive.title', 'stickers.new', 'snap.retry', 'snap.thinking', 'mascot.hello', 'locked.ask', 'lesson.tapArrow', 'mascot.great'];
 
 test.each([['en', lessonsEn], ['de', lessonsDe], ['ja', lessonsJa]] as const)('%s has a clip for every lesson line and spoken UI line', (lang, dict) => {
   const clips = CLIPS[lang]!;

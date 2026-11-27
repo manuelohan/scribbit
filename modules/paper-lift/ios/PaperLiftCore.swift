@@ -208,6 +208,112 @@ public enum PaperLiftCore {
     return out
   }
 
+  /// Zhang-Suen thinning inside `box`: the lines' one-pixel centre lines.
+  static func skeleton(_ mask: [UInt8], _ w: Int, _ h: Int, box: (Int, Int, Int, Int)) -> [UInt8] {
+    var s = mask
+    let x0 = max(1, box.0 - 1), y0 = max(1, box.1 - 1), x1 = min(w - 2, box.2 + 1), y1 = min(h - 2, box.3 + 1)
+    guard x0 <= x1, y0 <= y1 else { return s }
+    var changed = true
+    var kill = [Int]()
+    while changed {
+      changed = false
+      for pass in 0..<2 {
+        kill.removeAll(keepingCapacity: true)
+        for y in y0...y1 {
+          for x in x0...x1 {
+            let i = y * w + x
+            if s[i] == 0 { continue }
+            // Neighbours clockwise from north.
+            let n = [s[i - w], s[i - w + 1], s[i + 1], s[i + w + 1], s[i + w], s[i + w - 1], s[i - 1], s[i - w - 1]]
+            let b = n.reduce(0) { $0 + Int($1) }
+            if b < 2 || b > 6 { continue }
+            var a = 0
+            for k in 0..<8 where n[k] == 0 && n[(k + 1) % 8] == 1 { a += 1 }
+            if a != 1 { continue }
+            if pass == 0 {
+              if n[0] * n[2] * n[4] != 0 || n[2] * n[4] * n[6] != 0 { continue }
+            } else {
+              if n[0] * n[2] * n[6] != 0 || n[0] * n[4] * n[6] != 0 { continue }
+            }
+            kill.append(i)
+          }
+        }
+        for i in kill { s[i] = 0 }
+        if !kill.isEmpty { changed = true }
+      }
+    }
+    return s
+  }
+
+  /// Gap bridges: from every open line end to the nearest line within `reach` that is a real
+  /// shortcut (more than three times further away along the line itself, or on another line).
+  /// Closes the loop a child left open without sealing the gaps between separate shapes.
+  static func bridges(_ line: [UInt8], _ w: Int, _ h: Int, box: (Int, Int, Int, Int), reach: Int) -> [(Int, Int)] {
+    let sk = skeleton(line, w, h, box: box)
+    let x0 = max(1, box.0), y0 = max(1, box.1), x1 = min(w - 2, box.2), y1 = min(h - 2, box.3)
+    guard x0 <= x1, y0 <= y1 else { return [] }
+    let ring = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1]
+    var ends = [Int]()
+    for y in y0...y1 {
+      for x in x0...x1 {
+        let i = y * w + x
+        if sk[i] == 1 && ring.reduce(0, { $0 + Int(sk[i + $1]) }) == 1 { ends.append(i) }
+      }
+    }
+    if ends.count > 600 { return [] } // Noise, not a drawing.
+    let limit = Int32(reach * 3)
+    var dist = [Int32](repeating: -1, count: w * h)
+    var touched = [Int]()
+    var queue = [Int]()
+    var out = [(Int, Int)]()
+    for e in ends {
+      // Distances along the centre line from this end, up to three reaches.
+      for i in touched { dist[i] = -1 }
+      touched.removeAll(keepingCapacity: true)
+      queue.removeAll(keepingCapacity: true)
+      dist[e] = 0; touched.append(e); queue.append(e)
+      var head = 0
+      while head < queue.count {
+        let i = queue[head]; head += 1
+        if dist[i] >= limit { continue }
+        let ix = i % w, iy = i / w
+        if ix < 1 || iy < 1 || ix > w - 2 || iy > h - 2 { continue }
+        for d in ring where sk[i + d] == 1 && dist[i + d] < 0 {
+          dist[i + d] = dist[i] + 1; touched.append(i + d); queue.append(i + d)
+        }
+      }
+      let ex = e % w, ey = e / w
+      var best = -1, bestD2 = Int.max
+      for y in max(0, ey - reach)...min(h - 1, ey + reach) {
+        for x in max(0, ex - reach)...min(w - 1, ex + reach) {
+          let j = y * w + x
+          if sk[j] == 0 { continue }
+          let d2 = (x - ex) * (x - ex) + (y - ey) * (y - ey)
+          if d2 < 4 || d2 > reach * reach || d2 >= bestD2 { continue }
+          let g = dist[j]
+          if g >= 0 && Double(g) <= 3 * Double(d2).squareRoot() { continue }
+          best = j; bestD2 = d2
+        }
+      }
+      if best >= 0 { out.append((e, best)) }
+    }
+    return out
+  }
+
+  /// Draws a three-pixel-wide straight wall between two pixels.
+  static func stamp(_ mask: inout [UInt8], _ w: Int, _ h: Int, _ a: Int, _ b: Int) {
+    let ax = Double(a % w), ay = Double(a / w), bx = Double(b % w), by = Double(b / w)
+    let steps = max(1, Int(max(abs(bx - ax), abs(by - ay))))
+    for s in 0...steps {
+      let t = Double(s) / Double(steps)
+      let x = Int((ax + (bx - ax) * t).rounded()), y = Int((ay + (by - ay) * t).rounded())
+      for (dx, dy) in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)] {
+        let nx = x + dx, ny = y + dy
+        if nx >= 0 && ny >= 0 && nx < w && ny < h { mask[ny * w + nx] = 1 }
+      }
+    }
+  }
+
   /// Local mean over a (2r+1)² window via an integral image.
   static func localMean(_ lum: [UInt8], _ w: Int, _ h: Int, r: Int) -> [Float] {
     var integral = [Int](repeating: 0, count: (w + 1) * (h + 1))
@@ -335,8 +441,14 @@ public enum PaperLiftCore {
       rgba[i * 4] = 0x2B; rgba[i * 4 + 1] = 0x25; rgba[i * 4 + 2] = 0x20; rgba[i * 4 + 3] = UInt8(a)
     }
 
-    // Regions: enclosed paper areas, with lines grown one pixel to seal pencil gaps.
-    let sealed = morph(line, w, h, dilate: true)
+    // Regions: enclosed paper areas. Open line ends are bridged to nearby lines (a child's loop
+    // rarely closes), and lines grow one pixel to seal pencil gaps. Bridges never show as ink.
+    var walls = line
+    if maxX >= 0 {
+      let reach = min(80, max(10, Int(Double(max(maxX - minX, maxY - minY)) * 0.075)))
+      for (a, b) in bridges(line, w, h, box: (minX, minY, maxX, maxY), reach: reach) { stamp(&walls, w, h, a, b) }
+    }
+    let sealed = morph(walls, w, h, dilate: true)
     let (regLabels, regAreas) = components(sealed, w, h, value: 0, eight: false)
     var touchesBorder = [Bool](repeating: false, count: regAreas.count)
     for x in 0..<w { touchesBorder[Int(regLabels[x])] = true; touchesBorder[Int(regLabels[(h - 1) * w + x])] = true }
@@ -350,13 +462,17 @@ public enum PaperLiftCore {
     }
     var regionPx = [Int](repeating: 0, count: total)
     for i in 0..<total { regionPx[i] = regionId[Int(regLabels[i])] }
-    // Grow regions under the lines (two passes) so fills meet the pencil without white seams.
-    for _ in 0..<3 {
+    // Enclosed specks too small to be a region (a sliver beside a bridge) join their neighbour.
+    var grow = sealed
+    for i in 0..<total where sealed[i] == 0 && regionPx[i] == 0 && !touchesBorder[Int(regLabels[i])] { grow[i] = 1 }
+    // Grow regions under the lines and into those specks so fills meet the pencil without white seams.
+    // The last passes stay off the ink: they only close the band a bridge leaves, never cross a line.
+    for pass in 0..<12 {
       var grown = regionPx
       for y in 1..<(h - 1) {
         for x in 1..<(w - 1) {
           let i = y * w + x
-          if regionPx[i] != 0 || sealed[i] == 0 { continue }
+          if regionPx[i] != 0 || grow[i] == 0 || (pass >= 4 && line[i] == 1) { continue }
           let n = [regionPx[i - 1], regionPx[i + 1], regionPx[i - w], regionPx[i + w]].first { $0 != 0 }
           if let n { grown[i] = n }
         }

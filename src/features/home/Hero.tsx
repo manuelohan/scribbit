@@ -20,7 +20,7 @@ export function lessonMinutes(lesson: Lesson) {
 
 /**
  * "Today's drawing": orange gradient with soft circles, the chip, the title in big white type,
- * steps and minutes, "Let's draw!", the goal sticker tilted −7° and the bunny waving over the edge.
+ * steps and minutes, "Let's draw!", the goal sticker tilted −7° and the bunny waving at the edge.
  * Phones stack it vertically: art on top, words and button below.
  */
 export function Hero({ lesson, onPress }: { lesson: Lesson; onPress: () => void }) {
@@ -71,9 +71,13 @@ export function Hero({ lesson, onPress }: { lesson: Lesson; onPress: () => void 
         <Clay level="card" radius={r} hard={8} hardColor="#E5902F" bg={colors.honey} style={{ padding: 20, paddingTop: 0 }}>
           <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={StyleSheet.absoluteFill} pointerEvents="none" />
           {face}
+          {/* The sticker on the left; the bunny stands at the right edge with her feet on the chip's
+              line, so she is grounded rather than floating mid-card. */}
           <View style={styles.phoneArt}>
             {goal && <Image source={goal} style={styles.phoneGoal} contentFit="contain" />}
-            <Mascot pose="wave" size={164} style={{ marginBottom: -2 }} />
+            <View style={styles.phoneBunny} pointerEvents="none">
+              <Mascot pose="wave" size={176} />
+            </View>
           </View>
           {words}
           <Button label={t('home.letsDraw')} onPress={onPress} testID="today-draw" style={{ marginTop: 18, alignSelf: 'stretch' }} />
@@ -113,9 +117,10 @@ const styles = StyleSheet.create({
     position: 'absolute', transform: [{ rotate: '-7deg' }],
     shadowColor: '#783C00', shadowOpacity: 0.25, shadowRadius: 5, shadowOffset: { width: 0, height: 8 },
   },
-  phoneArt: { height: 166, marginTop: -26, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 4 },
+  phoneArt: { height: 150, marginTop: 14, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', zIndex: 1 },
+  phoneBunny: { marginRight: -18, marginBottom: -40 },
   phoneGoal: {
-    width: 100, height: 110, marginBottom: 14, transform: [{ rotate: '-7deg' }],
+    width: 110, height: 120, marginLeft: 18, marginBottom: 6, transform: [{ rotate: '-7deg' }],
     shadowColor: '#783C00', shadowOpacity: 0.25, shadowRadius: 5, shadowOffset: { width: 0, height: 8 },
   },
 });

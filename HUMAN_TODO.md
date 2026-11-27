@@ -43,3 +43,10 @@ Everything here needs a person (accounts, signing, devices, native speakers). It
 - [ ] Optional: store screenshot 1 shows Sleepy Fox step 3 (small eye guides); step 5 or 6 (the big body or tail guide) would sell "watch each step draw itself" better. Change the tap counts in `e2e/shots/2-lesson.yaml` and `3-paper.yaml`, then `npm run screenshots` (about 90 minutes on this Mac).
 - [ ] Note: the app preview video `store/preview/en-US-ipad13.mp4` still shows the v1 UI; re-record it (`tools/preview`) after the merge.
 
+## Launch package (2026-11-24, overnight-idea-to-ship stage 8)
+- [ ] **BLOCKING** Approve the store package: screenshots `QA/launch/panorama-*.png` (full size in `store/screenshots/<locale>/<device>/`), listing art `store/listing/<locale>/`, Play art `store/play/`, preview `store/preview/en-US-ipad13.mp4`, copy `APP_STORE.md` (the name changes to "Scribbit: How to Draw for Kids"; trademark check: "Scribbl", "Skribly" and "Scribbly" exist).
+- [ ] **BLOCKING** Approve the website pages (`QA/launch/web/`, FlyMe repo branch `scribbit-pages`, not deployed), create the mailbox scribbit@flyme.click, deploy, then confirm the four URLs return 200 (they need the trailing slash).
+- [ ] **BLOCKING** Create the App Store Connect record, then run `DOCS/CHROME-AGENT-PROMPT-store-setup.md`; upload the header and search-results images in Asset Library before submitting (rule 39); replace the App Store link placeholder on the website.
+- [ ] Do the human test `QA/HUMAN-TEST.md` on the iPhone (TestFlight build needs the record above: archive with Xcode 27 + `IPHONEOS_DEPLOYMENT_TARGET=15.1`); log bugs in `QA/BUGS.md`. Then run `DOCS/PROMPT-deep-qa.md`.
+- [ ] Optional: iPhone 6.9" App Preview (`tools/preview/record.sh en iphone69`, cut list, `python3 tools/preview/edit.py en iphone69`) and de/ja previews.
+

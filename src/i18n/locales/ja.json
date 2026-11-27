@@ -205,6 +205,9 @@
   "tool.brush": "ふで",
   "tool.eraser": "けしゴム",
   "tool.magic": "まほう",
+  "tool.sizeThin": "ほそい",
+  "tool.sizeMiddle": "ふつう",
+  "tool.sizeThick": "ふとい",
   "complete.title": "すてきな え！",
   "complete.by": "{{name}} さく",
   "complete.plusA11y": "あたらしい ほし {{count}}こ",
@@ -230,5 +233,11 @@
   "sticker.crown": "おうかん",
   "sticker.paint-drop": "えのぐ",
   "sticker.rainbow": "にじ",
-  "complete.newSticker": "あたらしい シール"
+  "complete.newSticker": "あたらしい シール",
+  "grownups.sections.child": "お子さま",
+  "grownups.childName": "お子さまの名前",
+  "grownups.childNamePlaceholder": "れい：ミア",
+  "grownups.childNameWhy": "アプリの中だけで使います（「やあ、ミア！」）。この端末から出ません。",
+  "paywall.notAvailable": "まだ購入できません",
+  "lesson.tapArrow": "できたら やじるしを タップしてね！"
 }

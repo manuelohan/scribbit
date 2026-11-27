@@ -1,0 +1,16 @@
+# Opens the Sleepy Fox at step 1 in paper mode (the seeded state makes it the world's "Next" lesson).
+appId: click.flyme.scribbit
+---
+- runFlow: ../flows/_launch.yaml
+- tapOn:
+    id: theme-animals
+- tapOn:
+    id: world-draw
+- extendedWaitUntil:
+    visible:
+      id: mode-paper
+    timeout: 15000
+- tapOn:
+    id: mode-paper
+- waitForAnimationToEnd:
+    timeout: 4000

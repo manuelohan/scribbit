@@ -99,6 +99,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-iap',
     './plugins/withOpenIapPin',
     './plugins/withStoreKitConfig',
+    './plugins/withSceneLifecycle',
     ['expo-audio', { microphonePermission: false, recordAudioAndroid: false }],
     [
       'expo-camera',
@@ -117,6 +118,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'expo-splash-screen',
       { image: './assets/brand/splash-bunny.png', imageWidth: 280, backgroundColor: '#FFC94D' },
     ],
+    './plugins/withSplashBackdrop',
     [
       'expo-build-properties',
       { ios: { deploymentTarget: '17.0' }, android: { minSdkVersion: 26 } },

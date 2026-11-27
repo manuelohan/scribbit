@@ -147,10 +147,13 @@ export default function GrownUps() {
           <Section title={t('grownups.sections.settings')}>
             <Row icon="speaker" label={t('grownups.sounds')} right={<Switch value={app.sounds} onValueChange={app.setSounds} trackColor={{ true: colors.mint }} testID="toggle-sounds" />} />
             <Row icon="music" label={t('grownups.music')} right={<Switch value={app.music} onValueChange={app.setMusic} trackColor={{ true: colors.mint }} testID="toggle-music" />} />
-            <View style={styles.row}>
-              <Icon name="globe" size={30} />
-              <Txt variant="body" scalable style={{ flex: 1, marginLeft: space.md }}>{t('grownups.language')}</Txt>
-              <View style={styles.langs}>
+            <View style={[styles.row, styles.langRow]}>
+              <View style={styles.langHead}>
+                <View style={styles.rowIcon}><Icon name="globe" size={26} /></View>
+                <Txt variant="body" scalable style={{ flex: 1, marginLeft: space.md }}>{t('grownups.language')}</Txt>
+              </View>
+              {/* The chips get their own line on phones, so the label never breaks mid-word. */}
+              <View style={[styles.langs, !L.isTablet && { alignSelf: 'stretch', marginLeft: 40 + space.md }]}>
                 {LANGUAGE_CODES.map((code: Language) => (
                   <PressableScale key={code} onPress={() => app.setLanguage(code)} accessibilityLabel={t(`lang.${code}`)}
                     accessibilityState={{ selected: i18n.language === code }} testID={`lang-${code}`}
@@ -231,7 +234,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', minHeight: touch.grownup + 8, paddingHorizontal: space.lg, paddingVertical: space.sm,
     borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.track,
   },
-  langs: { flexDirection: 'row', gap: space.xs },
+  langs: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  langRow: { flexWrap: 'wrap', rowGap: space.sm },
+  langHead: { flexDirection: 'row', alignItems: 'center', flexGrow: 1, flexBasis: 200 },
   lang: { minHeight: touch.grownup, minWidth: 64, paddingHorizontal: space.sm, borderRadius: radii.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.honeyGlow },
   promo: { flexDirection: 'row', alignItems: 'center', padding: space.lg, minHeight: touch.grownup + 24 },
   promoIcon: { width: 64, height: 64, borderRadius: 16, backgroundColor: colors.honeyGlow, alignItems: 'center', justifyContent: 'center' },

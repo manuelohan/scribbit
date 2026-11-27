@@ -1,12 +1,15 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated, {
+  cancelAnimation, Easing, FadeIn, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { say, stop } from '@/audio/narration';
-import { goalArt, lessonById } from '@/content/catalogue';
+import { sfx } from '@/audio/sfx';
+import { allStrokes, goalArt, lessonById } from '@/content/catalogue';
 import { Icon } from '@/design/icons';
 import { useLayout } from '@/design/layout';
 import { DotPaper, ScreenBackground } from '@/design/paper';
@@ -15,7 +18,10 @@ import { colors } from '@/design/tokens';
 import { DrawingPad } from '@/engine/draw/DrawingPad';
 import { PENCIL_COLOURS, type InkTool } from '@/engine/draw/ink';
 import { StrokeReveal } from '@/engine/lesson/StrokeReveal';
+import { strokeData } from '@/engine/lesson/strokeData';
+import { combined } from '@/engine/paths';
 import { GoalImage } from '@/features/home/GoalImage';
+import { coverage } from '@/features/lesson/coverage';
 import { useSession } from '@/features/lesson/session';
 import { PencilColours, ToolSlots, type TrayTool } from '@/features/lesson/ToolTray';
 import { Mascot } from '@/features/mascot/Mascot';
@@ -38,6 +44,20 @@ export default function LessonScreen() {
   const [drawing, setDrawing] = useState(false);
   const [tool, setTool] = useState<InkTool>('pencil');
   const [colour, setColour] = useState<string>(PENCIL_COLOURS[0]);
+  const reduce = useReducedMotion();
+  // Auto-advance (on-screen drawing): the child's ink since this step began is checked against the
+  // dotted guide; once it is traced the guide turns mint, the bunny cheers and the next step starts.
+  const [traced, setTraced] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const stepInk = useRef(0);
+
+  // The finished drawing's outline in viewBox units (plus room for line width and start dots).
+  const outline = useMemo(() => {
+    if (!lesson) return { x: 0, y: 0, w: 1000, h: 1000 };
+    const b = combined(allStrokes(lesson)).computeTightBounds();
+    const m = 45;
+    return { x: b.x - m, y: b.y - m, w: b.width + m * 2, h: b.height + m * 2 };
+  }, [lesson]);
 
   const locked = !lesson || !isUnlocked(lesson, owned);
   useEffect(() => {
@@ -48,13 +68,52 @@ export default function LessonScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id]);
 
+  // A new step starts with a clean slate: only ink drawn from now on counts towards this step.
+  useEffect(() => {
+    stepInk.current = useSession.getState().strokes.length;
+    setTraced(false);
+    setRevealed(false);
+  }, [step, lesson?.id]);
+
+  const guides = useMemo(() => (lesson?.steps[step]?.strokes ?? []).map((d) => strokeData(d).samples), [lesson, step]);
+  useEffect(() => {
+    if (!lesson || mode !== 'screen' || traced) return;
+    const from = Math.min(stepInk.current, session.strokes.length);
+    stepInk.current = from;
+    const ink = session.strokes.slice(from).filter((_, i) => session.styles[from + i]?.tool !== 'eraser');
+    if (ink.length === 0 || !coverage(guides, ink).traced) return;
+    setTraced(true);
+    sfx('pop', 0.8);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.strokes]);
+
+  // Traced: cheer, then move on after a beat (the last step keeps its button: it starts the camera).
+  const nextRef = useRef<() => void>(() => {});
+  const isLast = !!lesson && step === lesson.steps.length - 1;
+  // The beat restarts whenever the child is mid-stroke, so the step never changes under a finger.
+  useEffect(() => {
+    if (!traced || isLast || drawing) return;
+    const timer = setTimeout(() => nextRef.current(), 1100);
+    return () => clearTimeout(timer);
+  }, [traced, isLast, drawing]);
+
+  // Paper mode: the arrow pulses gently once the guide has drawn itself (a child's cue to tap).
+  const pulse = useSharedValue(1);
+  useEffect(() => {
+    cancelAnimation(pulse);
+    if (revealed && !reduce && mode === 'paper' && !isLast) {
+      pulse.value = withRepeat(withTiming(1.1, { duration: 650, easing: Easing.inOut(Easing.sin) }), -1, true);
+    } else pulse.value = withTiming(1, { duration: 150 });
+  }, [revealed, reduce, mode, isLast, pulse]);
+  const pulseStyle = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
+
   const sayKey = lesson?.steps[step]?.sayKey;
   const speak = useCallback(() => {
     if (sayKey) say([sayKey], i18n.language);
   }, [sayKey, i18n.language]);
   useEffect(() => {
     // The lesson opens with its name ("Sleepy Fox!"), then the first step.
-    if (step === 0 && lesson && sayKey) say([lesson.titleKey, sayKey], i18n.language);
+    if (step === 0 && lesson && sayKey) say(mode === 'paper' ? [lesson.titleKey, sayKey, 'lesson.tapArrow'] : [lesson.titleKey, sayKey], i18n.language);
     else speak();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [speak]);
@@ -73,15 +132,43 @@ export default function LessonScreen() {
   const trayH = L.isTablet ? L.s(116) : 0;
   const phoneTrayH = 62 + 16 + 12 + 63; // tools card + gap + buttons row
   const bottomPad = (L.isTablet ? L.s(28) : 8) + insets.bottom;
-  const bubbleH = landscape ? 0 : L.isTablet ? L.s(186) : onScreen ? 150 : 104;
+  const bubbleH = landscape ? 0 : L.isTablet ? L.s(186) : 128;
   const cardTop = insets.top + (L.isTablet ? L.s(10) : 6) + topH + (L.isTablet ? L.s(36) : 14);
   const innerW = L.width - insets.left - insets.right - L.gutter * 2;
   const railW = landscape ? Math.min(L.s(340), innerW * 0.32) : 0;
   const cardW = landscape ? innerW - railW - L.s(24) : innerW;
   const availH = L.height - cardTop - bubbleH - (L.isTablet ? trayH + L.s(14) : phoneTrayH) - bottomPad;
   const cardH = Math.max(220, availH);
-  const drawSide = Math.floor(Math.min(cardW, cardH));
-  const goalW = L.isTablet ? L.s(150) : 92;
+  // The goal card sits in the canvas's top-right corner on portrait iPads (landscape: side rail,
+  // phones: beside the bunny's line). The drawing is fitted by its own outline and always centred
+  // horizontally; if it would run under the goal card it shrinks only as far as needed and sits
+  // lower in the canvas, below the card, never sideways.
+  const goalInCanvas = L.isTablet && !landscape;
+  const goalW = L.isTablet ? L.s(150) : 76;
+  const goalInset = L.isTablet ? L.s(22) : 12;
+  const goalH = goalW + (L.isTablet ? L.s(50) : 40);
+  const drawPad = L.isTablet ? L.s(18) : 10;
+  const gap = L.isTablet ? L.s(10) : 6;
+  const fitS = Math.min((cardW - drawPad * 2) / outline.w, (cardH - drawPad * 2) / outline.h);
+  let k = fitS;
+  let cy = cardH / 2;
+  if (goalInCanvas) {
+    const goalLeft = cardW - goalInset - goalW;
+    const goalBottom = goalInset + goalH;
+    // Centred and narrow enough to pass beside the card…
+    const besideS = (2 * (goalLeft - gap - cardW / 2)) / outline.w;
+    // …or centred horizontally in the space below the card.
+    const belowS = (cardH - drawPad - goalBottom - gap) / outline.h;
+    if (besideS >= fitS) k = fitS;
+    else if (besideS >= belowS) k = besideS;
+    else {
+      k = Math.min(fitS, belowS);
+      cy = (goalBottom + gap + cardH - drawPad) / 2;
+    }
+  }
+  const drawSide = Math.floor(1000 * k);
+  const drawLeft = cardW / 2 - (outline.x + outline.w / 2) * k;
+  const drawTop = cy - (outline.y + outline.h / 2) * k;
 
   const next = () => {
     earnStars(lesson.id, 'steps');
@@ -94,6 +181,13 @@ export default function LessonScreen() {
     if (mode === 'paper') router.push(`/snap/${lesson.id}`);
     else router.push(`/alive/${lesson.id}?source=screen`);
   };
+  const back = () => {
+    if (step === 0) return;
+    stop();
+    setStep(step - 1);
+    setReplay(0);
+  };
+  nextRef.current = next;
   const pickTool = (x: TrayTool) => {
     if (x === 'paper') return setMode('paper');
     setMode('screen');
@@ -121,12 +215,25 @@ export default function LessonScreen() {
     </View>
   );
 
+  const goalCard = (
+    <Card radius={L.isTablet ? 24 : 16} style={[styles.goal, { width: goalW, padding: L.isTablet ? 10 : 7 }, goalInCanvas && { position: 'absolute', right: goalInset, top: goalInset }]}
+      accessibilityLabel={t('lesson.goal')} accessible>
+      <View style={[styles.goalWell, { height: goalW - (L.isTablet ? 0 : 6), borderRadius: L.isTablet ? 16 : 10 }]}>
+        <GoalImage source={goalArt(lesson.id)} width={goalW * 0.84} height={goalW * 0.9} />
+      </View>
+      <Txt variant="label" color="cocoaSoft" align="center" style={{ marginTop: 6, fontSize: L.isTablet ? L.s(16) : 15 }} numberOfLines={1} fit>
+        {t('lesson.goal')}
+      </Txt>
+    </Card>
+  );
+
   const canvas = (
     <Card radius={L.isTablet ? L.s(40) : 30} style={{ width: cardW, height: cardH }}>
-      <View style={[StyleSheet.absoluteFill, { borderRadius: L.isTablet ? L.s(40) : 30, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }]}>
+      <View style={[StyleSheet.absoluteFill, { borderRadius: L.isTablet ? L.s(40) : 30, overflow: 'hidden' }]}>
         <DotPaper width={cardW} height={cardH} style={StyleSheet.absoluteFill} />
-        <View style={{ width: drawSide, height: drawSide }} accessibilityLabel={t('a11y.canvas')}>
-          <StrokeReveal lesson={lesson} step={step} size={drawSide} replayToken={replay} faint={onScreen && session.strokes.length > 0} />
+        <View style={{ position: 'absolute', left: drawLeft, top: drawTop, width: drawSide, height: drawSide }} accessibilityLabel={t('a11y.canvas')}>
+          <StrokeReveal lesson={lesson} step={step} size={drawSide} replayToken={replay} faint={onScreen && session.strokes.length > 0}
+            done={traced} onRevealDone={() => setRevealed(true)} />
           {onScreen && (
             <View style={StyleSheet.absoluteFill}>
               <DrawingPad size={drawSide} strokes={session.strokes} styles={session.styles} style={{ tool, color: colour }}
@@ -135,14 +242,7 @@ export default function LessonScreen() {
           )}
         </View>
       </View>
-      <Card radius={L.isTablet ? 24 : 18} style={[styles.goal, { width: goalW, right: L.isTablet ? L.s(22) : 12, top: L.isTablet ? L.s(22) : 12 }]} accessibilityLabel={t('lesson.goal')} accessible>
-        <View style={[styles.goalWell, { height: goalW, borderRadius: L.isTablet ? 16 : 12 }]}>
-          <GoalImage source={goalArt(lesson.id)} width={goalW * 0.84} height={goalW * 0.9} />
-        </View>
-        <Txt variant="label" color="cocoaSoft" align="center" style={{ marginTop: 6, fontSize: L.isTablet ? L.s(16) : 15 }} numberOfLines={1} fit>
-          {t('lesson.goal')}
-        </Txt>
-      </Card>
+      {goalInCanvas && goalCard}
     </Card>
   );
 
@@ -155,10 +255,29 @@ export default function LessonScreen() {
       </Animated.View>
     </SpeechBubble>
   );
-  const bunny = <Mascot pose="point" frozen={drawing} size={L.isTablet ? L.s(200) : 108} />;
+  const bunny = <Mascot pose={traced ? 'cheer' : 'point'} eventKey={`${step}-${traced}`} frozen={drawing} size={L.isTablet ? L.s(200) : 108} />;
   const colours = onScreen && tool !== 'eraser' ? <PencilColours color={colour} onColor={setColour} /> : null;
-  const done = (
+  const big = L.isTablet ? L.s(76) : 64;
+  const backBtn = (
+    <RoundButton label={t('lesson.back')} size={L.isTablet ? L.s(68) : 58} onPress={back} disabled={step === 0} testID="step-back">
+      <Icon name="back" size={26} />
+    </RoundButton>
+  );
+  // Last step: the text button (it starts the camera or brings the drawing to life). Other steps:
+  // on paper a big round arrow that pulses once the guide has drawn itself; on screen the step
+  // moves on by itself when traced, with a small quiet arrow as a fallback.
+  const done = last ? (
     <Button label={doneLabel} onPress={next} testID="step-next" style={L.isTablet ? { marginLeft: L.s(10), flexShrink: 1 } : { flex: 1 }} />
+  ) : onScreen ? (
+    <RoundButton label={t('lesson.next')} size={L.isTablet ? L.s(56) : 50} onPress={next} testID="step-next">
+      <Icon name="next" size={22} color="cocoaSoft" />
+    </RoundButton>
+  ) : (
+    <Animated.View style={pulseStyle}>
+      <RoundButton label={t('lesson.next')} size={big} bg={colors.coral} onPress={next} testID="step-next">
+        <Icon name="next" size={big * 0.42} color="white" strokeWidth={3.4} />
+      </RoundButton>
+    </Animated.View>
   );
   const undo = onScreen ? (
     <RoundButton label={t('lesson.undo')} size={L.isTablet ? L.s(68) : 58} bg="#FFF3D6" onPress={session.undo} onLongPress={session.clear}
@@ -178,6 +297,7 @@ export default function LessonScreen() {
         {canvas}
         {landscape && (
           <View style={[styles.rail, { width: railW, height: cardH }]}>
+            <View style={{ alignSelf: 'flex-end' }}>{goalCard}</View>
             {line}
             {colours}
             {bunny}
@@ -189,8 +309,15 @@ export default function LessonScreen() {
         <View style={[styles.lineRow, { top: cardTop + cardH + (L.isTablet ? L.s(28) : 10), left: insets.left + L.gutter, right: insets.right + L.gutter, minHeight: bubbleH - (L.isTablet ? L.s(28) : 10) }]}>
           <View style={{ width: L.isTablet ? L.s(130) : 70 }} />
           <View style={{ flex: 1, gap: 8, alignItems: L.isTablet ? 'flex-start' : 'stretch', flexDirection: L.isTablet ? 'row' : 'column' }}>
-            <View style={L.isTablet ? { width: L.s(340) } : undefined}>{line}</View>
-            {colours && <View style={L.isTablet ? { marginLeft: L.s(20), marginTop: L.s(10) } : { alignSelf: 'flex-start' }}>{colours}</View>}
+            {L.isTablet ? (
+              <View style={{ width: L.s(340) }}>{line}</View>
+            ) : (
+              <View style={styles.phoneLine}>
+                <View style={{ flex: 1 }}>{line}</View>
+                {goalCard}
+              </View>
+            )}
+            {colours && L.isTablet && <View style={{ marginLeft: L.s(20), marginTop: L.s(10) }}>{colours}</View>}
           </View>
         </View>
       )}
@@ -205,6 +332,7 @@ export default function LessonScreen() {
           <ToolSlots tool={trayTool} onTool={pickTool} />
           <View style={{ flex: 1 }} />
           {undo}
+          {backBtn}
           {done}
         </Card>
       ) : (
@@ -213,7 +341,11 @@ export default function LessonScreen() {
             <ToolSlots tool={trayTool} onTool={pickTool} />
           </Card>
           <View style={styles.phoneButtons}>
+            {backBtn}
             {undo}
+            {/* Phones: the pencil colours sit here, clear of the tray (only while drawing on screen). */}
+            {onScreen && tool !== 'eraser' && <PencilColours compact color={colour} onColor={setColour} />}
+            {!last && <View style={{ flex: 1 }} />}
             {done}
           </View>
         </View>
@@ -226,7 +358,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.cream },
   top: { flexDirection: 'row', alignItems: 'center' },
   progress: { flex: 1, alignItems: 'center', gap: 8, minWidth: 0 },
-  goal: { position: 'absolute', padding: 10, paddingBottom: 8, transform: [{ rotate: '3deg' }] },
+  goal: { paddingBottom: 8, transform: [{ rotate: '3deg' }] },
+  phoneLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   goalWell: { backgroundColor: colors.cream, alignItems: 'center', justifyContent: 'center' },
   rail: { justifyContent: 'center', gap: 16 },
   lineRow: { position: 'absolute', flexDirection: 'row', alignItems: 'flex-start' },

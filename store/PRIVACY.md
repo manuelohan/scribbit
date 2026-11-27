@@ -16,4 +16,4 @@ Scribbit is a drawing app for children made by FlyMe Studio (England).
 
 **Children.** Scribbit is designed for children aged 5–9 and follows Apple's Kids Category rules.
 
-Questions: hello@flyme.click
+Questions: scribbit@flyme.click

@@ -26,8 +26,8 @@ import type { Motion, RigInput } from '@/engine/alive/rig';
 import { AliveStage, type StageMode } from '@/features/alive/AliveStage';
 import { inkSnapshot, loadSkImage, savePicture, snapshotFigure } from '@/features/alive/compose';
 import { StageDecor } from '@/features/alive/StageDecor';
-import { MoveChips, PaletteCard } from '@/features/colour/Palette';
-import { SWATCHES, WIDTHS, type Tool } from '@/features/colour/tools';
+import { MoveChips, PaletteCard, SizePicker } from '@/features/colour/Palette';
+import { isStrokeTool, SIZES, SWATCHES, WIDTHS, type Tool } from '@/features/colour/tools';
 import { useFigureEdits } from '@/features/colour/useFigureEdits';
 import { finishedThemes } from '@/features/grownups/exports';
 import { useSession } from '@/features/lesson/session';
@@ -53,6 +53,7 @@ export default function AliveScreen() {
   const [dancing, setDancing] = useState(false);
   const [tool, setTool] = useState<Tool>('fill');
   const [color, setColor] = useState(SWATCHES[0]!);
+  const [size, setSize] = useState(1);
   const [sticker, setSticker] = useState(UNIVERSAL_IDS[0] ?? 'u:star');
   const [stickerImages, setStickerImages] = useState<Record<string, SkImage>>({});
   const [texture, setTexture] = useState<SkImage | null>(null);
@@ -71,7 +72,7 @@ export default function AliveScreen() {
     (async () => {
       let result = session.lift;
       if (!result && session.strokes.length > 0) {
-        const uri = await inkSnapshot(session.strokes);
+        const uri = await inkSnapshot(session.strokes, session.styles);
         result = await liftPhoto(uri, true);
         // On-screen ink is always the child's own drawing: any lines at all come alive.
         if (result && result.bbox.width > 0) session.setLift(result, 'screen');
@@ -193,7 +194,7 @@ export default function AliveScreen() {
     app.earnStars(lesson.id, 'alive');
     app.earnStars(lesson.id, 'saved');
     const gained = (useApp.getState().stars[lesson.id] ?? 0) - session.starsAtStart;
-    const used = [...Object.values(edits.fills), ...edits.strokes.map((x) => x.color)];
+    const used = [...Object.values(edits.fills), ...edits.strokes.filter((x) => x.tool !== 'eraser').map((x) => x.color)];
     const challengesDone = app.recordSave(lesson.id, lesson.theme, used);
     const reward = rewardFor(lesson.id, useApp.getState().stickers);
     const isNew = app.addSticker(reward);
@@ -245,6 +246,9 @@ export default function AliveScreen() {
     : L.height - stageTop - gapA - chipsH - gapB - paletteH - gapC - buttonsH - bottom;
   const showMotion: Motion | null = dancing ? motionJs : null;
   const radius = L.isTablet ? L.s(40) : 28;
+  const strokeTool = isStrokeTool(tool) ? tool : null;
+  const toolWidth = (strokeTool ? WIDTHS[strokeTool] : WIDTHS.crayon) * SIZES[size]!;
+  const inset = L.isTablet ? L.s(22) : 12;
 
   const stage = (
     <Card radius={radius} bg={colors.paper} style={{ width: stageW, height: stageH }}>
@@ -266,14 +270,14 @@ export default function AliveScreen() {
             fills={edits.fills}
             tool={tool}
             color={color}
-            toolWidth={WIDTHS[tool as keyof typeof WIDTHS] ?? WIDTHS.crayon}
+            toolWidth={toolWidth}
             onFill={(region) => {
               sfx('fill', 0.7);
               edits.fill(region, color);
             }}
             onStroke={(points) => {
-              const kind = tool === 'glitter' || tool === 'rainbow' || tool === 'brush' ? tool : 'crayon';
-              edits.addStroke({ tool: kind, color, points, width: WIDTHS[kind] });
+              const kind = strokeTool ?? 'crayon';
+              edits.addStroke({ tool: kind, color, points, width: WIDTHS[kind] * SIZES[size]! });
             }}
             onStickerTap={(x, y) => {
               const size = Math.max(rig.box.width, rig.box.height) * 0.2;
@@ -300,6 +304,18 @@ export default function AliveScreen() {
         <View style={styles.photoDot} />
         <Txt variant="small" color="white" numberOfLines={1}>{t(session.source === 'paper' ? 'alive.photoChip' : 'alive.screenChip')}</Txt>
       </View>
+      {edits.canUndo && (
+        <View style={{ position: 'absolute', right: inset, top: inset }}>
+          <RoundButton label={t('tool.undo')} size={L.isTablet ? L.s(64) : 48} bg="#FFF3D6" onPress={edits.undo} testID="alive-undo">
+            <Icon name="undo" size={L.isTablet ? 28 : 24} />
+          </RoundButton>
+        </View>
+      )}
+      {mode === 'colour' && strokeTool && (
+        <View style={{ position: 'absolute', left: inset, bottom: inset }}>
+          <SizePicker size={size} onSize={setSize} color={strokeTool === 'eraser' ? colors.cocoaSoft : strokeTool === 'rainbow' ? colors.grape : strokeTool === 'glitter' ? colors.sun : color} />
+        </View>
+      )}
     </Card>
   );
 
@@ -360,12 +376,17 @@ export default function AliveScreen() {
         {landscape && <View style={{ width: railW, justifyContent: 'center' }}>{controls}</View>}
       </View>
 
-      {/* Bunny cheers from the right edge, peeking over the stage. */}
+      {/* Bunny cheers from the stage's bottom corner, whole and inside the screen. */}
       <View
-        style={{ position: 'absolute', right: -(L.isTablet ? L.s(14) : 10), top: stageTop + stageH - (L.isTablet ? L.s(150) : 86), transform: [{ rotate: '8deg' }] }}
+        style={{
+          position: 'absolute',
+          left: insets.left + L.gutter + stageW - (L.isTablet ? L.s(150) : 92),
+          top: stageTop + stageH - (L.isTablet ? L.s(160) : 96),
+          transform: [{ rotate: '6deg' }],
+        }}
         pointerEvents="none"
       >
-        <Mascot pose="cheer" eventKey={`${!!texture}-${dancing}`} size={L.isTablet ? L.s(210) : 110} />
+        <Mascot pose="cheer" eventKey={`${!!texture}-${dancing}`} size={L.isTablet ? L.s(180) : 100} />
       </View>
 
       {!landscape && (

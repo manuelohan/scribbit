@@ -1,5 +1,5 @@
 import { Canvas, Path, Skia, useClock } from '@shopify/react-native-skia';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
 
@@ -29,7 +29,25 @@ function makeParticles(n: number, w: number, h: number, burst?: { x: number; y: 
  * Confetti rain (1.2 s) or a small sparkle burst at a point (0.5 s). Each change of `trigger`
  * starts a new burst; drawn on the UI thread as five coloured paths.
  */
-export function Confetti({ trigger, width, height, burst }: {
+export function Confetti(props: {
+  trigger: number; width: number; height: number; burst?: { x: number; y: number };
+}) {
+  // Mount the canvas only while a burst plays: a finished, full-screen canvas left mounted keeps
+  // redrawing every frame and, on a real iPhone returning from the background, can show stale
+  // pixels over the views beneath it.
+  const [live, setLive] = useState(0);
+  const duration = props.burst ? 500 : 1200;
+  useEffect(() => {
+    if (props.trigger <= 0) return;
+    setLive(props.trigger);
+    const t = setTimeout(() => setLive(0), duration + 100);
+    return () => clearTimeout(t);
+  }, [props.trigger, duration]);
+  if (!live) return null;
+  return <ConfettiBurst {...props} />;
+}
+
+function ConfettiBurst({ trigger, width, height, burst }: {
   trigger: number; width: number; height: number; burst?: { x: number; y: number };
 }) {
   const clock = useClock();

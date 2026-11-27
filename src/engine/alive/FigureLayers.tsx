@@ -9,7 +9,7 @@ import type { SharedValue } from 'react-native-reanimated';
 import { colors } from '../../design/tokens';
 import { inkPath } from '../draw/ink';
 
-export type ToolStroke = { tool: 'crayon' | 'brush' | 'glitter' | 'rainbow'; color: string; points: number[]; width: number };
+export type ToolStroke = { tool: 'crayon' | 'brush' | 'glitter' | 'rainbow' | 'eraser'; color: string; points: number[]; width: number };
 export type PlacedSticker = { key: string; image: SkImage; x: number; y: number; size: number; rotate: number };
 
 /** Region id → RGBA, as a 256×4 texture (ids up to 1023). Alpha 0 = not coloured yet. */
@@ -65,6 +65,10 @@ export const RAINBOW = ['#FF6B57', '#FFC93C', '#5ED3A0', '#4FB3FF', '#A98BFF'];
 
 export function ToolStrokeView({ s }: { s: ToolStroke }) {
   const path = useMemo(() => inkPath(s.points), [s.points]);
+  if (s.tool === 'eraser') {
+    // Rubs out colour (fills and paint) only: it sits in the colour layer, under the pencil lines.
+    return <Path path={path} style="stroke" strokeWidth={s.width} strokeCap="round" strokeJoin="round" color="#000000" blendMode="dstOut" />;
+  }
   if (s.tool === 'glitter') {
     return (
       <Group>
@@ -110,22 +114,25 @@ type Props = {
   cutout?: boolean;
 };
 
-/** The child's figure: fills under crayon under stickers under the real pencil lines. */
+/** The child's figure: fills under crayon under stickers under the real pencil lines. The fills and
+ * paint share one layer, so the eraser rubs out colour but never a sticker's art or a pencil line. */
 export function FigureLayers({ width, height, lines, regions, palette, uniforms, strokes, liveStroke, stickers, cutout }: Props) {
   const effect = getFillEffect();
   const border = Math.max(6, Math.round(Math.max(width, height) * 0.012));
   const content = (
     <>
-      <Rect x={0} y={0} width={width} height={height}>
-        <Shader source={effect} uniforms={uniforms}>
-          <ImageShader image={regions} tx="clamp" ty="clamp" fit="none" sampling={NEAREST} />
-          <ImageShader image={palette} tx="clamp" ty="clamp" fit="none" sampling={NEAREST} />
-        </Shader>
-      </Rect>
-      {strokes.map((s, i) => (
-        <ToolStrokeView key={i} s={s} />
-      ))}
-      {liveStroke}
+      <Group layer={<Paint />}>
+        <Rect x={0} y={0} width={width} height={height}>
+          <Shader source={effect} uniforms={uniforms}>
+            <ImageShader image={regions} tx="clamp" ty="clamp" fit="none" sampling={NEAREST} />
+            <ImageShader image={palette} tx="clamp" ty="clamp" fit="none" sampling={NEAREST} />
+          </Shader>
+        </Rect>
+        {strokes.map((s, i) => (
+          <ToolStrokeView key={i} s={s} />
+        ))}
+        {liveStroke}
+      </Group>
       {stickers.map((st) => (
         <Group key={st.key} transform={[{ translateX: st.x }, { translateY: st.y }, { rotate: st.rotate }]}>
           <Image image={st.image} x={-st.size / 2} y={-st.size / 2} width={st.size} height={st.size} fit="contain" />

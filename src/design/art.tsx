@@ -13,6 +13,7 @@ export const ART = {
   wand: require('../../assets/ui/tool-wand.png'),
   camera: require('../../assets/ui/tool-camera.png'),
   paper: require('../../assets/ui/tool-paper.png'),
+  home: require('../../assets/ui/tab-home.png'),
   star: require('../../assets/ui/rw-star.png'),
   starGrey: require('../../assets/ui/rw-star-grey.png'),
   trophy: require('../../assets/ui/rw-trophy.png'),

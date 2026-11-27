@@ -34,7 +34,21 @@ export default function Paywall() {
 
   useEffect(() => {
     if (!ok) return;
-    store().products().then(setProducts).catch(() => setError(true));
+    // The App Store can hang or answer with no products (e.g. before the in-app purchases are live
+    // in App Store Connect); after 12 s, or on an empty answer, say so instead of loading forever.
+    let settled = false;
+    const timer = setTimeout(() => !settled && setError(true), 12000);
+    store().products()
+      .then((list) => {
+        settled = true;
+        setProducts(list);
+        if (list.length === 0) setError(true);
+      })
+      .catch(() => {
+        settled = true;
+        setError(true);
+      });
+    return () => clearTimeout(timer);
   }, [ok]);
 
   if (!ok) return null;
@@ -79,7 +93,7 @@ export default function Paywall() {
           <Button
             kind={featured ? 'primary' : 'secondary'}
             size={featured ? 'lg' : 'md'}
-            label={p ? t('paywall.buy', { price: p }) : t('paywall.loading')}
+            label={p ? t('paywall.buy', { price: p }) : error ? t('paywall.notAvailable') : t('paywall.loading')}
             disabled={!p || st === 'purchasing'}
             onPress={() => store().buy(id)}
             testID={`buy-${id}`}

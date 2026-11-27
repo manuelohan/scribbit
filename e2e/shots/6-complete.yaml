@@ -1,0 +1,10 @@
+appId: click.flyme.scribbit
+---
+- tapOn:
+    id: alive-save
+- extendedWaitUntil:
+    visible:
+      id: complete-keep
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000

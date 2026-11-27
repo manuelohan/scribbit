@@ -74,13 +74,13 @@ export function ToolSlots({ tool, onTool }: { tool: TrayTool; onTool: (t: TrayTo
 }
 
 /** The four pencil colours (graphite, coral, sky, mint); the chosen one gets a white and cocoa ring. */
-export function PencilColours({ color, onColor }: { color: string; onColor: (c: string) => void }) {
+export function PencilColours({ color, onColor, compact }: { color: string; onColor: (c: string) => void; compact?: boolean }) {
   const { t } = useTranslation();
   const L = useLayout();
-  const d = L.isTablet ? L.s(40) : 34;
+  const d = compact ? 30 : L.isTablet ? L.s(40) : 34;
   return (
     <View style={styles.colours}>
-      <View style={[styles.colourRow, { gap: L.isTablet ? 10 : 8 }]} accessibilityRole="radiogroup">
+      <View style={[styles.colourRow, { gap: compact ? 6 : L.isTablet ? 10 : 8 }]} accessibilityRole="radiogroup">
         {PENCIL_COLOURS.map((c, i) => {
           const on = c === color;
           return (
@@ -103,7 +103,7 @@ export function PencilColours({ color, onColor }: { color: string; onColor: (c: 
           );
         })}
       </View>
-      <Txt variant="small" color="cocoaSoft" style={{ marginTop: 6 }}>{t('lesson.pencilColour')}</Txt>
+      {!compact && <Txt variant="small" color="cocoaSoft" style={{ marginTop: 6 }}>{t('lesson.pencilColour')}</Txt>}
     </View>
   );
 }

@@ -13,7 +13,7 @@ import { FigureLayers, type FillUniforms, type PlacedSticker, type ToolStroke } 
 import { MeshFigure } from '../../engine/alive/MeshFigure';
 import type { Motion, RigInput } from '../../engine/alive/rig';
 import { inkPath } from '../../engine/draw/ink';
-import type { Tool } from '../colour/tools';
+import { isStrokeTool, type Tool } from '../colour/tools';
 
 export type StageMode = 'colour' | 'alive';
 
@@ -98,7 +98,7 @@ export function AliveStage(p: Props) {
     p.onFill(id, prev);
   };
 
-  const drawing = p.mode === 'colour' && (p.tool === 'crayon' || p.tool === 'brush' || p.tool === 'glitter' || p.tool === 'rainbow');
+  const drawing = p.mode === 'colour' && isStrokeTool(p.tool);
   const tap = Gesture.Tap()
     .maxDuration(400)
     .onEnd((e) => {
@@ -187,7 +187,11 @@ export function AliveStage(p: Props) {
               stickers={p.stickers}
               cutout
               liveStroke={
-                <Path path={livePath} style="stroke" strokeWidth={p.toolWidth} strokeCap="round" strokeJoin="round" color={liveColor} opacity={0.85} />
+                p.tool === 'eraser' ? (
+                  <Path path={livePath} style="stroke" strokeWidth={p.toolWidth} strokeCap="round" strokeJoin="round" color="#000000" blendMode="dstOut" />
+                ) : (
+                  <Path path={livePath} style="stroke" strokeWidth={p.toolWidth} strokeCap="round" strokeJoin="round" color={liveColor} opacity={0.85} />
+                )
               }
             />
           )}

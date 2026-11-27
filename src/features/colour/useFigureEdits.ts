@@ -9,6 +9,15 @@ type Action =
   | { kind: 'stroke'; stroke: ToolStroke }
   | { kind: 'sticker'; placement: StickerPlacement };
 
+function rubs(stroke: ToolStroke, st: StickerPlacement): boolean {
+  const r = stroke.width / 2 + st.size * 0.35;
+  const p = stroke.points;
+  for (let i = 0; i + 1 < p.length; i += 2) {
+    if ((p[i]! - st.x) ** 2 + (p[i + 1]! - st.y) ** 2 <= r * r) return true;
+  }
+  return false;
+}
+
 /** Every colouring change is an action; undo pops the last one. */
 export function useFigureEdits() {
   const [actions, setActions] = useState<Action[]>([]);
@@ -18,8 +27,13 @@ export function useFigureEdits() {
     const stickers: StickerPlacement[] = [];
     for (const a of actions) {
       if (a.kind === 'fill') fills[a.region] = a.color;
-      else if (a.kind === 'stroke') strokes.push(a.stroke);
-      else stickers.push(a.placement);
+      else if (a.kind === 'stroke') {
+        strokes.push(a.stroke);
+        // The eraser also lifts off any sticker it rubs over.
+        if (a.stroke.tool === 'eraser') {
+          for (let i = stickers.length - 1; i >= 0; i--) if (rubs(a.stroke, stickers[i]!)) stickers.splice(i, 1);
+        }
+      } else stickers.push(a.placement);
     }
     return { fills, strokes, stickers };
   }, [actions]);

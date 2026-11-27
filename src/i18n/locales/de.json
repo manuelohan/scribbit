@@ -111,7 +111,7 @@
   "grownups.done": "Fertig",
   "grownups.facts": "Keine Werbung. Keine Konten. Fotos verlassen nie dieses Gerät.",
   "paywall.title": "Mehr Zeichnungen freischalten",
-  "paywall.pack": "Paket {{theme}}",
+  "paywall.pack": "Paket „{{theme}}“",
   "paywall.packDesc": "10 Mal-Lektionen",
   "paywall.everything": "Alles, für immer",
   "paywall.everythingDesc": "Alle Lektionen und jede neue dazu",
@@ -205,6 +205,9 @@
   "tool.brush": "Pinsel",
   "tool.eraser": "Radiergummi",
   "tool.magic": "Zauber",
+  "tool.sizeThin": "Dünn",
+  "tool.sizeMiddle": "Mittel",
+  "tool.sizeThick": "Dick",
   "complete.title": "Tolles Bild!",
   "complete.by": "von {{name}}",
   "complete.plusA11y": "{{count}} neue Sterne",
@@ -230,5 +233,11 @@
   "sticker.crown": "Krone",
   "sticker.paint-drop": "Farbtropfen",
   "sticker.rainbow": "Regenbogen",
-  "complete.newSticker": "Neuer Sticker"
+  "complete.newSticker": "Neuer Sticker",
+  "grownups.sections.child": "Dein Kind",
+  "grownups.childName": "Vorname des Kindes",
+  "grownups.childNamePlaceholder": "Zum Beispiel Mia",
+  "grownups.childNameWhy": "Nur in der App sichtbar („Hallo, Mia!“). Bleibt auf diesem Gerät.",
+  "paywall.notAvailable": "Noch nicht verfügbar",
+  "lesson.tapArrow": "Fertig? Tipp auf den Pfeil!"
 }

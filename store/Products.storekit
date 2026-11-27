@@ -18,13 +18,13 @@
           "locale": "en_GB"
         },
         {
-          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "description": "10 Mal-Lektionen Schritt für Schritt.",
           "displayName": "Paket Tiere",
           "locale": "de"
         },
         {
-          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
-          "displayName": "\u3069\u3046\u3076\u3064\u30d1\u30c3\u30af",
+          "description": "ステップごとのおえかきレッスン10回。",
+          "displayName": "どうぶつパック",
           "locale": "ja"
         }
       ],
@@ -48,13 +48,13 @@
           "locale": "en_GB"
         },
         {
-          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "description": "10 Mal-Lektionen Schritt für Schritt.",
           "displayName": "Paket Dinos",
           "locale": "de"
         },
         {
-          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
-          "displayName": "\u304d\u3087\u3046\u308a\u3085\u3046\u30d1\u30c3\u30af",
+          "description": "ステップごとのおえかきレッスン10回。",
+          "displayName": "きょうりゅうパック",
           "locale": "ja"
         }
       ],
@@ -69,27 +69,27 @@
       "localizations": [
         {
           "description": "10 step-by-step drawing lessons.",
-          "displayName": "Vehicles pack",
+          "displayName": "Things that go pack",
           "locale": "en_US"
         },
         {
           "description": "10 step-by-step drawing lessons.",
-          "displayName": "Vehicles pack",
+          "displayName": "Things that go pack",
           "locale": "en_GB"
         },
         {
-          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
-          "displayName": "Paket Fahrzeuge",
+          "description": "10 Mal-Lektionen Schritt für Schritt.",
+          "displayName": "Paket „Alles, was fährt“",
           "locale": "de"
         },
         {
-          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
-          "displayName": "\u306e\u308a\u3082\u306e\u30d1\u30c3\u30af",
+          "description": "ステップごとのおえかきレッスン10回。",
+          "displayName": "のりものパック",
           "locale": "ja"
         }
       ],
       "productID": "click.flyme.scribbit.pack.vehicles",
-      "referenceName": "Vehicles pack",
+      "referenceName": "Things that go pack",
       "type": "NonConsumable"
     },
     {
@@ -99,27 +99,27 @@
       "localizations": [
         {
           "description": "10 step-by-step drawing lessons.",
-          "displayName": "Monsters pack",
+          "displayName": "Silly monsters pack",
           "locale": "en_US"
         },
         {
           "description": "10 step-by-step drawing lessons.",
-          "displayName": "Monsters pack",
+          "displayName": "Silly monsters pack",
           "locale": "en_GB"
         },
         {
-          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
-          "displayName": "Paket Monster",
+          "description": "10 Mal-Lektionen Schritt für Schritt.",
+          "displayName": "Paket Lustige Monster",
           "locale": "de"
         },
         {
-          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
-          "displayName": "\u30e2\u30f3\u30b9\u30bf\u30fc\u30d1\u30c3\u30af",
+          "description": "ステップごとのおえかきレッスン10回。",
+          "displayName": "おもしろモンスターパック",
           "locale": "ja"
         }
       ],
       "productID": "click.flyme.scribbit.pack.monsters",
-      "referenceName": "Monsters pack",
+      "referenceName": "Silly monsters pack",
       "type": "NonConsumable"
     },
     {
@@ -138,13 +138,13 @@
           "locale": "en_GB"
         },
         {
-          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
+          "description": "10 Mal-Lektionen Schritt für Schritt.",
           "displayName": "Paket Weltall",
           "locale": "de"
         },
         {
-          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
-          "displayName": "\u3046\u3061\u3085\u3046\u30d1\u30c3\u30af",
+          "description": "ステップごとのおえかきレッスン10回。",
+          "displayName": "うちゅうパック",
           "locale": "ja"
         }
       ],
@@ -159,27 +159,27 @@
       "localizations": [
         {
           "description": "10 step-by-step drawing lessons.",
-          "displayName": "Ocean pack",
+          "displayName": "Under the sea pack",
           "locale": "en_US"
         },
         {
           "description": "10 step-by-step drawing lessons.",
-          "displayName": "Ocean pack",
+          "displayName": "Under the sea pack",
           "locale": "en_GB"
         },
         {
-          "description": "10 Mal-Lektionen Schritt f\u00fcr Schritt.",
-          "displayName": "Paket Meer",
+          "description": "10 Mal-Lektionen Schritt für Schritt.",
+          "displayName": "Paket Unter dem Meer",
           "locale": "de"
         },
         {
-          "description": "\u30b9\u30c6\u30c3\u30d7\u3054\u3068\u306e\u304a\u3048\u304b\u304d\u30ec\u30c3\u30b9\u30f310\u56de\u3002",
-          "displayName": "\u3046\u307f\u30d1\u30c3\u30af",
+          "description": "ステップごとのおえかきレッスン10回。",
+          "displayName": "うみのなかパック",
           "locale": "ja"
         }
       ],
       "productID": "click.flyme.scribbit.pack.ocean",
-      "referenceName": "Ocean pack",
+      "referenceName": "Under the sea pack",
       "type": "NonConsumable"
     },
     {
@@ -199,12 +199,12 @@
         },
         {
           "description": "Alle Lektionen und jede neue dazu.",
-          "displayName": "Alles, f\u00fcr immer",
+          "displayName": "Alles, für immer",
           "locale": "de"
         },
         {
-          "description": "\u4eca\u3042\u308b\u3059\u3079\u3066\u306e\u30ec\u30c3\u30b9\u30f3\u3068\u3001\u3053\u308c\u304b\u3089\u5897\u3048\u308b\u30ec\u30c3\u30b9\u30f3\u3002",
-          "displayName": "\u305c\u3093\u3076\u3001\u305a\u3063\u3068",
+          "description": "今あるすべてのレッスンと、これから増えるレッスン。",
+          "displayName": "ぜんぶ、ずっと",
           "locale": "ja"
         }
       ],

@@ -5,3 +5,8 @@ appId: click.flyme.scribbit
     visible:
       id: grownups-entry
     timeout: 60000
+# The animated splash plays for about 1.6 s on launch.
+- extendedWaitUntil:
+    notVisible:
+      id: splash-overlay
+    timeout: 15000

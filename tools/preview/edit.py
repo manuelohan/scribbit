@@ -1,45 +1,99 @@
-"""Cuts the continuous simulator take into the App Store app preview (15-25 s):
-lesson steps drawing themselves → "draw it on real paper" → snap → it's alive → colour + dance.
-Output: store/preview/<locale>-ipad13.mp4 (1200x1600, 30 fps, H.264, AAC stereo).
-Run: python3 tools/preview/edit.py en"""
+"""Cuts the continuous simulator take into the App Store app preview (15-30 s) with captions:
+steps draw themselves → real paper → snap → it's alive → colour and dance → stars and stickers.
+Output: store/preview/<locale>-<device>.mp4 (iPad 13": 1200x1600, iPhone 6.9": 886x1920),
+30 fps, H.264 High level 4.0 at about 11 Mbps, AAC stereo 256 kbps (specs: store/SPECS.md).
+Run: python3 tools/preview/edit.py <lang> <ipad13|iphone69>
+cuts.txt (build/preview/<device>/<lang>/): one "<start|still> <duration> <caption>" per segment,
+chosen by eye from a frame timeline of the take; caption is one of the keys in CAPTIONS, or none
+(the paper still already carries its caption)."""
 import os, subprocess, sys
+
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 lang = sys.argv[1] if len(sys.argv) > 1 else 'en'
+dev = sys.argv[2] if len(sys.argv) > 2 else 'ipad13'
+W, H = {'ipad13': (1200, 1600), 'iphone69': (886, 1920)}[dev]
 loc = {'en': 'en-US', 'de': 'de-DE', 'ja': 'ja-JP'}[lang]
-src = os.path.join(ROOT, 'build/preview', lang)
+CAPTIONS = {
+    'steps': {'en': 'Watch each step draw itself', 'de': 'Jeder Schritt malt sich vor', 'ja': '線が 1本ずつ 描かれていくよ'},
+    'paper': {'en': 'Then draw it on real paper', 'de': 'Dann auf echtem Papier malen', 'ja': 'ほんものの 紙に 描こう'},
+    'alive': {'en': 'Snap it, and it comes alive!', 'de': 'Foto machen, und es lebt!', 'ja': '写真をとると 動き出す！'},
+    'dance': {'en': 'Color it in and make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'},
+    'stars': {'en': 'Stars and stickers, no pressure', 'de': 'Sterne und Sticker, ohne Druck', 'ja': 'ほしと シールの ごほうび'},
+}
+font = os.path.join(ROOT, 'node_modules/@expo-google-fonts/noto-sans-jp/700Bold/NotoSansJP_700Bold.ttf') if lang == 'ja' \
+    else os.path.join(ROOT, 'assets/fonts/Fredoka_600SemiBold.ttf')
+src = os.path.join(ROOT, 'build/preview', dev, lang)
 take = os.path.join(src, 'take.mp4')
-# cuts.txt: one "start duration" per segment (seconds in take.mp4), or "still <duration>" for the
-# real-paper illustration. Chosen by eye from a frame timeline of the take.
-cuts = [l.split() for l in open(os.path.join(src, 'cuts.txt')) if l.strip()]
-still = os.path.join(ROOT, f'store/screenshots/{loc}/ipad13/02-paper.png')
+cuts = [l.split(maxsplit=2) for l in open(os.path.join(src, 'cuts.txt')) if l.strip()]
+still = os.path.join(ROOT, f'store/screenshots/{loc}/{dev}/02-paper.png')
 music = os.path.join(ROOT, 'assets/content/audio/music/dance.m4a')
-out = os.path.join(ROOT, f'store/preview/{loc}-ipad13.mp4')
+out = os.path.join(ROOT, f'store/preview/{loc}-{dev}.mp4')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 
-segs = [('still', float(b)) if a == 'still' else (float(a), float(b)) for a, b in cuts]
-V = 'scale=1200:1600:force_original_aspect_ratio=increase,crop=1200:1600,fps=30,format=yuv420p,setsar=1'
-inputs, filters, labels = [], [], []
-for i, s in enumerate(segs):
-    if s[0] == 'still':
-        frames = int(s[1] * 30)
-        inputs += ['-loop', '1', '-t', f'{s[1]:.2f}', '-i', still]
-        filters.append(f"[{i}:v]{V},zoompan=z='1+0.04*on/{frames}':d=1:s=1200x1600:fps=30,trim=duration={s[1]:.2f}[v{i}]")
+
+def esc(t):
+    return t.replace('\\', '\\\\').replace(':', '\\:').replace("'", "’").replace('%', '\\%')
+
+
+fs = round(W * 0.066)
+band = round(H * 0.11)
+
+
+def band_png(key):
+    """The caption as a cream band with cocoa text (this ffmpeg has no drawtext filter)."""
+    path = os.path.join(src, f'caption-{key}.png')
+    im = Image.new('RGBA', (W, band), (255, 248, 230, 235))
+    d = ImageDraw.Draw(im)
+    size = fs
+    while True:
+        f = ImageFont.truetype(font, size)
+        if d.textlength(CAPTIONS[key][lang], font=f) <= W * 0.9 or size < 24:
+            break
+        size -= 2
+    t = CAPTIONS[key][lang]
+    box = d.textbbox((0, 0), t, font=f)
+    d.text(((W - (box[2] - box[0])) / 2 - box[0], (band - (box[3] - box[1])) / 2 - box[1]), t, font=f, fill=(59, 42, 26))
+    im.save(path)
+    return path
+V = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,format=yuv420p,setsar=1'
+inputs, filters, labels, overlays = [], [], [], []
+total = 0.0
+for i, (a, b, cap) in enumerate(cuts):
+    d = float(b)
+    key = cap.strip()
+    if key != 'none':
+        overlays.append((i, band_png(key)))
+    if a == 'still':
+        frames = int(d * 30)
+        inputs += ['-loop', '1', '-t', f'{d:.2f}', '-i', still]
+        filters.append(f"[{i}:v]{V},zoompan=z='1+0.04*on/{frames}':d=1:s={W}x{H}:fps=30,trim=duration={d:.2f}[b{i}]")
     else:
-        inputs += ['-ss', f'{max(0, s[0]):.2f}', '-t', f'{s[1]:.2f}', '-i', take]
-        filters.append(f'[{i}:v]{V}[v{i}]')
+        inputs += ['-ss', f'{max(0, float(a)):.2f}', '-t', f'{d:.2f}', '-i', take]
+        filters.append(f'[{i}:v]{V}[b{i}]')
     labels.append(f'[v{i}]')
-n = len(segs)
-total = sum(s[1] for s in segs)
+    total += d
+n = len(cuts)
+# Caption bands: one looped PNG input per captioned segment, overlaid at the bottom.
+cap_of = dict(overlays)
+idx = n
+for i in range(n):
+    if i in cap_of:
+        inputs += ['-loop', '1', '-i', cap_of[i]]
+        filters.append(f'[b{i}][{idx}:v]overlay=0:{H - band}:shortest=1[v{i}]')
+        idx += 1
+    else:
+        filters.append(f'[b{i}]null[v{i}]')
+assert 15 <= total <= 30, f'preview must be 15 to 30 s, got {total:.1f}'
 filters.append(f"{''.join(labels)}concat=n={n}:v=1:a=0,fade=t=in:st=0:d=0.3,fade=t=out:st={total - 0.4:.2f}:d=0.4[v]")
-if os.path.exists(music):
-    inputs += ['-stream_loop', '-1', '-i', music]
-    filters.append(f'[{n}:a]atrim=0:{total:.2f},volume=0.8,afade=t=in:d=0.5,afade=t=out:st={total - 0.8:.2f}:d=0.8,aformat=channel_layouts=stereo:sample_rates=44100[a]')
-else:
-    inputs += ['-f', 'lavfi', '-t', f'{total:.2f}', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']
-    filters.append(f'[{n}:a]anull[a]')
+inputs += ['-stream_loop', '-1', '-i', music]
+filters.append(f'[{idx}:a]atrim=0:{total:.2f},volume=0.8,afade=t=in:d=0.5,afade=t=out:st={total - 0.8:.2f}:d=0.8,aformat=channel_layouts=stereo:sample_rates=44100[a]')
 cmd = ['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(filters), '-map', '[v]', '-map', '[a]',
-       '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '18', '-r', '30', '-c:a', 'aac', '-b:a', '256k',
-       '-t', f'{total:.2f}', '-movflags', '+faststart', out]
+       '-c:v', 'libx264', '-profile:v', 'high', '-level:v', '4.0', '-preset', 'slow',
+       '-b:v', '11M', '-maxrate', '12M', '-bufsize', '24M', '-r', '30', '-pix_fmt', 'yuv420p',
+       '-c:a', 'aac', '-b:a', '256k', '-ar', '44100', '-t', f'{total:.2f}', '-movflags', '+faststart', out]
 subprocess.run(cmd, check=True)
-print(out, f'{total:.1f} s')
+poster = out.replace('.mp4', '-poster.png')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{min(total - 1, 9):.2f}', '-i', out, '-frames:v', '1', poster], check=True)
+print(out, f'{total:.1f} s', poster)

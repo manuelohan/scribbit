@@ -2,7 +2,7 @@
 # Measures cold start (launch → home screen with theme cards visible) of the Release simulator build.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-U=${1:-8C919ABD-655C-498F-8A6B-DAA7A463520C}
+source "$(dirname "$0")/sims.sh"; U=$(sim_udid "${1:-ipad}")
 APP=build/dd-release/Build/Products/Release-iphonesimulator/Scribbit.app
 xcrun simctl uninstall "$U" click.flyme.scribbit 2>/dev/null
 xcrun simctl install "$U" "$APP"

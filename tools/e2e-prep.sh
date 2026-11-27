@@ -3,7 +3,7 @@
 # Fresh install (clean data), then dev-only QA files: fixed gate (7 + 6), mock store, fixture photo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-case "$1" in ipad) UDID=8C919ABD-655C-498F-8A6B-DAA7A463520C ;; iphone) UDID=FB4378F3-5BF7-4725-820B-0E364596539E ;; *) UDID=$1 ;; esac
+source tools/sims.sh; UDID=$(sim_udid "$1")
 MODE=${2:-success}; LANG_CODE=${3:-en}; OWNED=${4:-}
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
@@ -22,4 +22,4 @@ cp modules/paper-lift/tests/fixtures/pos-02-animals-sleepy-fox.jpg "$DATA/Docume
 echo "$UDID"
 # Launch straight into the local Metro bundle (Maestro's launch arguments do not reach the dev launcher).
 xcrun simctl terminate "$UDID" click.flyme.scribbit 2>/dev/null || true
-xcrun simctl launch "$UDID" click.flyme.scribbit --initialUrl "http://127.0.0.1:8081" >/dev/null
+xcrun simctl launch "$UDID" click.flyme.scribbit --initialUrl "http://127.0.0.1:${METRO_PORT:-8081}" >/dev/null

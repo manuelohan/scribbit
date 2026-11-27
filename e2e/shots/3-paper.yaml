@@ -1,6 +1,7 @@
 appId: click.flyme.scribbit
 ---
+# Last step (6 of 6): the tail, with "Snap my drawing".
 - tapOn:
     id: step-next
-- tapOn:
-    id: step-next
+- waitForAnimationToEnd:
+    timeout: 1500

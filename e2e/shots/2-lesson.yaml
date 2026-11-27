@@ -22,3 +22,7 @@ appId: click.flyme.scribbit
     id: step-next
 - tapOn:
     id: step-next
+- tapOn:
+    id: step-next
+- tapOn:
+    id: step-next

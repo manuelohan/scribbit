@@ -1,35 +1,39 @@
-# One continuous take for the app preview: three lesson steps draw themselves, snap, it's alive, dance.
+# One continuous take for the app preview (v2): steps draw themselves, snap, it's alive, colour, dance, rewards.
 appId: click.flyme.scribbit
 ---
-- tapOn:
-    id: step-next
-- waitForAnimationToEnd:
-    timeout: 3000
-- tapOn:
-    id: step-next
-- waitForAnimationToEnd:
-    timeout: 3000
-- tapOn:
-    id: step-next
-- waitForAnimationToEnd:
-    timeout: 2500
-- tapOn:
-    id: step-next
-- extendedWaitUntil:
-    visible:
-      id: shutter
-    timeout: 15000
+- repeat:
+    while:
+      notVisible:
+        id: shutter
+    times: 8
+    commands:
+      - tapOn:
+          id: step-next
+      - waitForAnimationToEnd:
+          timeout: 3000
 - tapOn:
     id: shutter
 - extendedWaitUntil:
     visible:
-      id: alive-dance
-    timeout: 20000
+      id: alive-save
+    timeout: 25000
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
-    id: alive-dance
+    id: swatch-1
+- tapOn:
+    id: dance-bounce
 - waitForAnimationToEnd:
-    timeout: 6000
-- assertVisible:
+    timeout: 5000
+- tapOn:
+    id: dance-spin
+- waitForAnimationToEnd:
+    timeout: 4000
+- tapOn:
     id: alive-save
+- extendedWaitUntil:
+    visible:
+      id: complete-keep
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 4000

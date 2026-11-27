@@ -44,18 +44,21 @@ function LandingStar({ size, delay, rotate, lift }: { size: number; delay: numbe
   );
 }
 
-/** The new sticker flips in once the stars have landed. */
+/**
+ * The new sticker flips in once the stars have landed: a flat scaleX flip, not a 3D rotateY with
+ * perspective, which can make neighbouring layers glitch on real iPhones.
+ */
 function StickerFlip({ source, size }: { source: number | undefined; size: number }) {
   const reduce = useReducedMotion();
-  const r = useSharedValue(reduce ? 0 : 90);
+  const f = useSharedValue(reduce ? 1 : 0);
   const o = useSharedValue(0);
   useEffect(() => {
     o.value = withDelay(1300, withTiming(1, { duration: 200 }));
-    if (!reduce) r.value = withDelay(1300, withSpring(0, { damping: 15, stiffness: 160 }));
+    if (!reduce) f.value = withDelay(1300, withSpring(1, { damping: 15, stiffness: 160 }));
     const t = setTimeout(thud, 1350);
     return () => clearTimeout(t);
-  }, [reduce, r, o]);
-  const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ perspective: 600 }, { rotateY: `${r.value}deg` }] }));
+  }, [reduce, f, o]);
+  const anim = useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scaleX: Math.max(0.02, f.value) }] }));
   return (
     <Animated.View style={anim}>
       {source ? <Image source={source} style={{ width: size, height: size }} contentFit="contain" /> : <Art name="medal" size={size} />}
