@@ -27,7 +27,7 @@ import { AliveStage, type StageMode } from '@/features/alive/AliveStage';
 import { inkSnapshot, loadSkImage, savePicture, snapshotFigure } from '@/features/alive/compose';
 import { StageDecor } from '@/features/alive/StageDecor';
 import { MoveChips, PaletteCard, SizePicker } from '@/features/colour/Palette';
-import { isStrokeTool, SIZES, SWATCHES, WIDTHS, type Tool } from '@/features/colour/tools';
+import { isStrokeTool, SIZES, STICKER_SIZES, SWATCHES, WIDTHS, type Tool } from '@/features/colour/tools';
 import { useFigureEdits } from '@/features/colour/useFigureEdits';
 import { finishedThemes } from '@/features/grownups/exports';
 import { useSession } from '@/features/lesson/session';
@@ -54,6 +54,7 @@ export default function AliveScreen() {
   const [tool, setTool] = useState<Tool>('fill');
   const [color, setColor] = useState(SWATCHES[0]!);
   const [size, setSize] = useState(1);
+  const [stickerSize, setStickerSize] = useState(1);
   const [sticker, setSticker] = useState(UNIVERSAL_IDS[0] ?? 'u:star');
   const [stickerImages, setStickerImages] = useState<Record<string, SkImage>>({});
   const [texture, setTexture] = useState<SkImage | null>(null);
@@ -107,15 +108,16 @@ export default function AliveScreen() {
     [edits.stickers, stickerImages],
   );
 
-  // 2. Rebuild the mesh texture whenever the figure is alive and its colours changed.
+  // 2. Rebuild the mesh texture whenever the figure is alive and its colours changed. Stickers are
+  // not part of it: they are drawn on top and stay still while the figure dances.
   useEffect(() => {
     if (!loaded || mode !== 'alive') return;
     let alive = true;
-    snapshotFigure({ ...loaded, palette, strokes: edits.strokes, stickers: placed }).then((img) => alive && setTexture(img));
+    snapshotFigure({ ...loaded, palette, strokes: edits.strokes, stickers: [] }).then((img) => alive && setTexture(img));
     return () => {
       alive = false;
     };
-  }, [loaded, mode, palette, edits.strokes, placed]);
+  }, [loaded, mode, palette, edits.strokes]);
 
   // 3. The "It's alive!" moment.
   useEffect(() => {
@@ -247,7 +249,9 @@ export default function AliveScreen() {
   const showMotion: Motion | null = dancing ? motionJs : null;
   const radius = L.isTablet ? L.s(40) : 28;
   const strokeTool = isStrokeTool(tool) ? tool : null;
-  const toolWidth = (strokeTool ? WIDTHS[strokeTool] : WIDTHS.crayon) * SIZES[size]!;
+  // Widths are tuned for a 1024 px lift; the lift is now about twice that, so they scale with it.
+  const liftScale = loaded ? Math.max(loaded.width, loaded.height) / 1024 : 1;
+  const toolWidth = (strokeTool ? WIDTHS[strokeTool] : WIDTHS.crayon) * SIZES[size]! * liftScale;
   const inset = L.isTablet ? L.s(22) : 12;
 
   const stage = (
@@ -277,14 +281,15 @@ export default function AliveScreen() {
             }}
             onStroke={(points) => {
               const kind = strokeTool ?? 'crayon';
-              edits.addStroke({ tool: kind, color, points, width: WIDTHS[kind] * SIZES[size]! });
+              edits.addStroke({ tool: kind, color, points, width: WIDTHS[kind] * SIZES[size]! * liftScale });
             }}
             onStickerTap={(x, y) => {
-              const size = Math.max(rig.box.width, rig.box.height) * 0.2;
+              const size = Math.max(rig.box.width, rig.box.height) * STICKER_SIZES[stickerSize]!;
               sfx('stamp', 0.8);
               ensureSticker(sticker);
               edits.addSticker({ key: `${Date.now()}`, sticker, x, y, size, rotate: (Math.random() - 0.5) * 0.4 });
             }}
+            onStickerResize={(key, next) => edits.resizeSticker(key, next)}
             onFigureTap={(x, y) => {
               sfx('pop', 0.7);
               setSparkle((s) => ({ n: s.n + 1, x, y }));
@@ -314,6 +319,19 @@ export default function AliveScreen() {
       {mode === 'colour' && strokeTool && (
         <View style={{ position: 'absolute', left: inset, bottom: inset }}>
           <SizePicker size={size} onSize={setSize} color={strokeTool === 'eraser' ? colors.cocoaSoft : strokeTool === 'rainbow' ? colors.grape : strokeTool === 'glitter' ? colors.sun : color} />
+        </View>
+      )}
+      {mode === 'colour' && tool === 'sticker' && rig && (
+        <View style={{ position: 'absolute', left: inset, bottom: inset }}>
+          <SizePicker
+            size={stickerSize}
+            color={colors.grape}
+            onSize={(i) => {
+              setStickerSize(i);
+              // The sticker just placed takes the new size too, so the child sees it change.
+              if (edits.lastSticker) edits.resizeSticker(edits.lastSticker, Math.max(rig.box.width, rig.box.height) * STICKER_SIZES[i]!);
+            }}
+          />
         </View>
       )}
     </Card>
@@ -359,8 +377,10 @@ export default function AliveScreen() {
           <Icon name="back" size={L.isTablet ? 26 : 22} />
         </RoundButton>
         <View style={{ flex: 1, alignItems: 'center', minWidth: 0 }}>
-          <Animated.View entering={reduce ? undefined : ZoomIn.springify().damping(12)}>
-            <Txt variant="title" numberOfLines={1} fit style={!L.isTablet ? { fontSize: 30, lineHeight: 34 } : undefined}>{t('alive.title')}</Txt>
+          {/* Full width: the shrink-to-fit title measured inside a zero-width wrapper during the zoom-in
+              and came out a few pixels tall on a real iPhone. */}
+          <Animated.View entering={reduce ? undefined : ZoomIn.springify().damping(12)} style={{ alignSelf: 'stretch' }}>
+            <Txt variant="title" align="center" numberOfLines={1} fit style={!L.isTablet ? { fontSize: 30, lineHeight: 34 } : undefined}>{t('alive.title')}</Txt>
           </Animated.View>
           <Txt variant="bodyBold" color="cocoaSoft" numberOfLines={1} fit style={{ marginTop: 4, fontSize: L.isTablet ? L.s(17) : 15 }}>
             {t('alive.subtitle', { title: t(lesson.titleKey) })}

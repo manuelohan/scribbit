@@ -24,8 +24,13 @@ export const SWATCHES = [
   '#7C8CF8', '#C78BFA', '#FF9EC4', '#A0673A', '#4A3F35',
 ];
 
-/** Tool widths in lifted-image pixels (the lift is ~1024 px on its long side). */
+/** Tool widths for a lift 1024 px on its long side; the paint screen scales them to the real lift size. */
 export const WIDTHS: Record<StrokeTool, number> = { crayon: 22, brush: 44, glitter: 18, rainbow: 26, eraser: 40 };
 
 /** Thin, middle and thick: multipliers on a tool's width. */
 export const SIZES = [0.55, 1, 1.8] as const;
+
+/** Small, middle and big stickers, as a share of the drawing's longer side; a pinch goes between the ends. */
+export const STICKER_SIZES = [0.13, 0.2, 0.32] as const;
+export const STICKER_MIN = 0.08;
+export const STICKER_MAX = 0.6;

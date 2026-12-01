@@ -36,3 +36,13 @@ export function qaColour(): boolean {
     return false;
   }
 }
+
+/** Dev-only: Documents/qa-traced makes any on-screen stroke count as tracing the step (QA of the finish card). */
+export function qaTraced(): boolean {
+  if (!__DEV__) return false;
+  try {
+    return new File(Paths.document, 'qa-traced').exists;
+  } catch {
+    return false;
+  }
+}

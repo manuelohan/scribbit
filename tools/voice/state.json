@@ -280,6 +280,16 @@
    "tp": -2.7,
    "voice": "Sulafat"
   },
+  "lesson.finish": {
+   "batch": "de-finish",
+   "dur": 3.13,
+   "heard": "Geschafft! Sollen wir es lebendig machen?",
+   "lufs": -15.9,
+   "source": "scribbit-de-finish.wav",
+   "text": "Geschafft! Sollen wir es lebendig machen?",
+   "tp": -2.0,
+   "voice": "Sulafat"
+  },
   "lesson.monsters-bat-wing-monster": {
    "batch": "de-monsters-bat-wing-monster",
    "dur": 1.61,
@@ -4532,6 +4542,16 @@
    "tp": -2.0,
    "voice": "Sulafat"
   },
+  "lesson.finish": {
+   "batch": "en-finish",
+   "dur": 2.77,
+   "heard": "You did it. Shall we bring it to life?",
+   "lufs": -16.6,
+   "source": "scribbit-en-finish.wav",
+   "text": "You did it! Shall we bring it to life?",
+   "tp": -1.4,
+   "voice": "Sulafat"
+  },
   "lesson.monsters-bat-wing-monster": {
    "batch": "en-monsters-bat-wing-monster",
    "dur": 2.44,
@@ -8782,6 +8802,16 @@
    "source": "scribbit-ja-solo-lesson.dinosaurs-triceratops.wav",
    "text": "にこにこ トリケラ",
    "tp": -3.6,
+   "voice": "Sulafat"
+  },
+  "lesson.finish": {
+   "batch": "ja-finish",
+   "dur": 3.24,
+   "heard": "できたね。 動かしてみようか。",
+   "lufs": -15.9,
+   "source": "scribbit-ja-finish.wav",
+   "text": "できたね！ うごかして みようか？",
+   "tp": -1.6,
    "voice": "Sulafat"
   },
   "lesson.monsters-bat-wing-monster": {

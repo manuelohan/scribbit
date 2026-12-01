@@ -1,7 +1,7 @@
 import {
-  AlphaType, Canvas, ColorType, Group, Path, Rect, Shadow, Skia, type SkImage,
+  AlphaType, Canvas, ColorType, Group, Path, Rect, Shadow, Skia, useClock, type SkImage,
 } from '@shopify/react-native-skia';
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import {
   Easing, runOnJS, useDerivedValue, useReducedMotion, useSharedValue, withSequence, withTiming,
@@ -9,11 +9,11 @@ import {
 } from 'react-native-reanimated';
 
 import { colors } from '../../design/tokens';
-import { FigureLayers, type FillUniforms, type PlacedSticker, type ToolStroke } from '../../engine/alive/FigureLayers';
+import { FigureLayers, SHEET, StickerLayer, type FillUniforms, type PlacedSticker, type ToolStroke } from '../../engine/alive/FigureLayers';
 import { MeshFigure } from '../../engine/alive/MeshFigure';
 import type { Motion, RigInput } from '../../engine/alive/rig';
 import { inkPath } from '../../engine/draw/ink';
-import { isStrokeTool, type Tool } from '../colour/tools';
+import { isStrokeTool, STICKER_MAX, STICKER_MIN, type Tool } from '../colour/tools';
 
 export type StageMode = 'colour' | 'alive';
 
@@ -38,6 +38,8 @@ type Props = {
   onFill: (region: number, prev: string | undefined) => void;
   onStroke: (points: number[]) => void;
   onStickerTap: (x: number, y: number) => void;
+  /** A two-finger pinch on a sticker (sticker tool) settled on a new size. */
+  onStickerResize: (key: string, size: number) => void;
   onFigureTap: (viewX: number, viewY: number) => void;
 };
 
@@ -53,6 +55,7 @@ function fitBox(rig: RigInput, w: number, h: number) {
 
 export function AliveStage(p: Props) {
   const reduce = useReducedMotion();
+  const clock = useClock();
   const { k, ox, oy } = useMemo(() => fitBox(p.rig, p.width, p.height), [p.rig, p.width, p.height]);
 
   // Fill reveal: the newest fill spreads from the tap point.
@@ -98,6 +101,35 @@ export function AliveStage(p: Props) {
     p.onFill(id, prev);
   };
 
+  // Pinch (sticker tool): the sticker under the fingers, or the newest one, grows or shrinks live.
+  const [pinched, setPinched] = useState<{ key: string; size: number } | null>(null);
+  const pinchFrom = useRef<{ key: string; size: number } | null>(null);
+  const side = Math.max(p.rig.box.width, p.rig.box.height);
+  const pinch = Gesture.Pinch()
+    .enabled(p.mode === 'colour' && p.tool === 'sticker' && p.stickers.length > 0)
+    .runOnJS(true)
+    .onStart((e) => {
+      const [fx, fy] = toImage(e.focalX, e.focalY);
+      const near = [...p.stickers].reverse().find((st) => Math.hypot(st.x - fx, st.y - fy) < st.size * 0.75);
+      const st = near ?? p.stickers[p.stickers.length - 1]!;
+      pinchFrom.current = { key: st.key, size: st.size };
+      setPinched({ key: st.key, size: st.size });
+    })
+    .onUpdate((e) => {
+      const from = pinchFrom.current;
+      if (!from) return;
+      setPinched({ key: from.key, size: Math.min(side * STICKER_MAX, Math.max(side * STICKER_MIN, from.size * e.scale)) });
+    })
+    .onFinalize(() => {
+      const from = pinchFrom.current;
+      pinchFrom.current = null;
+      setPinched((cur) => {
+        if (from && cur && Math.abs(cur.size - from.size) > 1) p.onStickerResize(cur.key, cur.size);
+        return null;
+      });
+    });
+  const stickers = pinched ? p.stickers.map((st) => (st.key === pinched.key ? { ...st, size: pinched.size } : st)) : p.stickers;
+
   const drawing = p.mode === 'colour' && isStrokeTool(p.tool);
   const tap = Gesture.Tap()
     .maxDuration(400)
@@ -132,7 +164,7 @@ export function AliveStage(p: Props) {
       live.value = [];
       if (pts.length >= 2) runOnJS(p.onStroke)(pts);
     });
-  const gesture = Gesture.Exclusive(pan, tap);
+  const gesture = Gesture.Race(pinch, Gesture.Exclusive(pan, tap));
 
   const figureTransform = useDerivedValue(() => {
     const s = p.lift.value;
@@ -158,9 +190,9 @@ export function AliveStage(p: Props) {
   return (
     <GestureDetector gesture={gesture}>
       <Canvas style={{ width: p.width, height: p.height }}>
-        {/* The child's sheet of paper, tilted −4°, under the drawing. */}
+        {/* The child's sheet of paper, tilted −4°, under the drawing (drawn straight on it, no cut-out edge). */}
         <Group transform={[{ translateX: paperCx }, { translateY: paperCy }, { rotate: -0.07 }]}>
-          <Rect x={-paperSide / 2} y={-paperSide / 2} width={paperSide} height={paperSide} color="#EDEBE6">
+          <Rect x={-paperSide / 2} y={-paperSide / 2} width={paperSide} height={paperSide} color={SHEET}>
             <Shadow dx={0} dy={6} blur={10} color="rgba(120,80,30,0.18)" />
           </Rect>
         </Group>
@@ -175,7 +207,10 @@ export function AliveStage(p: Props) {
               hop={p.hop}
               eyeRadius={p.eyeRadius}
             />
-          ) : (
+          ) : null}
+          {/* Stickers stay put while the figure dances: stuck on the page, crisp, never warped. */}
+          {p.mode === 'alive' && p.texture ? <StickerLayer stickers={stickers} clock={reduce ? undefined : clock} /> : null}
+          {p.mode === 'alive' && p.texture ? null : (
             <FigureLayers
               width={p.image.width}
               height={p.image.height}
@@ -184,8 +219,7 @@ export function AliveStage(p: Props) {
               palette={p.image.palette}
               uniforms={uniforms}
               strokes={p.strokes}
-              stickers={p.stickers}
-              cutout
+              stickers={stickers}
               liveStroke={
                 p.tool === 'eraser' ? (
                   <Path path={livePath} style="stroke" strokeWidth={p.toolWidth} strokeCap="round" strokeJoin="round" color="#000000" blendMode="dstOut" />

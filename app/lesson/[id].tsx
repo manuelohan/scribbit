@@ -19,9 +19,11 @@ import { DrawingPad } from '@/engine/draw/DrawingPad';
 import { PENCIL_COLOURS, type InkTool } from '@/engine/draw/ink';
 import { StrokeReveal } from '@/engine/lesson/StrokeReveal';
 import { strokeData } from '@/engine/lesson/strokeData';
+import { qaTraced } from '@/engine/alive/lift';
 import { combined } from '@/engine/paths';
 import { GoalImage } from '@/features/home/GoalImage';
 import { coverage } from '@/features/lesson/coverage';
+import { FinishCard } from '@/features/lesson/FinishCard';
 import { useSession } from '@/features/lesson/session';
 import { PencilColours, ToolSlots, type TrayTool } from '@/features/lesson/ToolTray';
 import { Mascot } from '@/features/mascot/Mascot';
@@ -49,6 +51,9 @@ export default function LessonScreen() {
   // dotted guide; once it is traced the guide turns mint, the bunny cheers and the next step starts.
   const [traced, setTraced] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  // Last step traced on screen: a card offers to bring the drawing to life ("Keep drawing" closes it).
+  const [finishOpen, setFinishOpen] = useState(false);
+  const [finishDismissed, setFinishDismissed] = useState(false);
   const stepInk = useRef(0);
 
   // The finished drawing's outline in viewBox units (plus room for line width and start dots).
@@ -73,6 +78,8 @@ export default function LessonScreen() {
     stepInk.current = useSession.getState().strokes.length;
     setTraced(false);
     setRevealed(false);
+    setFinishOpen(false);
+    setFinishDismissed(false);
   }, [step, lesson?.id]);
 
   const guides = useMemo(() => (lesson?.steps[step]?.strokes ?? []).map((d) => strokeData(d).samples), [lesson, step]);
@@ -81,7 +88,7 @@ export default function LessonScreen() {
     const from = Math.min(stepInk.current, session.strokes.length);
     stepInk.current = from;
     const ink = session.strokes.slice(from).filter((_, i) => session.styles[from + i]?.tool !== 'eraser');
-    if (ink.length === 0 || !coverage(guides, ink).traced) return;
+    if (ink.length === 0 || !(qaTraced() || coverage(guides, ink).traced)) return;
     setTraced(true);
     sfx('pop', 0.8);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -97,14 +104,22 @@ export default function LessonScreen() {
     return () => clearTimeout(timer);
   }, [traced, isLast, drawing]);
 
-  // Paper mode: the arrow pulses gently once the guide has drawn itself (a child's cue to tap).
+  // The last step, traced on screen: once the finger lifts, the finish card appears.
+  useEffect(() => {
+    if (!traced || !isLast || drawing || finishDismissed || mode !== 'screen') return;
+    const timer = setTimeout(() => setFinishOpen(true), 900);
+    return () => clearTimeout(timer);
+  }, [traced, isLast, drawing, finishDismissed, mode]);
+
+  // The button to tap pulses gently (a child's cue): on paper once the guide has drawn itself (the
+  // arrow, or "Snap my drawing" on the last step), on screen once the finish card was closed.
   const pulse = useSharedValue(1);
+  const pulsing = !reduce && ((revealed && mode === 'paper') || (isLast && finishDismissed && mode === 'screen'));
   useEffect(() => {
     cancelAnimation(pulse);
-    if (revealed && !reduce && mode === 'paper' && !isLast) {
-      pulse.value = withRepeat(withTiming(1.1, { duration: 650, easing: Easing.inOut(Easing.sin) }), -1, true);
-    } else pulse.value = withTiming(1, { duration: 150 });
-  }, [revealed, reduce, mode, isLast, pulse]);
+    if (pulsing) pulse.value = withRepeat(withTiming(1.08, { duration: 650, easing: Easing.inOut(Easing.sin) }), -1, true);
+    else pulse.value = withTiming(1, { duration: 150 });
+  }, [pulsing, pulse]);
   const pulseStyle = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
 
   const sayKey = lesson?.steps[step]?.sayKey;
@@ -267,7 +282,9 @@ export default function LessonScreen() {
   // on paper a big round arrow that pulses once the guide has drawn itself; on screen the step
   // moves on by itself when traced, with a small quiet arrow as a fallback.
   const done = last ? (
-    <Button label={doneLabel} onPress={next} testID="step-next" style={L.isTablet ? { marginLeft: L.s(10), flexShrink: 1 } : { flex: 1 }} />
+    <Animated.View style={[L.isTablet ? { marginLeft: L.s(10), flexShrink: 1 } : { flex: 1 }, pulseStyle]}>
+      <Button label={doneLabel} onPress={next} testID="step-next" />
+    </Animated.View>
   ) : onScreen ? (
     <RoundButton label={t('lesson.next')} size={L.isTablet ? L.s(56) : 50} onPress={next} testID="step-next">
       <Icon name="next" size={22} color="cocoaSoft" />
@@ -349,6 +366,19 @@ export default function LessonScreen() {
             {done}
           </View>
         </View>
+      )}
+      {finishOpen && (
+        <FinishCard
+          onGo={() => {
+            setFinishOpen(false);
+            next();
+          }}
+          onMore={() => {
+            stop();
+            setFinishOpen(false);
+            setFinishDismissed(true);
+          }}
+        />
       )}
     </View>
   );

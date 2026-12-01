@@ -7,7 +7,8 @@ export type StickerPlacement = { key: string; sticker: string; x: number; y: num
 type Action =
   | { kind: 'fill'; region: number; color: string }
   | { kind: 'stroke'; stroke: ToolStroke }
-  | { kind: 'sticker'; placement: StickerPlacement };
+  | { kind: 'sticker'; placement: StickerPlacement }
+  | { kind: 'resize'; key: string; size: number };
 
 function rubs(stroke: ToolStroke, st: StickerPlacement): boolean {
   const r = stroke.width / 2 + st.size * 0.35;
@@ -33,6 +34,9 @@ export function useFigureEdits() {
         if (a.stroke.tool === 'eraser') {
           for (let i = stickers.length - 1; i >= 0; i--) if (rubs(a.stroke, stickers[i]!)) stickers.splice(i, 1);
         }
+      } else if (a.kind === 'resize') {
+        const i = stickers.findIndex((st) => st.key === a.key);
+        if (i >= 0) stickers[i] = { ...stickers[i]!, size: a.size };
       } else stickers.push(a.placement);
     }
     return { fills, strokes, stickers };
@@ -40,9 +44,17 @@ export function useFigureEdits() {
   return {
     ...state,
     canUndo: actions.length > 0,
+    /** The sticker just placed (the last action), which the size picker resizes in place. */
+    lastSticker: (() => {
+      const a = actions[actions.length - 1];
+      if (a?.kind === 'sticker') return a.placement.key;
+      if (a?.kind === 'resize') return a.key;
+      return null;
+    })(),
     fill: (region: number, color: string) => setActions((a) => [...a, { kind: 'fill', region, color }]),
     addStroke: (stroke: ToolStroke) => setActions((a) => [...a, { kind: 'stroke', stroke }]),
     addSticker: (placement: StickerPlacement) => setActions((a) => [...a, { kind: 'sticker', placement }]),
+    resizeSticker: (key: string, size: number) => setActions((a) => [...a, { kind: 'resize', key, size }]),
     undo: () => setActions((a) => a.slice(0, -1)),
   };
 }

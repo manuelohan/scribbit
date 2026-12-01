@@ -239,5 +239,10 @@
   "grownups.childNamePlaceholder": "For example, Mia",
   "grownups.childNameWhy": "Shown only in the app (\"Hi, Mia!\"). It stays on this device.",
   "paywall.notAvailable": "Not available yet",
-  "lesson.tapArrow": "Done? Tap the arrow!"
+  "lesson.tapArrow": "Done? Tap the arrow!",
+  "lesson.finishTitle": "Ta-da! You did it!",
+  "lesson.finishLine": "Shall we bring it to life?",
+  "lesson.finishGo": "Bring it to life!",
+  "lesson.finishMore": "Keep drawing",
+  "lesson.finish": "You did it! Shall we bring it to life?"
 }

@@ -239,5 +239,10 @@
   "grownups.childNamePlaceholder": "れい：ミア",
   "grownups.childNameWhy": "アプリの中だけで使います（「やあ、ミア！」）。この端末から出ません。",
   "paywall.notAvailable": "まだ購入できません",
-  "lesson.tapArrow": "できたら やじるしを タップしてね！"
+  "lesson.tapArrow": "できたら やじるしを タップしてね！",
+  "lesson.finishTitle": "じゃーん！ できたね！",
+  "lesson.finishLine": "うごかして みようか？",
+  "lesson.finishGo": "うごかして みよう！",
+  "lesson.finishMore": "もっと かく",
+  "lesson.finish": "できたね！ うごかして みようか？"
 }

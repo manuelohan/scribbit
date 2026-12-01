@@ -239,5 +239,10 @@
   "grownups.childNamePlaceholder": "Zum Beispiel Mia",
   "grownups.childNameWhy": "Nur in der App sichtbar („Hallo, Mia!“). Bleibt auf diesem Gerät.",
   "paywall.notAvailable": "Noch nicht verfügbar",
-  "lesson.tapArrow": "Fertig? Tipp auf den Pfeil!"
+  "lesson.tapArrow": "Fertig? Tipp auf den Pfeil!",
+  "lesson.finishTitle": "Tadaa! Geschafft!",
+  "lesson.finishLine": "Sollen wir es lebendig machen?",
+  "lesson.finishGo": "Mach es lebendig!",
+  "lesson.finishMore": "Weitermalen",
+  "lesson.finish": "Geschafft! Sollen wir es lebendig machen?"
 }

@@ -18,9 +18,8 @@ appId: click.flyme.scribbit
     id: gate-key-1
 - tapOn:
     id: gate-key-3
-- tapOn:
-    id: grownups-unlock
+# The grown-ups area itself, not the paywall: store screenshots never show prices (Apple 2.3.7).
 - extendedWaitUntil:
     visible:
-      id: buy-click.flyme.scribbit.everything
+      id: grownups-unlock
     timeout: 15000

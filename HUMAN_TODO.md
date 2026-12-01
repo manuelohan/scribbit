@@ -3,8 +3,8 @@
 Everything here needs a person (accounts, signing, devices, native speakers). Items marked **BLOCKING** fail the definition of done until resolved.
 
 ## Apple
-- [ ] **BLOCKING** Create the App Store Connect app record for `click.flyme.scribbit` (name "Scribbit: Drawing for Kids", primary language English (U.S.), SKU `scribbit-ios`). Put its Apple ID into `eas.json` → `submit.production.ios.ascAppId`.
-- [ ] **BLOCKING** Create the 7 non-consumable IAPs from `STORE_CHECKLIST.md` (6 theme packs + Everything), Family Sharing on, prices as listed, with review screenshot and localised display names (en-US, en-GB, de-DE, ja-JP).
+- [x] (done 2026-11-28 by Claude: app ID 6840186776, bundle ID registered, build 1 on TestFlight, internal group "Internal") Create the App Store Connect app record for `click.flyme.scribbit` (name "Scribbit: Drawing for Kids", primary language English (U.S.), SKU `scribbit-ios`). Put its Apple ID into `eas.json` → `submit.production.ios.ascAppId`.
+- [x] (done 2026-12-02 by Claude via the App Store Connect API: all 7 READY_TO_SUBMIT, Family Sharing on, GBP base £2.49 / £9.99, 175 territories, en-US/en-GB/de-DE/ja names, paywall review screenshot; they go to review with the first app version) Create the 7 non-consumable IAPs from `STORE_CHECKLIST.md` (6 theme packs + Everything), Family Sharing on, prices as listed, with review screenshot and localised display names (en-US, en-GB, de-DE, ja-JP).
 - [ ] **BLOCKING** Confirm the Paid Apps agreement is active and tax and banking are complete for FlyMe Studio (England).
 - [ ] **BLOCKING** In App Information choose Kids Category, age band **6–8**; age rating questionnaire → 4+; primary category Education, secondary Entertainment.
 - [ ] **BLOCKING** Privacy Nutrition Label: "Data Not Collected". Privacy policy URL (the bundled policy text is in `store/PRIVACY.md`; host it at flyme.click/scribbit/privacy).

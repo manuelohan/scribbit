@@ -1,0 +1,22 @@
+Scribbit is a Kids Category app (ages 6 to 8) from FlyMe Studio. Children follow narrated, animated drawing lessons, draw on real paper, photograph the drawing, and their own drawing comes alive on screen. Everything runs on device: no accounts, ads, analytics or network calls except StoreKit.
+
+WHAT MAKES IT DIFFERENT (each under 30 seconds)
+1. Narrated, animated lessons: Home > "Let's draw!". Each step draws itself as a coral dotted guide while the bunny speaks it. On paper, the big round coral arrow moves to the next step (Back beside it). On screen, the step moves on by itself once the child traces the guide.
+2. Real paper: the first tool in the tray (sketch pad, "Draw on paper") is selected by default. On the last step the button says "Snap my drawing".
+3. The child's own drawing comes alive: tap "Snap my drawing" (the grown-ups check appears before the camera permission prompt the first time), photograph any pencil drawing on white paper and tap "Take the photo". The app lifts the lines on device and opens "It's alive!": the drawing blinks and moves. Dance / Wave / Jump / Spin make it dance. The palette colours it in (Fill, Crayon, Brush, Glitter, Magic, Eraser, Stickers; three sizes; Undo at the top right). "Save to my sketchbook" opens "Great drawing!" with the stars earned.
+No paper or camera? Pick Pencil, Crayon, Brush or Eraser in the tray and draw with a finger over the guide; after the last step a "Ta-da! You did it!" card offers "Bring it to life!". If a photo cannot be read, the bunny offers "Draw it on screen instead".
+
+REWARDS (NO PRESSURE)
+Up to 3 stars per drawing for doing it, never for how it looks; a level every 10 stars. "Today's stickers" challenges never expire; no streaks or timers.
+
+GROWN-UPS CHECK (PARENTAL GATE)
+Prices, purchases, restore, settings, the camera permission request, saving to Photos, printing, sharing and the link to our other app all sit behind it. Open it from the lock button at the top right of Home. It asks a random addition with an answer from 10 to 18 (for example "What is 7 + 6?") on a 0 to 9 keypad; type both digits. A wrong answer shows a new question. A correct answer opens a 10-minute grown-ups session.
+
+IN-APP PURCHASES
+Seven non-consumables, Family Sharing on: one pack per world (click.flyme.scribbit.pack.animals, .dinosaurs, .vehicles, .monsters, .space, .ocean) and "Everything, forever" (click.flyme.scribbit.everything). 12 lessons are free. To test: Home > lock button > gate > "Unlock drawings" opens every pack and Everything; "Restore purchases" is in the same section. A world whose free drawings are done shows "Ask a grown-up", which opens the gate and then that world's pack. Ask to Buy is supported.
+
+PRIVACY
+Data Not Collected. Photos are processed on device and never leave it. An optional first name typed in the grown-ups area stays on the device. No third-party SDKs for analytics, advertising, attribution or crash reporting; no IDFA.
+
+CROSS-PROMOTION
+Only in the grown-ups area and the gated certificate screen: "From the same studio: Tiny Tints coloring" opens Apple's in-app App Store sheet (app id 6817941941). It never appears in the child area.

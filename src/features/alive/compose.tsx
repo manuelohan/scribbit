@@ -8,6 +8,7 @@ import { inkPath, TOOL_WIDTH, type InkStroke, type InkStyle } from '../../engine
 import { FigureLayers, type FillUniforms, type PlacedSticker, type ToolStroke } from '../../engine/alive/FigureLayers';
 
 const imageCache = new Map<string, Promise<SkImage | null>>();
+const INK_SCALE = 2;
 
 /** Loads a bundled asset (require id) or a file:// URI as a Skia image, cached. */
 export function loadSkImage(src: number | string): Promise<SkImage | null> {
@@ -36,7 +37,7 @@ const NO_ANIM: FillUniforms = { animCenter: [0, 0], animRadius: 1e6, animId: -1,
 export function snapshotFigure(f: FigureSnapshot): Promise<SkImage> {
   return drawAsImage(
     <FigureLayers width={f.width} height={f.height} lines={f.lines} regions={f.regions} palette={f.palette}
-      uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} cutout />,
+      uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} />,
     { width: f.width, height: f.height },
   );
 }
@@ -63,7 +64,7 @@ export async function savePicture(
       <Rect x={0} y={0} width={w} height={h} color={colors.paper} />
       <Group transform={[{ translateX: ox }, { translateY: oy }]}>
         <FigureLayers width={f.width} height={f.height} lines={f.lines} regions={f.regions} palette={f.palette}
-          uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} cutout />
+          uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} />
       </Group>
     </Group>,
     { width: w, height: h },
@@ -88,8 +89,9 @@ export async function savePicture(
  * eraser strokes are white.
  */
 export async function inkSnapshot(strokes: InkStroke[], styles: InkStyle[] = []): Promise<string> {
+  // Drawn at 2x (the strokes live in a 1000-unit view box) so the lifted lines stay sharp on the stage.
   const img = await drawAsImage(
-    <Group>
+    <Group transform={[{ scale: INK_SCALE }]}>
       <Rect x={0} y={0} width={1000} height={1000} color="#FFFFFF" />
       {strokes.map((s, i) => {
         const st = styles[i];
@@ -99,7 +101,7 @@ export async function inkSnapshot(strokes: InkStroke[], styles: InkStyle[] = [])
         );
       })}
     </Group>,
-    { width: 1000, height: 1000 },
+    { width: 1000 * INK_SCALE, height: 1000 * INK_SCALE },
   );
   const f = new File(Paths.cache, `ink-${Date.now()}.png`);
   f.write(img.encodeToBytes(ImageFormat.PNG, 100));

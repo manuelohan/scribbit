@@ -223,17 +223,25 @@ public enum PaperLiftCore {
           for x in x0...x1 {
             let i = y * w + x
             if s[i] == 0 { continue }
-            // Neighbours clockwise from north.
-            let n = [s[i - w], s[i - w + 1], s[i + 1], s[i + w + 1], s[i + w], s[i + w - 1], s[i - 1], s[i - w - 1]]
-            let b = n.reduce(0) { $0 + Int($1) }
+            // Neighbours clockwise from north (plain locals: no allocation per pixel).
+            let n0 = Int(s[i - w]), n1 = Int(s[i - w + 1]), n2 = Int(s[i + 1]), n3 = Int(s[i + w + 1])
+            let n4 = Int(s[i + w]), n5 = Int(s[i + w - 1]), n6 = Int(s[i - 1]), n7 = Int(s[i - w - 1])
+            let b = n0 + n1 + n2 + n3 + n4 + n5 + n6 + n7
             if b < 2 || b > 6 { continue }
             var a = 0
-            for k in 0..<8 where n[k] == 0 && n[(k + 1) % 8] == 1 { a += 1 }
+            if n0 == 0 && n1 == 1 { a += 1 }
+            if n1 == 0 && n2 == 1 { a += 1 }
+            if n2 == 0 && n3 == 1 { a += 1 }
+            if n3 == 0 && n4 == 1 { a += 1 }
+            if n4 == 0 && n5 == 1 { a += 1 }
+            if n5 == 0 && n6 == 1 { a += 1 }
+            if n6 == 0 && n7 == 1 { a += 1 }
+            if n7 == 0 && n0 == 1 { a += 1 }
             if a != 1 { continue }
             if pass == 0 {
-              if n[0] * n[2] * n[4] != 0 || n[2] * n[4] * n[6] != 0 { continue }
+              if n0 * n2 * n4 != 0 || n2 * n4 * n6 != 0 { continue }
             } else {
-              if n[0] * n[2] * n[6] != 0 || n[0] * n[4] * n[6] != 0 { continue }
+              if n0 * n2 * n6 != 0 || n0 * n4 * n6 != 0 { continue }
             }
             kill.append(i)
           }
@@ -257,7 +265,11 @@ public enum PaperLiftCore {
     for y in y0...y1 {
       for x in x0...x1 {
         let i = y * w + x
-        if sk[i] == 1 && ring.reduce(0, { $0 + Int(sk[i + $1]) }) == 1 { ends.append(i) }
+        if sk[i] == 1 {
+          var c = 0
+          for d in ring { c += Int(sk[i + d]) }
+          if c == 1 { ends.append(i) }
+        }
       }
     }
     if ends.count > 600 { return [] } // Noise, not a drawing.
@@ -363,8 +375,9 @@ public enum PaperLiftCore {
   // MARK: Lift
 
   /// - Parameter flat: the input is already a clean drawing (an on-screen Skia snapshot); skip paper detection.
-  public static func lift(_ input: CIImage, flat: Bool = false, maxSide: CGFloat = 1024) -> LiftOutput? {
-    let work = scaled(input, maxSide: 1600)
+  /// 2048 px on the long side keeps a child's drawing sharp when the stage shows it large (1024 looked soft).
+  public static func lift(_ input: CIImage, flat: Bool = false, maxSide: CGFloat = 2048) -> LiftOutput? {
+    let work = scaled(input, maxSide: 3000)
     var source = PaperSource.flat
     var paper = work
     if !flat {
@@ -440,13 +453,35 @@ public enum PaperLiftCore {
       let a = min(255, max(110, Int(dark * 255 * 2.2)))
       rgba[i * 4] = 0x2B; rgba[i * 4 + 1] = 0x25; rgba[i * 4 + 2] = 0x20; rgba[i * 4 + 3] = UInt8(a)
     }
+    // Soft edge: the faint pixels just outside each kept line keep their own darkness as alpha, so the
+    // lines stay anti-aliased instead of stair-stepped when the figure is scaled up.
+    let ring = morph(line, w, h, dilate: true)
+    for i in 0..<total where ring[i] == 1 && line[i] == 0 {
+      let dark = Double(max(0, mean[i] - Float(lum[i]))) / Double(max(1, mean[i]))
+      let a = min(200, Int(dark * 255 * 2.2))
+      if a < 10 { continue }
+      rgba[i * 4] = 0x2B; rgba[i * 4 + 1] = 0x25; rgba[i * 4 + 2] = 0x20; rgba[i * 4 + 3] = UInt8(a)
+    }
 
     // Regions: enclosed paper areas. Open line ends are bridged to nearby lines (a child's loop
     // rarely closes), and lines grow one pixel to seal pencil gaps. Bridges never show as ink.
     var walls = line
     if maxX >= 0 {
-      let reach = min(80, max(10, Int(Double(max(maxX - minX, maxY - minY)) * 0.075)))
-      for (a, b) in bridges(line, w, h, box: (minX, minY, maxX, maxY), reach: reach) { stamp(&walls, w, h, a, b) }
+      // Bridges are found on a half-size mask for large lifts: same result, a fraction of the time.
+      let f = max(w, h) > 1300 ? 2 : 1
+      let sw = (w + f - 1) / f, sh = (h + f - 1) / f
+      var small = line
+      if f > 1 {
+        small = [UInt8](repeating: 0, count: sw * sh)
+        for i in 0..<total where line[i] == 1 { small[(i / w / f) * sw + (i % w) / f] = 1 }
+      }
+      let reach = min(80, max(10, Int(Double(max(maxX - minX, maxY - minY) / f) * 0.075)))
+      for (a, b) in bridges(small, sw, sh, box: (minX / f, minY / f, maxX / f, maxY / f), reach: reach) {
+        let pa = min(h - 1, (a / sw) * f + f / 2) * w + min(w - 1, (a % sw) * f + f / 2)
+        let pb = min(h - 1, (b / sw) * f + f / 2) * w + min(w - 1, (b % sw) * f + f / 2)
+        stamp(&walls, w, h, pa, pb)
+        if f > 1 { stamp(&walls, w, h, pa + 1, pb + 1) }
+      }
     }
     let sealed = morph(walls, w, h, dilate: true)
     let (regLabels, regAreas) = components(sealed, w, h, value: 0, eight: false)

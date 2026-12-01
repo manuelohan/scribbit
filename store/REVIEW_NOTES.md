@@ -5,16 +5,16 @@ Scribbit is a Kids Category app (ages 6 to 8) from FlyMe Studio. Children follow
 ## What makes Scribbit different (each reachable in under 30 seconds)
 
 1. **Narrated, animated stroke-by-stroke lessons** (about 5 s)
-   Home → "Let's draw!" on the Today's drawing card (the Draw tab in the bottom bar opens the same lesson; any world → "Let's draw!" also works). Each step draws itself as a coral dotted guide while the bunny speaks the step; lines from earlier steps turn to pencil. "I did it!" moves to the next step. To go back, tap an earlier dot in the step dots at the top. The round buttons at the top right are Replay (watch the step again) and Hear it again (repeat the voice).
+   Home → "Let's draw!" on the Today's drawing card (the Draw tab in the bottom bar opens the same lesson; any world → "Let's draw!" also works). Each step draws itself as a coral dotted guide while the bunny speaks the step; lines from earlier steps turn to pencil. Drawing on paper, the big round coral arrow moves to the next step (Back sits beside it). Drawing on screen, the step moves on by itself once the child has traced the guide. To go back, tap an earlier dot in the step dots at the top. The round buttons at the top right are Replay (watch the step again) and Hear it again (repeat the voice).
 2. **Drawing on real paper** (about 15 s)
    The tool tray next to the drawing card has five slots. The first, a sketch pad ("Draw on paper"), is selected by default: the child copies each step onto paper. On the last step the button says "Snap my drawing".
 3. **The child's own drawing comes alive** (about 25 s)
    On the last step tap "Snap my drawing". The first time, the grown-ups check appears before the camera permission prompt (see below). Photograph any pencil drawing on white paper and tap "Take the photo": the app finds the paper ("Paper found!"), lifts the pencil lines on device and opens the "It's alive!" screen, where the drawing blinks and moves.
    - Move chips **Dance / Wave / Jump / Spin** make it dance.
-   - The palette card colours it in: pick a colour, then Fill, Crayon, Brush, Glitter, Magic (rainbow) or Stickers, and tap the drawing.
+   - The palette card colours it in: pick a colour, then Fill, Crayon, Brush, Glitter, Magic (rainbow), Eraser or Stickers, and tap or draw on the drawing. Finger tools and stickers have small, middle and big sizes (stickers also resize with two fingers); the round arrow at the top right undoes the last change.
    - **"Save to my sketchbook"** opens the **"Great drawing!"** screen with the stars earned, the level bar and the new sticker; "My sketchbook" goes to the sketchbook, "Keep drawing" back to the world.
 
-   No paper handy, or no camera on the review device? In the tool tray pick Pencil, Crayon, Brush or Eraser: the lesson switches to drawing on screen. Draw with a finger; on the last step the button says **"It's ready!"** and brings that drawing to life on the same "It's alive!" screen. If a photo cannot be read, the bunny offers "Let's try that photo again!" and "Draw it on screen instead".
+   No paper handy, or no camera on the review device? In the tool tray pick Pencil, Crayon, Brush or Eraser: the lesson switches to drawing on screen. Draw with a finger over the dotted guide: each step moves on by itself once traced, and after the last one a "Ta-da! You did it!" card offers **"Bring it to life!"** (the **"It's ready!"** button does the same), which opens the same "It's alive!" screen. If a photo cannot be read, the bunny offers "Let's try that photo again!" and "Draw it on screen instead".
 
 ## Rewards (no pressure)
 

@@ -39,8 +39,9 @@ SHOTS = [
     ('03-alive', '4-alive', {'en': 'Snap it, and your drawing comes alive!', 'de': 'Foto machen, und dein Bild lebt!', 'ja': '写真をとると 絵が 動き出す！'}),
     ('04-colour-dance', '5-dance', {'en': 'Color it in and make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'}),
     ('05-rewards', '6-complete', {'en': 'Stars and stickers, never any pressure', 'de': 'Sterne und Sticker, ganz ohne Druck', 'ja': 'ほしと シール、せかさない ごほうび'}),
-    ('06-worlds', '1-home', {'en': '60 drawings in 6 worlds, 12 free', 'de': '60 Bilder in 6 Welten, 12 gratis', 'ja': '6つの せかいに 60の絵。12回は 無料'}),
-    ('07-grownups', '7-grownups', {'en': 'One-time purchases. No ads. No accounts.', 'de': 'Einmalkauf. Keine Werbung. Kein Konto.', 'ja': '買い切り。広告なし。アカウント不要。'}),
+    # No prices and no "free" in any caption or capture (Apple 2.3.7; roqoo was rejected for it).
+    ('06-worlds', '1-home', {'en': '60 drawings in 6 worlds', 'de': '60 Bilder in 6 Welten', 'ja': '6つの せかいに 60の絵'}),
+    ('07-grownups', '7-grownups', {'en': 'No ads. No accounts. A grown-ups gate.', 'de': 'Keine Werbung. Kein Konto. Eltern-Bereich.', 'ja': '広告なし。アカウント不要。保護者ゲートつき。'}),
 ]
 
 ART = {

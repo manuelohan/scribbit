@@ -4,7 +4,7 @@ import {
   type SkImage, type SkRuntimeEffect,
 } from '@shopify/react-native-skia';
 import React, { useMemo } from 'react';
-import type { SharedValue } from 'react-native-reanimated';
+import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
 import { colors } from '../../design/tokens';
 import { inkPath } from '../draw/ink';
@@ -61,6 +61,10 @@ export function getFillEffect(): SkRuntimeEffect {
 export type FillUniforms = { animCenter: number[]; animRadius: number; animId: number; animPrev: number[] };
 
 const NEAREST = { filter: FilterMode.Nearest, mipmap: MipmapMode.None };
+/** The child's sheet of paper under the alive figure (also the colour of an unfilled face). */
+export const SHEET = '#FBF7EE';
+/** Smooth scaling for the pencil lines and the dance texture (nearest made them blocky when scaled). */
+export const SMOOTH = { filter: FilterMode.Linear, mipmap: MipmapMode.Linear };
 export const RAINBOW = ['#FF6B57', '#FFC93C', '#5ED3A0', '#4FB3FF', '#A98BFF'];
 
 export function ToolStrokeView({ s }: { s: ToolStroke }) {
@@ -100,6 +104,38 @@ export function ToolStrokeView({ s }: { s: ToolStroke }) {
   );
 }
 
+/** One sticker; with a clock it sways and breathes gently in place (its own phase, never the dance). */
+function StickerItem({ st, phase, clock }: { st: PlacedSticker; phase: number; clock?: SharedValue<number> }) {
+  const transform = useDerivedValue(() => {
+    const t = clock ? clock.value : 0;
+    const sway = clock ? 0.06 * Math.sin(t / 650 + phase) : 0;
+    const breathe = clock ? 1 + 0.035 * Math.sin(t / 480 + phase * 1.7) : 1;
+    return [{ translateX: st.x }, { translateY: st.y }, { rotate: st.rotate + sway }, { scale: breathe }];
+  });
+  return (
+    <Group transform={transform}>
+      <Image image={st.image} x={-st.size / 2} y={-st.size / 2} width={st.size} height={st.size} fit="contain" />
+    </Group>
+  );
+}
+
+/**
+ * The child's stickers, on top of everything (pencil lines included) at full strength, with a soft
+ * drop shadow so they read as real stickers stuck on the page. `clock` (alive mode, motion allowed)
+ * gives each a small idle sway.
+ */
+export function StickerLayer({ stickers, clock }: { stickers: PlacedSticker[]; clock?: SharedValue<number> }) {
+  if (stickers.length === 0) return null;
+  const s = Math.max(...stickers.map((st) => st.size));
+  return (
+    <Group layer={<Paint><Shadow dx={0} dy={s * 0.03} blur={s * 0.04} color="rgba(90,62,34,0.35)" /></Paint>}>
+      {stickers.map((st, i) => (
+        <StickerItem key={st.key} st={st} phase={i * 1.9} clock={clock} />
+      ))}
+    </Group>
+  );
+}
+
 type Props = {
   width: number;
   height: number;
@@ -114,8 +150,8 @@ type Props = {
   cutout?: boolean;
 };
 
-/** The child's figure: fills under crayon under stickers under the real pencil lines. The fills and
- * paint share one layer, so the eraser rubs out colour but never a sticker's art or a pencil line. */
+/** The child's figure: fills under crayon under the real pencil lines, then the stickers on top. The
+ * fills and paint share one layer, so the eraser rubs out colour but never a sticker or a pencil line. */
 export function FigureLayers({ width, height, lines, regions, palette, uniforms, strokes, liveStroke, stickers, cutout }: Props) {
   const effect = getFillEffect();
   const border = Math.max(6, Math.round(Math.max(width, height) * 0.012));
@@ -133,12 +169,8 @@ export function FigureLayers({ width, height, lines, regions, palette, uniforms,
         ))}
         {liveStroke}
       </Group>
-      {stickers.map((st) => (
-        <Group key={st.key} transform={[{ translateX: st.x }, { translateY: st.y }, { rotate: st.rotate }]}>
-          <Image image={st.image} x={-st.size / 2} y={-st.size / 2} width={st.size} height={st.size} fit="contain" />
-        </Group>
-      ))}
-      <Image image={lines} x={0} y={0} width={width} height={height} fit="fill" />
+      <Image image={lines} x={0} y={0} width={width} height={height} fit="fill" sampling={SMOOTH} />
+      <StickerLayer stickers={stickers} />
     </>
   );
   if (!cutout) return <Group>{content}</Group>;

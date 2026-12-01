@@ -41,7 +41,7 @@ UI_KEYS = [
     "snap.show", "snap.found", "snap.hold", "snap.thinking", "snap.retry", "snap.tipLight", "snap.tipFlat",
     "snap.tipFill", "snap.onScreen", "snap.noCamera", "alive.title", "alive.saved", "stickers.new",
     "stickers.empty", "sketchbook.empty", "locked.ask", "home.letsDraw", "home.today", "color.pick",
-    "dance.bounce", "dance.sway", "dance.spin",
+    "dance.bounce", "dance.sway", "dance.spin", "lesson.finish",
 ]
 
 
