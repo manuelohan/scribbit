@@ -22,3 +22,7 @@ One row per bug, numbered in order (BUG-001, BUG-002 ...). Both the human test (
 | B11 | 2026-11-30 | Major | Manuel | TestFlight 2, en | Alive screen | Sharp drawing | Blurry, white cut-out background | screenshot | fixed: 2048 px lift, smooth sampling, no cut-out |
 | B12 | 2026-11-30 | Minor | Manuel | TestFlight 2, en | Alive: drawing blinks | Lids in the face colour | White blobs over the eyes | screenshot | fixed |
 | B13 | 2026-12-02 | Minor | Manuel | TestFlight 3, en | Alive screen title | "It's alive!" readable | Title rendered a few pixels tall | screenshot | fixed (build 4) |
+| B14 | 2026-12-03 | Major | Independent review | all | Last step traced on screen > Bring it to life > back > draw more > Bring it to life | The new lines come alive | The first drawing showed again (stale lift); the card reopened after every stroke | code review | fixed |
+| B15 | 2026-12-03 | Minor | Independent review | all | Pinch a sticker | Resize recorded once | Parent update ran inside a state updater | code review | fixed |
+| B16 | 2026-12-03 | Minor | Independent review | on-screen ink at the right edge | Fill near the right edge | Fill reaches the line | A hidden wall could wrap a row | code review | fixed |
+| B17 | 2026-12-03 | Minor | Independent review | all | Print or share a large sketchbook | Works | Saved pictures up to ~2600 px (memory) | code review | fixed: capped at 1536 px |

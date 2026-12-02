@@ -477,10 +477,11 @@ public enum PaperLiftCore {
       }
       let reach = min(80, max(10, Int(Double(max(maxX - minX, maxY - minY) / f) * 0.075)))
       for (a, b) in bridges(small, sw, sh, box: (minX / f, minY / f, maxX / f, maxY / f), reach: reach) {
-        let pa = min(h - 1, (a / sw) * f + f / 2) * w + min(w - 1, (a % sw) * f + f / 2)
-        let pb = min(h - 1, (b / sw) * f + f / 2) * w + min(w - 1, (b % sw) * f + f / 2)
-        stamp(&walls, w, h, pa, pb)
-        if f > 1 { stamp(&walls, w, h, pa + 1, pb + 1) }
+        let ax = min(w - 1, (a % sw) * f + f / 2), ay = min(h - 1, (a / sw) * f + f / 2)
+        let bx = min(w - 1, (b % sw) * f + f / 2), by = min(h - 1, (b / sw) * f + f / 2)
+        stamp(&walls, w, h, ay * w + ax, by * w + bx)
+        // A second, offset wall keeps the bridge watertight at full size (offset by coordinates, so it never wraps a row).
+        if f > 1 { stamp(&walls, w, h, min(h - 1, ay + 1) * w + min(w - 1, ax + 1), min(h - 1, by + 1) * w + min(w - 1, bx + 1)) }
       }
     }
     let sealed = morph(walls, w, h, dilate: true)

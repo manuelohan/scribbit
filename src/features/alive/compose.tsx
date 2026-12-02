@@ -9,6 +9,7 @@ import { FigureLayers, type FillUniforms, type PlacedSticker, type ToolStroke } 
 
 const imageCache = new Map<string, Promise<SkImage | null>>();
 const INK_SCALE = 2;
+const SAVED_MAX = 1536;
 
 /** Loads a bundled asset (require id) or a file:// URI as a Skia image, cached. */
 export function loadSkImage(src: number | string): Promise<SkImage | null> {
@@ -54,15 +55,18 @@ export async function savePicture(
   box: { x: number; y: number; width: number; height: number },
 ) {
   // Crop to the drawing (square page, 14% breathing room), not the whole photographed sheet.
-  const side = Math.round(Math.max(box.width, box.height) * 1.28);
+  const page = Math.max(box.width, box.height) * 1.28;
+  // Capped at 1536 px: the sketchbook embeds every picture when printed or shared (the lift is 2048 px).
+  const side = Math.round(Math.min(page, SAVED_MAX));
+  const k = side / page;
   const w = side;
   const h = side;
-  const ox = Math.round(side / 2 - (box.x + box.width / 2));
-  const oy = Math.round(side / 2 - (box.y + box.height / 2));
+  const ox = side / 2 - (box.x + box.width / 2) * k;
+  const oy = side / 2 - (box.y + box.height / 2) * k;
   const img = await drawAsImage(
     <Group>
       <Rect x={0} y={0} width={w} height={h} color={colors.paper} />
-      <Group transform={[{ translateX: ox }, { translateY: oy }]}>
+      <Group transform={[{ translateX: ox }, { translateY: oy }, { scale: k }]}>
         <FigureLayers width={f.width} height={f.height} lines={f.lines} regions={f.regions} palette={f.palette}
           uniforms={NO_ANIM} strokes={f.strokes} stickers={f.stickers} />
       </Group>

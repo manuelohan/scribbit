@@ -24,6 +24,8 @@ type Session = {
   setLift: (lift: LiftResult | null, source: 'paper' | 'screen') => void;
 };
 
+const staleLift = (s: Session) => (s.lift && s.source === 'screen' ? { lift: null } : {});
+
 export const useSession = create<Session>((set, get) => ({
   lessonId: null,
   strokes: [],
@@ -36,9 +38,10 @@ export const useSession = create<Session>((set, get) => ({
   start: (lessonId, stars = 0) => {
     if (get().lessonId !== lessonId) set({ lessonId, strokes: [], styles: [], photoUri: null, failedSnaps: 0, lift: null, starsAtStart: stars });
   },
-  addStroke: (s, style = DEFAULT_STYLE) => set({ strokes: [...get().strokes, s], styles: [...get().styles, style] }),
-  undo: () => set({ strokes: get().strokes.slice(0, -1), styles: get().styles.slice(0, -1) }),
-  clear: () => set({ strokes: [], styles: [] }),
+  // Changing on-screen ink makes an earlier lift of that ink stale: the alive screen lifts again.
+  addStroke: (s, style = DEFAULT_STYLE) => set({ strokes: [...get().strokes, s], styles: [...get().styles, style], ...staleLift(get()) }),
+  undo: () => set({ strokes: get().strokes.slice(0, -1), styles: get().styles.slice(0, -1), ...staleLift(get()) }),
+  clear: () => set({ strokes: [], styles: [], ...staleLift(get()) }),
   setPhoto: (photoUri) => set({ photoUri }),
   snapFailed: () => {
     const n = get().failedSnaps + 1;

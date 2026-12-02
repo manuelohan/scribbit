@@ -54,7 +54,11 @@ export function useFigureEdits() {
     fill: (region: number, color: string) => setActions((a) => [...a, { kind: 'fill', region, color }]),
     addStroke: (stroke: ToolStroke) => setActions((a) => [...a, { kind: 'stroke', stroke }]),
     addSticker: (placement: StickerPlacement) => setActions((a) => [...a, { kind: 'sticker', placement }]),
-    resizeSticker: (key: string, size: number) => setActions((a) => [...a, { kind: 'resize', key, size }]),
+    resizeSticker: (key: string, size: number) => {
+      const cur = state.stickers.find((st) => st.key === key);
+      if (cur && Math.abs(cur.size - size) < 0.5) return; // same size: no empty undo step
+      setActions((a) => [...a, { kind: 'resize', key, size }]);
+    },
     undo: () => setActions((a) => a.slice(0, -1)),
   };
 }

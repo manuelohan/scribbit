@@ -371,6 +371,7 @@ export default function LessonScreen() {
         <FinishCard
           onGo={() => {
             setFinishOpen(false);
+            setFinishDismissed(true);
             next();
           }}
           onMore={() => {

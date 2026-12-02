@@ -380,7 +380,7 @@ export default function AliveScreen() {
           {/* Full width: the shrink-to-fit title measured inside a zero-width wrapper during the zoom-in
               and came out a few pixels tall on a real iPhone. */}
           <Animated.View entering={reduce ? undefined : ZoomIn.springify().damping(12)} style={{ alignSelf: 'stretch' }}>
-            <Txt variant="title" align="center" numberOfLines={1} fit style={!L.isTablet ? { fontSize: 30, lineHeight: 34 } : undefined}>{t('alive.title')}</Txt>
+            <Txt variant="title" align="center" numberOfLines={1} fit style={!L.isTablet ? { fontSize: 30 } : undefined}>{t('alive.title')}</Txt>
           </Animated.View>
           <Txt variant="bodyBold" color="cocoaSoft" numberOfLines={1} fit style={{ marginTop: 4, fontSize: L.isTablet ? L.s(17) : 15 }}>
             {t('alive.subtitle', { title: t(lesson.titleKey) })}

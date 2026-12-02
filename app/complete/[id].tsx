@@ -123,7 +123,7 @@ export default function Complete() {
           align="center"
           numberOfLines={1}
           fit
-          style={{ fontSize: 66 * k, lineHeight: 74 * k, width: L.width - L.gutter * 2, textShadowColor: '#E5902F', textShadowOffset: { width: 0, height: 5 * k }, textShadowRadius: 0 }}
+          style={{ fontSize: 66 * k, width: L.width - L.gutter * 2, textShadowColor: '#E5902F', textShadowOffset: { width: 0, height: 5 * k }, textShadowRadius: 0 }}
         >
           {t('complete.title')}
         </Txt>

@@ -104,6 +104,7 @@ export function AliveStage(p: Props) {
   // Pinch (sticker tool): the sticker under the fingers, or the newest one, grows or shrinks live.
   const [pinched, setPinched] = useState<{ key: string; size: number } | null>(null);
   const pinchFrom = useRef<{ key: string; size: number } | null>(null);
+  const pinchSize = useRef(0);
   const side = Math.max(p.rig.box.width, p.rig.box.height);
   const pinch = Gesture.Pinch()
     .enabled(p.mode === 'colour' && p.tool === 'sticker' && p.stickers.length > 0)
@@ -113,20 +114,22 @@ export function AliveStage(p: Props) {
       const near = [...p.stickers].reverse().find((st) => Math.hypot(st.x - fx, st.y - fy) < st.size * 0.75);
       const st = near ?? p.stickers[p.stickers.length - 1]!;
       pinchFrom.current = { key: st.key, size: st.size };
+      pinchSize.current = st.size;
       setPinched({ key: st.key, size: st.size });
     })
     .onUpdate((e) => {
       const from = pinchFrom.current;
       if (!from) return;
-      setPinched({ key: from.key, size: Math.min(side * STICKER_MAX, Math.max(side * STICKER_MIN, from.size * e.scale)) });
+      const size = Math.min(side * STICKER_MAX, Math.max(side * STICKER_MIN, from.size * e.scale));
+      pinchSize.current = size;
+      setPinched({ key: from.key, size });
     })
     .onFinalize(() => {
       const from = pinchFrom.current;
+      const size = pinchSize.current;
       pinchFrom.current = null;
-      setPinched((cur) => {
-        if (from && cur && Math.abs(cur.size - from.size) > 1) p.onStickerResize(cur.key, cur.size);
-        return null;
-      });
+      setPinched(null);
+      if (from && Math.abs(size - from.size) > 1) p.onStickerResize(from.key, size);
     });
   const stickers = pinched ? p.stickers.map((st) => (st.key === pinched.key ? { ...st, size: pinched.size } : st)) : p.stickers;
 

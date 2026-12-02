@@ -99,7 +99,7 @@ export function ToolStrokeView({ s }: { s: ToolStroke }) {
   }
   return (
     <Path path={path} style="stroke" strokeWidth={s.width} strokeCap="round" strokeJoin="round" color={s.color} opacity={0.88}>
-      <DiscretePathEffect length={6} deviation={1.6} />
+      <DiscretePathEffect length={s.width * 0.27} deviation={s.width * 0.073} />
     </Path>
   );
 }
