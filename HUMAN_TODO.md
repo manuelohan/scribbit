@@ -1,13 +1,13 @@
 # Human to-do before submission
 
 ## Before "Submit for Review" (status 2 December 2026)
-Done by Claude through the App Store Connect API: app record 6840186776, the 7 in-app purchases (Ready to Submit), texts in en-US, en-GB, en-AU, en-CA, de-DE and ja, categories Education and Entertainment, age rating (every item None, Made for Kids 6 to 8), content rights, copyright, free in every country, review notes and contact, version 1.0.0 with TestFlight build 4 attached, screenshots (iPhone 6.9" and iPad 13", German iPad set has 6 of 7).
+Done by Claude through the App Store Connect API: app record 6840186776, the 7 in-app purchases (Ready to Submit), texts in en-US, en-GB, en-AU, en-CA, de-DE and ja, categories Education and Entertainment, age rating (every item None, Made for Kids 6 to 8), content rights, copyright, free in every country, review notes and contact, version 1.0.0 with TestFlight build 5 attached (includes the independent-review fixes), screenshots (iPhone 6.9" and iPad 13", German iPad set has 6 of 7).
 Still needs Manuel:
 - [ ] **BLOCKING** Upload `~/Claude/Projects/FlyMe/release/flymestudio-host.zip` to the web host (as with Rotafold), create the mailbox scribbit@flyme.click, then check that flyme.click/scribbit/, /support/, /privacy/ and /terms/ return 200 (LESSONS L9).
 - [ ] **BLOCKING** App Store Connect > App Privacy: "No, we do not collect data from this app", then Publish (no API; Claude can do it in the browser after you sign in).
 - [ ] **BLOCKING** Asset Library: upload `store/listing/<locale>/header.png` and `search-results.png` (rule 39; no API; Claude can do it in the browser after you sign in).
 - [ ] **BLOCKING** Add the 7 in-app purchases to the same submission as version 1.0.0 (they appear on the version page under In-App Purchases).
-- [ ] Do the human test `QA/HUMAN-TEST.md` on TestFlight build 4 (sandbox purchase, restore, Ask to Buy), and confirm prices now show.
+- [ ] Do the human test `QA/HUMAN-TEST.md` on TestFlight build 5 (sandbox purchase, restore, Ask to Buy), and confirm prices now show.
 - [ ] Native German and Japanese review of the new strings (finish card, sticker sizes, eraser).
 - [ ] Press "Submit for Review" yourself (GATE 4).
 
