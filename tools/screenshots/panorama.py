@@ -41,7 +41,7 @@ SHOTS = [
     ('05-rewards', '6-complete', {'en': 'Stars and stickers, never any pressure', 'de': 'Sterne und Sticker, ganz ohne Druck', 'ja': 'ほしと シール、せかさない ごほうび'}),
     # No prices and no "free" in any caption or capture (Apple 2.3.7; roqoo was rejected for it).
     ('06-worlds', '1-home', {'en': '60 drawings in 6 worlds', 'de': '60 Bilder in 6 Welten', 'ja': '6つの せかいに 60の絵'}),
-    ('07-grownups', '7-grownups', {'en': 'No ads. No accounts. A grown-ups gate.', 'de': 'Keine Werbung. Kein Konto. Eltern-Bereich.', 'ja': '広告なし。アカウント不要。保護者ゲートつき。'}),
+    ('07-grownups', '7-grownups', {'en': 'No ads. No accounts. A grown-ups gate.', 'de': 'Keine Werbung. Kein Konto. Eltern-Bereich.', 'ja': '広告・アカウントなし。保護者ゲートつき。'}),
 ]
 
 ART = {
@@ -134,8 +134,9 @@ def wrap(draw, text, font, max_w):
     for i in sorted(set(cuts)):
         a, b = text[:i].strip(), text[i:].strip()
         m = max(draw.textlength(a, font=font), draw.textlength(b, font=font))
-        if m <= max_w and (best is None or m < best[0]):
+        if best is None or m < best[0]:
             best = (m, [a, b])
+    # The most balanced split, even if a half is still a little wide (never one unbroken line).
     return best[1] if best else [text]
 
 

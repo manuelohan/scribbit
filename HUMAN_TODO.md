@@ -1,15 +1,27 @@
 # Human to-do before submission
 
+## Before "Submit for Review" (status 2 December 2026)
+Done by Claude through the App Store Connect API: app record 6840186776, the 7 in-app purchases (Ready to Submit), texts in en-US, en-GB, en-AU, en-CA, de-DE and ja, categories Education and Entertainment, age rating (every item None, Made for Kids 6 to 8), content rights, copyright, free in every country, review notes and contact, version 1.0.0 with TestFlight build 4 attached, screenshots (iPhone 6.9" and iPad 13", German iPad set has 6 of 7).
+Still needs Manuel:
+- [ ] **BLOCKING** Upload `~/Claude/Projects/FlyMe/release/flymestudio-host.zip` to the web host (as with Rotafold), create the mailbox scribbit@flyme.click, then check that flyme.click/scribbit/, /support/, /privacy/ and /terms/ return 200 (LESSONS L9).
+- [ ] **BLOCKING** App Store Connect > App Privacy: "No, we do not collect data from this app", then Publish (no API; Claude can do it in the browser after you sign in).
+- [ ] **BLOCKING** Asset Library: upload `store/listing/<locale>/header.png` and `search-results.png` (rule 39; no API; Claude can do it in the browser after you sign in).
+- [ ] **BLOCKING** Add the 7 in-app purchases to the same submission as version 1.0.0 (they appear on the version page under In-App Purchases).
+- [ ] Do the human test `QA/HUMAN-TEST.md` on TestFlight build 4 (sandbox purchase, restore, Ask to Buy), and confirm prices now show.
+- [ ] Native German and Japanese review of the new strings (finish card, sticker sizes, eraser).
+- [ ] Press "Submit for Review" yourself (GATE 4).
+
+
 Everything here needs a person (accounts, signing, devices, native speakers). Items marked **BLOCKING** fail the definition of done until resolved.
 
 ## Apple
 - [x] (done 2026-11-28 by Claude: app ID 6840186776, bundle ID registered, build 1 on TestFlight, internal group "Internal") Create the App Store Connect app record for `click.flyme.scribbit` (name "Scribbit: Drawing for Kids", primary language English (U.S.), SKU `scribbit-ios`). Put its Apple ID into `eas.json` → `submit.production.ios.ascAppId`.
 - [x] (done 2026-12-02 by Claude via the App Store Connect API: all 7 READY_TO_SUBMIT, Family Sharing on, GBP base £2.49 / £9.99, 175 territories, en-US/en-GB/de-DE/ja names, paywall review screenshot; they go to review with the first app version) Create the 7 non-consumable IAPs from `STORE_CHECKLIST.md` (6 theme packs + Everything), Family Sharing on, prices as listed, with review screenshot and localised display names (en-US, en-GB, de-DE, ja-JP).
 - [ ] **BLOCKING** Confirm the Paid Apps agreement is active and tax and banking are complete for FlyMe Studio (England).
-- [ ] **BLOCKING** In App Information choose Kids Category, age band **6–8**; age rating questionnaire → 4+; primary category Education, secondary Entertainment.
+- [x] (done 2026-12-02 via API) In App Information choose Kids Category, age band **6–8**; age rating questionnaire → 4+; primary category Education, secondary Entertainment.
 - [ ] **BLOCKING** Privacy Nutrition Label: "Data Not Collected". Privacy policy URL (the bundled policy text is in `store/PRIVACY.md`; host it at flyme.click/scribbit/privacy).
 - [ ] **BLOCKING** Signing and `eas build` credentials: run `eas login` as `manuelohan`, `eas init` (sets `EAS_PROJECT_ID`), then `eas build --profile preview --platform ios` and let EAS manage the distribution certificate and provisioning profile.
-- [ ] Upload the product-page Header and Search Results assets in App Store Connect before the first submission (rule 39).
+- [ ] Upload the product-page Header and Search Results assets in App Store Connect before the first submission (rule 39). (Listed again at the top.)
 - [ ] Confirm the Tiny Tints app id **6817941941** is the live store id.
 - [ ] Final name and trademark search for "Scribbit" (UKIPO, EUIPO, USPTO, JPO, App Store and Play search).
 
