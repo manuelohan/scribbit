@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, {
@@ -31,30 +31,45 @@ export default function Sketchbook() {
   const entries = useApp((s) => s.sketchbook);
   const name = useApp((s) => s.childName);
   const [page, setPage] = useState(() => Math.max(0, entries.findIndex((e) => e.id === fresh)));
+  // 0 = page flat, 1 = page edge-on. A flat (2D) turn: the old page narrows to its edge, the new one
+  // opens out. A 3D rotateY with perspective left half the screen unpainted on iPhone near 90 degrees.
   const flip = useSharedValue(0);
+  const side = useSharedValue(1);
   const fade = useSharedValue(1);
+  // One turn at a time: a second tap mid-turn used to interrupt the animation and skip pages.
+  const turning = useRef(false);
+  const done = () => {
+    turning.current = false;
+  };
 
   const turn = (dir: 1 | -1) => {
     const next = page + dir;
-    if (next < 0 || next >= entries.length) return;
+    if (turning.current || next < 0 || next >= entries.length) return;
+    turning.current = true;
     sfx('page', 0.7);
     if (reduce) {
       fade.value = withSequence(
         withTiming(0, { duration: 110 }, () => runOnJS(setPage)(next)),
-        withTiming(1, { duration: 110 }),
+        withTiming(1, { duration: 110 }, () => runOnJS(done)()),
       );
       return;
     }
-    flip.value = withTiming(dir * -90, { duration: durations.pageTurn / 2, easing: Easing.in(Easing.cubic) }, () => {
+    side.value = dir;
+    flip.value = withTiming(1, { duration: durations.pageTurn / 2, easing: Easing.in(Easing.cubic) }, () => {
       runOnJS(setPage)(next);
-      flip.value = dir * 90;
-      flip.value = withTiming(0, { duration: durations.pageTurn / 2, easing: Easing.out(Easing.cubic) });
+      side.value = -dir;
+      flip.value = withTiming(0, { duration: durations.pageTurn / 2, easing: Easing.out(Easing.cubic) }, () => runOnJS(done)());
     });
   };
 
   const pageStyle = useAnimatedStyle(() => ({
-    opacity: fade.value,
-    transform: [{ perspective: 1200 }, { rotateY: `${flip.value}deg` }, { rotate: '-2deg' }],
+    opacity: fade.value * (1 - flip.value * 0.25),
+    transform: [
+      { translateX: -side.value * flip.value * 24 },
+      { scaleX: 1 - flip.value * 0.97 },
+      { skewY: `${side.value * flip.value * 6}deg` },
+      { rotate: '-2deg' },
+    ],
   }));
 
   const entry = entries[page];
