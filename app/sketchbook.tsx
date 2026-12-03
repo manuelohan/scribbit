@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, {
   Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming,
 } from 'react-native-reanimated';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sfx } from '@/audio/sfx';
@@ -62,6 +63,16 @@ export default function Sketchbook() {
     });
   };
 
+  // Swiping the page turns it, as children expect (right to left = next page).
+  const swipe = Gesture.Pan()
+    .runOnJS(true)
+    .activeOffsetX([-24, 24])
+    .failOffsetY([-30, 30])
+    .onEnd((e) => {
+      if (e.translationX < -60 || e.velocityX < -500) turn(1);
+      else if (e.translationX > 60 || e.velocityX > 500) turn(-1);
+    });
+
   const pageStyle = useAnimatedStyle(() => ({
     opacity: fade.value * (1 - flip.value * 0.25),
     transform: [
@@ -99,6 +110,7 @@ export default function Sketchbook() {
           <Button label={t('home.letsDraw')} onPress={() => router.dismissTo('/')} />
         </View>
       ) : (
+        <GestureDetector gesture={swipe}>
         <View style={[styles.book, { paddingBottom: bottom, gap: 16 }]}>
           <RoundButton label={t('sketchbook.prev')} size={navW} onPress={() => turn(-1)} disabled={page === 0} testID="page-prev">
             <Icon name="back" size={26} />
@@ -118,6 +130,7 @@ export default function Sketchbook() {
             <Icon name="next" size={26} />
           </RoundButton>
         </View>
+        </GestureDetector>
       )}
 
       {entry && L.isTablet && (

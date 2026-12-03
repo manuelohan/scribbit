@@ -55,6 +55,10 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: colors.cream },
             animation: 'fade',
             animationDuration: 260,
+            // No iOS edge swipe back: every screen has its own back or close button, and a child's
+            // horizontal swipe (sketchbook pages, drawing near the left edge) half-started a back
+            // transition that, with the fade animation, could leave half the screen blank.
+            gestureEnabled: false,
           }}
         >
           <Stack.Screen name="gate" options={{ presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } }} />

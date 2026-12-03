@@ -27,3 +27,4 @@ One row per bug, numbered in order (BUG-001, BUG-002 ...). Both the human test (
 | B16 | 2026-12-03 | Minor | Independent review | on-screen ink at the right edge | Fill near the right edge | Fill reaches the line | A hidden wall could wrap a row | code review | fixed |
 | B17 | 2026-12-03 | Minor | Independent review | all | Print or share a large sketchbook | Works | Saved pictures up to ~2600 px (memory) | code review | fixed: capped at 1536 px |
 | B18 | 2026-12-03 | Major | Manuel (TestFlight 5) | iPhone 13 Pro Max | Sketchbook: turn pages | Page turns, screen intact | Right half of the screen blank until several more turns | screenshot | fixed: 2D page turn, one turn at a time |
+| B19 | 2026-12-04 | Major | Manuel (TestFlight 6) | iPhone 13 Pro Max | Sketchbook: swipe sideways to turn pages | Page turns | Half the screen blank (a half-started iOS swipe back) | chat | fixed: swipe back off, swipe turns pages |
