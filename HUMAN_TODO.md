@@ -5,9 +5,9 @@ Done by Claude through the App Store Connect API: app record 6840186776, the 7 i
 Still needs Manuel:
 - [x] (done 2026-12-03 by Manuel; Claude checked: all four pages return 200, App Store link id6840186776, Data Not Collected) Upload the FlyMe site package so flyme.click/scribbit/, /support/, /privacy/ and /terms/ return 200 (LESSONS L9).
 - [x] (done 2026-12-04 by the Chrome agent) Create the mailbox scribbit@flyme.click (Cloudflare Email Routing). Send one test email to check it arrives.
-- [ ] **BLOCKING** App Store Connect > App Privacy: the answer "Data Not Collected" is saved (Chrome agent, 2026-12-04); press **Publish** on that page.
-- [ ] **BLOCKING** Asset Library: upload the header and search-results images from `~/Desktop/Scribbit-listing/` (rule 39; the browser agent cannot open local files).
-- [ ] **BLOCKING** Add the 7 in-app purchases to the same submission as version 1.0.0 (they appear on the version page under In-App Purchases).
+- [ ] **BLOCKING** Run `DOCS/CHROME-AGENT-PROMPT-final-check.md`: publishes App Privacy, adds the 7 in-app purchases to version 1.0.0 and checks the version page.
+- [x] (done 2026-12-04 by Claude through the App Asset Library API, `tools/store/asc_assets.py`) Header and search-results images placed on version 1.0.0 for all six languages (rule 39).
+- [ ] (in the final-check prompt) The 7 in-app purchases on version 1.0.0.
 - [ ] Do the human test `QA/HUMAN-TEST.md` on TestFlight build 7 (sandbox purchase, restore, Ask to Buy), and confirm prices now show.
 - [ ] Native German and Japanese review of the new strings (finish card, sticker sizes, eraser).
 - [ ] Press "Submit for Review" yourself (GATE 4).
