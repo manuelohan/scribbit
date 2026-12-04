@@ -1,6 +1,7 @@
 # Human to-do before submission
 
-## Before "Submit for Review" (status 2 December 2026)
+## Before "Submit for Review" (status 4 December 2026)
+App Preview videos (iPhone and iPad, English) placed on en-US, en-GB, en-AU and en-CA through the API (`tools/store/asc_preview.py`).
 Done by Claude through the App Store Connect API: app record 6840186776, the 7 in-app purchases (Ready to Submit), texts in en-US, en-GB, en-AU, en-CA, de-DE and ja, categories Education and Entertainment, age rating (every item None, Made for Kids 6 to 8), content rights, copyright, free in every country, review notes and contact, version 1.0.0 with TestFlight build 7 attached (review fixes, sketchbook swipe fix), screenshots (iPhone 6.9" and iPad 13", German iPad set has 6 of 7).
 Still needs Manuel:
 - [x] (done 2026-12-03 by Manuel; Claude checked: all four pages return 200, App Store link id6840186776, Data Not Collected) Upload the FlyMe site package so flyme.click/scribbit/, /support/, /privacy/ and /terms/ return 200 (LESSONS L9).
