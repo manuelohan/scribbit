@@ -34,14 +34,15 @@ DOT = (233, 220, 192)
 
 # Order: the three differentiators first (Apple 4.3: visible in screenshots 1 to 3).
 SHOTS = [
-    ('01-lesson', '2-lesson', {'en': 'Watch each step draw itself', 'de': 'Jeder Schritt malt sich vor', 'ja': '線が 1本ずつ 描かれていくよ'}),
-    ('02-paper', '3-paper', {'en': 'Then draw it on real paper', 'de': 'Dann auf echtem Papier malen', 'ja': 'ほんものの 紙に 描こう'}),
-    ('03-alive', '4-alive', {'en': 'Snap it, and your drawing comes alive!', 'de': 'Foto machen, und dein Bild lebt!', 'ja': '写真をとると 絵が 動き出す！'}),
-    ('04-colour-dance', '5-dance', {'en': 'Color it in and make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'}),
-    ('05-rewards', '6-complete', {'en': 'Stars and stickers, never any pressure', 'de': 'Sterne und Sticker, ganz ohne Druck', 'ja': 'ほしと シール、せかさない ごほうび'}),
-    # No prices and no "free" in any caption or capture (Apple 2.3.7; roqoo was rejected for it).
-    ('06-worlds', '1-home', {'en': '60 drawings in 6 worlds', 'de': '60 Bilder in 6 Welten', 'ja': '6つの せかいに 60の絵'}),
-    ('07-grownups', '7-grownups', {'en': 'No ads. No accounts. A grown-ups gate.', 'de': 'Keine Werbung. Kein Konto. Eltern-Bereich.', 'ja': '広告・アカウントなし。保護者ゲートつき。'}),
+    # Short captions, the key words (between asterisks) in coral; no prices or "free" anywhere
+    # (Apple 2.3.7; roqoo was rejected for it). The old ones were unreadable at search-result size.
+    ('01-lesson', '2-lesson', {'en': 'Watch it *draw itself*', 'de': 'Jeder Schritt *malt sich vor*', 'ja': '線が *1本ずつ* 描かれるよ'}),
+    ('02-paper', '3-paper', {'en': 'Draw on *real paper*', 'de': 'Auf *echtem Papier* malen', 'ja': '*ほんものの紙* に描こう'}),
+    ('03-alive', '4-alive', {'en': 'Your drawing *comes alive!*', 'de': 'Dein Bild *wird lebendig!*', 'ja': '絵が *動き出す！*'}),
+    ('04-colour-dance', '5-dance', {'en': 'Color it, *make it dance*', 'de': 'Ausmalen und *tanzen lassen*', 'ja': '色をぬって *おどらせよう*'}),
+    ('05-rewards', '6-complete', {'en': 'Stars and stickers, *no pressure*', 'de': 'Sterne und Sticker, *ohne Druck*', 'ja': 'ほしと シール、*せかさない*'}),
+    ('06-worlds', '1-home', {'en': '*60 drawings*, 6 worlds', 'de': '*60 Bilder*, 6 Welten', 'ja': '*60の絵*、6つの せかい'}),
+    ('07-grownups', '7-grownups', {'en': '*No ads.* No accounts.', 'de': '*Keine Werbung.* Kein Konto.', 'ja': '*広告なし*。アカウント不要。'}),
 ]
 
 ART = {
@@ -129,33 +130,60 @@ def decorate(strip, W, H):
 def wrap(draw, text, font, max_w):
     if draw.textlength(text, font=font) <= max_w:
         return [text]
-    cuts = [i for i, ch in enumerate(text) if ch == ' '] + [i + 1 for i, ch in enumerate(text) if ch in '。、！' and i + 1 < len(text)]
-    best = None
-    for i in sorted(set(cuts)):
-        a, b = text[:i].strip(), text[i:].strip()
-        m = max(draw.textlength(a, font=font), draw.textlength(b, font=font))
-        if best is None or m < best[0]:
-            best = (m, [a, b])
-    # The most balanced split, even if a half is still a little wide (never one unbroken line).
+    punct = [i + 1 for i, ch in enumerate(text) if ch in ',.。、！!' and i + 1 < len(text)]
+    spaces = [i for i, ch in enumerate(text) if ch == ' ']
+
+    def best_of(cuts, must_fit):
+        best = None
+        for i in sorted(set(cuts)):
+            a, b = text[:i].strip(), text[i:].strip()
+            if not a or not b:
+                continue
+            m = max(draw.textlength(a, font=font), draw.textlength(b, font=font))
+            if (not must_fit or m <= max_w) and (best is None or m < best[0]):
+                best = (m, [a, b])
+        return best
+
+    # Break after a comma or full stop when both halves fit, else at the most balanced point.
+    best = best_of(punct, True) or best_of(spaces + punct, True) or best_of(spaces + punct, False)
     return best[1] if best else [text]
 
 
+# Coral for the key words (darker than the UI coral, for contrast on honey).
+CORAL_TXT = (224, 86, 52)
+
+
 def caption(canvas, text, lang, top, height):
+    """Big caption, at most two lines, with the words between asterisks in coral."""
     d = ImageDraw.Draw(canvas)
     W = canvas.width
-    size = round(W * (0.068 if W < 1500 else 0.056))
+    size = round(W * (0.105 if W < 1500 else 0.078))
     path = FONT['ja' if lang == 'ja' else 'latin']
+    plain = text.replace('*', '')
     while True:
         font = ImageFont.truetype(path, size)
-        lines = wrap(d, text, font, W * 0.86)
-        lh = round(size * 1.16)
-        if (len(lines) <= 2 and lh * len(lines) <= height) or size < 36:
+        lines = wrap(d, plain, font, W * 0.9)
+        lh = round(size * 1.12)
+        if (len(lines) <= 2 and lh * len(lines) <= height) or size < 40:
             break
         size -= 4
+    hl, pos, on = set(), 0, False
+    for ch in text:
+        if ch == '*':
+            on = not on
+            continue
+        if on:
+            hl.add(pos)
+        pos += 1
     y = top + (height - lh * len(lines)) // 2
+    idx = 0
     for line in lines:
-        tw = d.textlength(line, font=font)
-        d.text(((W - tw) / 2, y), line, font=font, fill=COCOA)
+        start = plain.index(line, idx)
+        idx = start + len(line)
+        x = (W - d.textlength(line, font=font)) / 2
+        for k, ch in enumerate(line):
+            d.text((x, y), ch, font=font, fill=CORAL_TXT if (start + k) in hl else COCOA)
+            x += d.textlength(ch, font=font)
         y += lh
 
 
@@ -169,7 +197,7 @@ def rounded(im, r):
 
 def device(canvas, shot, top, bottom, max_w):
     avail = bottom - top
-    s = min(max_w / shot.width, avail / shot.height)
+    s = max_w / shot.width
     sw, sh = round(shot.width * s), round(shot.height * s)
     r = round(sw * 0.07)
     bezel = max(10, round(sw * 0.024))
@@ -177,7 +205,7 @@ def device(canvas, shot, top, bottom, max_w):
     ImageDraw.Draw(frame).rounded_rectangle([0, 0, frame.width - 1, frame.height - 1], r + bezel, fill=COCOA + (255,))
     frame.alpha_composite(rounded(shot.resize((sw, sh), Image.LANCZOS).convert('RGBA'), r), (bezel, bezel))
     x = (canvas.width - frame.width) // 2
-    y = top + (avail - frame.height) // 2
+    y = top
     sh_layer = Image.new('RGBA', canvas.size)
     ImageDraw.Draw(sh_layer).rounded_rectangle([x, y + round(sh * 0.012), x + frame.width, y + frame.height + round(sh * 0.012)], r + bezel, fill=(176, 116, 18, 90))
     canvas.alpha_composite(sh_layer.filter(ImageFilter.GaussianBlur(round(canvas.width * 0.02))))
@@ -203,11 +231,11 @@ def paper_scene(canvas, lesson_shot, top, bottom):
     sc.paste(rounded(screen.convert('RGBA'), round((x1 - x0) * 0.04)), (x0, y0), rounded(screen.convert('RGBA'), round((x1 - x0) * 0.04)))
     W = canvas.width
     avail = bottom - top
-    s = min(W * 0.9 / sc.width, avail / sc.height)
+    s = W * 0.98 / sc.width
     sw, shh = round(sc.width * s), round(sc.height * s)
     card = rounded(sc.resize((sw, shh), Image.LANCZOS).convert('RGBA'), round(sw * 0.06))
     x = (W - sw) // 2
-    y = top + (avail - shh) // 2
+    y = top + round(W * 0.04)
     sh_layer = Image.new('RGBA', canvas.size)
     ImageDraw.Draw(sh_layer).rounded_rectangle([x, y + 20, x + sw, y + shh + 20], round(sw * 0.06), fill=(176, 116, 18, 90))
     canvas.alpha_composite(sh_layer.filter(ImageFilter.GaussianBlur(round(W * 0.02))))
@@ -226,8 +254,8 @@ def main():
             strip = background(W, H, len(SHOTS))
             dest = os.path.join(OUT, loc, target)
             os.makedirs(dest, exist_ok=True)
-            dev_top, dev_bottom = round(H * 0.19), round(H * 0.97)
-            max_w = W * (0.74 if target != 'ipad13' else 0.80)
+            dev_top, dev_bottom = round(H * 0.215), round(H * 0.97)
+            max_w = W * (0.90 if target != 'ipad13' else 0.84)
             # Devices first, then the 3D friends on top of the seams, then the captions.
             for i, (name, raw, caps) in enumerate(SHOTS):
                 panel = strip.crop((i * W, 0, (i + 1) * W, H))
@@ -240,7 +268,7 @@ def main():
             decorate(strip, W, H)
             for i, (name, raw, caps) in enumerate(SHOTS):
                 panel = strip.crop((i * W, 0, (i + 1) * W, H))
-                caption(panel, caps[lang], lang, round(H * 0.045), round(H * 0.13))
+                caption(panel, caps[lang], lang, round(H * 0.03), round(H * 0.16))
                 panel.convert('RGB').save(os.path.join(dest, f'{name}.png'), optimize=True)
                 count += 1
             strip_preview = Image.new('RGB', (W * len(SHOTS) // 4, H // 4))

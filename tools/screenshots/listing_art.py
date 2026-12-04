@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NM = os.path.join(ROOT, 'node_modules/@expo-google-fonts')
 FONT = {'latin': os.path.join(ROOT, 'assets/fonts/Fredoka_600SemiBold.ttf'), 'ja': f'{NM}/noto-sans-jp/700Bold/NotoSansJP_700Bold.ttf'}
+CORAL_DEEP = (224, 86, 52)
 HONEY, SUN, CREAM, COCOA, CORAL, ORANGE = (255, 201, 77), (255, 229, 138), (255, 248, 230), (59, 42, 26), (255, 122, 89), (229, 144, 47)
 
 TAGLINE = {
@@ -16,6 +17,13 @@ TAGLINE = {
     'en-GB': 'Draw on paper. Watch it come alive.',
     'de-DE': 'Auf Papier malen. Und es wird lebendig.',
     'ja-JP': '紙に描いて、絵が動き出す。',
+}
+# The tagline on two big lines, the second in coral: one long thin line was unreadable on a phone.
+TAG2 = {
+    'en-US': ('Draw on paper.', 'Watch it come alive!'),
+    'en-GB': ('Draw on paper.', 'Watch it come alive!'),
+    'de-DE': ('Auf Papier malen.', 'Und es wird lebendig!'),
+    'ja-JP': ('紙に描いて、', '絵が動き出す！'),
 }
 WORLDS = ['animals', 'dinosaurs', 'vehicles', 'monsters', 'space', 'ocean']
 
@@ -97,6 +105,22 @@ def worlds_row(canvas, xs, y, h):
             shadowed(canvas, im, xs[i] - im.width / 2, y)
 
 
+def tagline2(canvas, loc, size, cx, top, max_w):
+    d = ImageDraw.Draw(canvas)
+    path = FONT['ja' if loc.startswith('ja') else 'latin']
+    a, b = TAG2[loc]
+    while True:
+        f = ImageFont.truetype(path, size)
+        if max(d.textlength(a, font=f), d.textlength(b, font=f)) <= max_w or size < 30:
+            break
+        size -= 4
+    sw = max(3, round(size * 0.07))
+    for i, (line, fill) in enumerate(((a, COCOA), (b, CORAL_DEEP))):
+        w = d.textlength(line, font=f)
+        d.text((cx - w / 2, top + i * size * 1.18), line, font=f, fill=fill, stroke_width=sw, stroke_fill=(255, 255, 255))
+    return size
+
+
 def header(loc):
     # 21:9, 3840 x 1646; safe area 1646 x 661 at (1097, 493).
     W, H = 3840, 1646
@@ -109,12 +133,11 @@ def header(loc):
         im = fit_h(img(f'assets/content/art/themes/{w}.png'), 300)
         shadowed(c, im, x - im.width / 2, 1150)
     # Inside the safe area: emblem left, wordmark and tagline right.
-    em = fit_h(emblem(), sh * 1.02)
-    shadowed(c, em, sx + 10, sy - 8)
-    lang = 'ja' if loc.startswith('ja') else 'latin'
-    tx = sx + em.width + 40 + (sw - em.width - 40) / 2
-    text(c, 'Scribbit', FONT['latin'], 230, tx, sy + 120, max_w=sw - em.width - 80)
-    text(c, TAGLINE[loc], FONT[lang], 74, tx, sy + 400, fill=COCOA, shadow=None, max_w=sw - em.width - 60)
+    em = fit_h(emblem(), sh * 0.86)
+    shadowed(c, em, sx, sy + sh * 0.07)
+    tx = sx + em.width + 30 + (sw - em.width - 30) / 2
+    text(c, 'Scribbit', FONT['latin'], 250, tx, sy + 40, max_w=sw - em.width - 50)
+    tagline2(c, loc, 124, tx, sy + 340, sw - em.width - 40)
     return c.convert('RGB')
 
 
@@ -128,12 +151,11 @@ def search_results(loc):
     for x, y, w in [(420, 1700, 'dinosaurs'), (3420, 1700, 'vehicles'), (1200, 2150, 'monsters'), (2640, 2150, 'space')]:
         im = fit_h(img(f'assets/content/art/themes/{w}.png'), 380)
         shadowed(c, im, x - im.width / 2, y - im.height / 2)
-    em = fit_h(emblem(), sh * 0.98)
-    shadowed(c, em, sx + 30, sy + 4)
-    lang = 'ja' if loc.startswith('ja') else 'latin'
-    tx = sx + em.width + 60 + (sw - em.width - 60) / 2
-    text(c, 'Scribbit', FONT['latin'], 300, tx, sy + 200, max_w=sw - em.width - 100)
-    text(c, TAGLINE[loc], FONT[lang], 96, tx, sy + 590, fill=COCOA, shadow=None, max_w=sw - em.width - 80)
+    em = fit_h(emblem(), sh * 0.9)
+    shadowed(c, em, sx + 10, sy + sh * 0.05)
+    tx = sx + em.width + 40 + (sw - em.width - 40) / 2
+    text(c, 'Scribbit', FONT['latin'], 330, tx, sy + 90, max_w=sw - em.width - 60)
+    tagline2(c, loc, 170, tx, sy + 520, sw - em.width - 50)
     return c.convert('RGB')
 
 
