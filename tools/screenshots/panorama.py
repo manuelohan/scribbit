@@ -212,23 +212,44 @@ def device(canvas, shot, top, bottom, max_w):
     canvas.alpha_composite(frame, (x, y))
 
 
-def paper_scene(canvas, lesson_shot, top, bottom):
-    """3D clay scene of a child drawing on paper, the real lesson screen on the tablet."""
-    sc = Image.open(os.path.join(ROOT, 'assets/brand/screenshot-paper-v2.png')).convert('RGB')
+# The tablet's screen in screenshot-paper-v2.png: corners fitted to its four edges (tl, tr, br, bl).
+TABLET_QUAD = [(104.9, 230.0), (542.1, 173.0), (585.9, 512.5), (158.4, 592.2)]
+
+
+def _perspective_coeffs(dst, src):
+    """PIL PERSPECTIVE coefficients mapping output (dst) points back to input (src) points."""
     import numpy as np
+    rows, rhs = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        rows.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); rhs.append(u)
+        rows.append([0, 0, 0, x, y, 1, -v * x, -v * y]); rhs.append(v)
+    return np.linalg.solve(np.array(rows, float), np.array(rhs, float)).tolist()
+
+
+def paper_scene(canvas, lesson_shot, top, bottom):
+    """3D clay scene of a child drawing on paper, the real lesson screen warped onto the tablet so it
+    follows the tablet's tilt and rounded corners (it used to be pasted as a flat rectangle)."""
+    import numpy as np
+    sc = Image.open(os.path.join(ROOT, 'assets/brand/screenshot-paper-v2.png')).convert('RGB')
     a = np.asarray(sc).astype(int)
-    mask = (a[..., 0] > 245) & (a[..., 1] > 245) & (a[..., 2] > 245)
-    h = a.shape[0]
-    rows = np.where(mask[: h // 2].sum(1) > a.shape[1] * 0.25)[0]
-    band = mask[rows.min(): rows.max()]
-    cols = np.where(band.sum(0) > (rows.max() - rows.min()) * 0.6)[0]
-    x0, y0, x1, y1 = cols.min() + 6, rows.min() + 6, cols.max() - 6, rows.max() - 6
-    # Landscape crop of the lesson (the canvas card and its guide) for the tablet screen.
+    # The screen's own white pixels are the mask, so the rounded corners and bezel stay intact.
+    white = (a[..., 0] > 236) & (a[..., 1] > 236) & (a[..., 2] > 236)
+    poly = Image.new('L', sc.size, 0)
+    ImageDraw.Draw(poly).polygon(TABLET_QUAD, fill=255)
+    poly = poly.filter(ImageFilter.MaxFilter(9))
+    mask = Image.fromarray((white & (np.asarray(poly) > 0)).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    # A landscape crop of the lesson (the canvas card and its guide) at the screen's aspect ratio.
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = TABLET_QUAD
+    qw = (math.hypot(x1 - x0, y1 - y0) + math.hypot(x2 - x3, y2 - y3)) / 2
+    qh = (math.hypot(x3 - x0, y3 - y0) + math.hypot(x2 - x1, y2 - y1)) / 2
     lw, lh = lesson_shot.size
-    crop_h = round(lw * (y1 - y0) / (x1 - x0))
+    crop_h = round(lw * qh / qw)
     ty = round(lh * 0.09)
-    screen = lesson_shot.crop((0, ty, lw, min(lh, ty + crop_h))).resize((x1 - x0, y1 - y0), Image.LANCZOS)
-    sc.paste(rounded(screen.convert('RGBA'), round((x1 - x0) * 0.04)), (x0, y0), rounded(screen.convert('RGBA'), round((x1 - x0) * 0.04)))
+    screen = lesson_shot.crop((0, ty, lw, min(lh, ty + crop_h)))
+    sw0, sh0 = screen.size
+    coeffs = _perspective_coeffs(TABLET_QUAD, [(0, 0), (sw0, 0), (sw0, sh0), (0, sh0)])
+    warped = screen.transform(sc.size, Image.PERSPECTIVE, coeffs, Image.BICUBIC)
+    sc.paste(warped, (0, 0), mask)
     W = canvas.width
     avail = bottom - top
     s = W * 0.98 / sc.width
@@ -261,7 +282,9 @@ def main():
                 panel = strip.crop((i * W, 0, (i + 1) * W, H))
                 shot = Image.open(os.path.join(src, f'{raw}.png')).convert('RGB')
                 if name == '02-paper':
-                    paper_scene(panel, shot, dev_top, dev_bottom)
+                    # The scene's tablet is an iPad: show the iPad capture, which has the whole drawing card.
+                    ipad = os.path.join(RAW, 'ipad13', lang, f'{raw}.png')
+                    paper_scene(panel, Image.open(ipad if os.path.exists(ipad) else os.path.join(src, f'{raw}.png')).convert('RGB'), dev_top, dev_bottom)
                 else:
                     device(panel, shot, dev_top, dev_bottom, max_w)
                 strip.paste(panel, (i * W, 0))
