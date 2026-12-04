@@ -80,7 +80,7 @@ Apple's guide: https://developer.apple.com/help/app-store-connect/manage-app-inf
 ## 5. App Store Connect: final look (read only)
 
 Open Apps > Scribbit > iOS App **1.0.0** and report, without changing anything:
-- the build shown (expected: 1.0.0 (5));
+- the build shown (expected: 1.0.0 (7));
 - whether screenshots show for iPhone 6.9" and iPad 13" in English (U.S.);
 - whether an **In-App Purchases and Subscriptions** section on the version page lets you add the 7 products (do not add them; report what you see);
 - any red warning or missing-field message on the page.

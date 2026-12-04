@@ -4,9 +4,9 @@
 Done by Claude through the App Store Connect API: app record 6840186776, the 7 in-app purchases (Ready to Submit), texts in en-US, en-GB, en-AU, en-CA, de-DE and ja, categories Education and Entertainment, age rating (every item None, Made for Kids 6 to 8), content rights, copyright, free in every country, review notes and contact, version 1.0.0 with TestFlight build 7 attached (review fixes, sketchbook swipe fix), screenshots (iPhone 6.9" and iPad 13", German iPad set has 6 of 7).
 Still needs Manuel:
 - [x] (done 2026-12-03 by Manuel; Claude checked: all four pages return 200, App Store link id6840186776, Data Not Collected) Upload the FlyMe site package so flyme.click/scribbit/, /support/, /privacy/ and /terms/ return 200 (LESSONS L9).
-- [ ] **BLOCKING** Create the mailbox scribbit@flyme.click (Cloudflare Email Routing, `DOCS/CHROME-AGENT-PROMPT-launch-final.md` step 1) and send a test email.
-- [ ] **BLOCKING** App Store Connect > App Privacy: "No, we do not collect data from this app", then Publish (no API; Claude can do it in the browser after you sign in).
-- [ ] **BLOCKING** Asset Library: upload `store/listing/<locale>/header.png` and `search-results.png` (rule 39; no API; Claude can do it in the browser after you sign in).
+- [x] (done 2026-12-04 by the Chrome agent) Create the mailbox scribbit@flyme.click (Cloudflare Email Routing). Send one test email to check it arrives.
+- [ ] **BLOCKING** App Store Connect > App Privacy: the answer "Data Not Collected" is saved (Chrome agent, 2026-12-04); press **Publish** on that page.
+- [ ] **BLOCKING** Asset Library: upload the header and search-results images from `~/Desktop/Scribbit-listing/` (rule 39; the browser agent cannot open local files).
 - [ ] **BLOCKING** Add the 7 in-app purchases to the same submission as version 1.0.0 (they appear on the version page under In-App Purchases).
 - [ ] Do the human test `QA/HUMAN-TEST.md` on TestFlight build 7 (sandbox purchase, restore, Ask to Buy), and confirm prices now show.
 - [ ] Native German and Japanese review of the new strings (finish card, sticker sizes, eraser).
