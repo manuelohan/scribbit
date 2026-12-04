@@ -4,8 +4,13 @@ appId: click.flyme.scribbit
 - runFlow: ../flows/_launch.yaml
 - tapOn:
     id: theme-animals
+# The Sleepy Fox card itself: on iPad the bottom bar's "Let's draw!" is not reachable by its id.
+- extendedWaitUntil:
+    visible:
+      id: lesson-animals-sleepy-fox
+    timeout: 15000
 - tapOn:
-    id: world-draw
+    id: lesson-animals-sleepy-fox
 - extendedWaitUntil:
     visible:
       id: mode-paper

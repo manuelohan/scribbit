@@ -16,12 +16,12 @@ dev = sys.argv[2] if len(sys.argv) > 2 else 'ipad13'
 W, H = {'ipad13': (1200, 1600), 'iphone69': (886, 1920)}[dev]
 loc = {'en': 'en-US', 'de': 'de-DE', 'ja': 'ja-JP'}[lang]
 CAPTIONS = {
-    # The same short captions as the store screenshots.
-    'steps': {'en': 'Watch it draw itself', 'de': 'Jeder Schritt malt sich vor', 'ja': '線が 1本ずつ 描かれるよ'},
-    'paper': {'en': 'Draw on real paper', 'de': 'Auf echtem Papier malen', 'ja': 'ほんものの紙 に描こう'},
-    'alive': {'en': 'Your drawing comes alive!', 'de': 'Dein Bild wird lebendig!', 'ja': '絵が 動き出す！'},
-    'dance': {'en': 'Color it, make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'},
-    'stars': {'en': 'Stars and stickers, no pressure', 'de': 'Sterne und Sticker, ohne Druck', 'ja': 'ほしと シール、せかさない'},
+    # The same short captions as the store screenshots; the words between asterisks are coral.
+    'steps': {'en': 'Watch it *draw itself*', 'de': 'Jeder Schritt *malt sich vor*', 'ja': '線が *1本ずつ* 描かれるよ'},
+    'paper': {'en': 'Draw on *real paper*', 'de': 'Auf *echtem Papier* malen', 'ja': '*ほんものの紙* に描こう'},
+    'alive': {'en': 'Your drawing *comes alive!*', 'de': 'Dein Bild *wird lebendig!*', 'ja': '絵が *動き出す！*'},
+    'dance': {'en': 'Color it, *make it dance*', 'de': 'Ausmalen und *tanzen lassen*', 'ja': '色をぬって *おどらせよう*'},
+    'stars': {'en': 'Stars and stickers, *no pressure*', 'de': 'Sterne und Sticker, *ohne Druck*', 'ja': 'ほしと シール、*せかさない*'},
 }
 font = os.path.join(ROOT, 'node_modules/@expo-google-fonts/noto-sans-jp/700Bold/NotoSansJP_700Bold.ttf') if lang == 'ja' \
     else os.path.join(ROOT, 'assets/fonts/Fredoka_600SemiBold.ttf')
@@ -38,26 +38,53 @@ def esc(t):
     return t.replace('\\', '\\\\').replace(':', '\\:').replace("'", "’").replace('%', '\\%')
 
 
-fs = round(W * 0.066)
-band = round(H * 0.11)
+fs = round(W * (0.088 if W < 1000 else 0.072))
+band = round(H * 0.15)
+COCOA, CORAL_TXT = (59, 42, 26), (224, 86, 52)
 
 
 def band_png(key):
-    """The caption as a cream band with cocoa text (this ffmpeg has no drawtext filter)."""
+    """The caption as a cream band, up to two lines, key words in coral (this ffmpeg has no drawtext)."""
     path = os.path.join(src, f'caption-{key}.png')
-    im = Image.new('RGBA', (W, band), (255, 248, 230, 235))
+    im = Image.new('RGBA', (W, band), (255, 248, 230, 240))
     d = ImageDraw.Draw(im)
+    text = CAPTIONS[key][lang]
+    plain = text.replace('*', '')
+    hl, pos, on = set(), 0, False
+    for ch in text:
+        if ch == '*':
+            on = not on
+            continue
+        if on:
+            hl.add(pos)
+        pos += 1
     size = fs
     while True:
         f = ImageFont.truetype(font, size)
-        if d.textlength(CAPTIONS[key][lang], font=f) <= W * 0.9 or size < 24:
+        if d.textlength(plain, font=f) <= W * 0.9:
+            lines = [plain]
+        else:
+            cuts = [i + 1 for i, ch in enumerate(plain) if ch in ',、。'] or [i for i, ch in enumerate(plain) if ch == ' ']
+            i = min(cuts, key=lambda c: abs(c - len(plain) / 2)) if cuts else len(plain) // 2
+            lines = [plain[:i].strip(), plain[i:].strip()]
+        lh = round(size * 1.15)
+        if (max(d.textlength(l, font=f) for l in lines) <= W * 0.9 and lh * len(lines) <= band * 0.92) or size < 24:
             break
         size -= 2
-    t = CAPTIONS[key][lang]
-    box = d.textbbox((0, 0), t, font=f)
-    d.text(((W - (box[2] - box[0])) / 2 - box[0], (band - (box[3] - box[1])) / 2 - box[1]), t, font=f, fill=(59, 42, 26))
+    y = (band - lh * len(lines)) / 2
+    idx = 0
+    for line in lines:
+        start = plain.index(line, idx)
+        idx = start + len(line)
+        x = (W - d.textlength(line, font=f)) / 2
+        for k, ch in enumerate(line):
+            d.text((x, y), ch, font=f, fill=CORAL_TXT if (start + k) in hl else COCOA)
+            x += d.textlength(ch, font=f)
+        y += lh
     im.save(path)
     return path
+
+
 V = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,format=yuv420p,setsar=1'
 inputs, filters, labels, overlays = [], [], [], []
 total = 0.0
