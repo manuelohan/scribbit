@@ -16,11 +16,12 @@ dev = sys.argv[2] if len(sys.argv) > 2 else 'ipad13'
 W, H = {'ipad13': (1200, 1600), 'iphone69': (886, 1920)}[dev]
 loc = {'en': 'en-US', 'de': 'de-DE', 'ja': 'ja-JP'}[lang]
 CAPTIONS = {
-    'steps': {'en': 'Watch each step draw itself', 'de': 'Jeder Schritt malt sich vor', 'ja': '線が 1本ずつ 描かれていくよ'},
-    'paper': {'en': 'Then draw it on real paper', 'de': 'Dann auf echtem Papier malen', 'ja': 'ほんものの 紙に 描こう'},
-    'alive': {'en': 'Snap it, and it comes alive!', 'de': 'Foto machen, und es lebt!', 'ja': '写真をとると 動き出す！'},
-    'dance': {'en': 'Color it in and make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'},
-    'stars': {'en': 'Stars and stickers, no pressure', 'de': 'Sterne und Sticker, ohne Druck', 'ja': 'ほしと シールの ごほうび'},
+    # The same short captions as the store screenshots.
+    'steps': {'en': 'Watch it draw itself', 'de': 'Jeder Schritt malt sich vor', 'ja': '線が 1本ずつ 描かれるよ'},
+    'paper': {'en': 'Draw on real paper', 'de': 'Auf echtem Papier malen', 'ja': 'ほんものの紙 に描こう'},
+    'alive': {'en': 'Your drawing comes alive!', 'de': 'Dein Bild wird lebendig!', 'ja': '絵が 動き出す！'},
+    'dance': {'en': 'Color it, make it dance', 'de': 'Ausmalen und tanzen lassen', 'ja': '色をぬって おどらせよう'},
+    'stars': {'en': 'Stars and stickers, no pressure', 'de': 'Sterne und Sticker, ohne Druck', 'ja': 'ほしと シール、せかさない'},
 }
 font = os.path.join(ROOT, 'node_modules/@expo-google-fonts/noto-sans-jp/700Bold/NotoSansJP_700Bold.ttf') if lang == 'ja' \
     else os.path.join(ROOT, 'assets/fonts/Fredoka_600SemiBold.ttf')
