@@ -13,7 +13,7 @@ from asc_setup import APP, ROOT, call, ok, version  # noqa: E402
 
 VIDEOS = {  # file -> placement group (Apple's App Asset Library reference data)
     'en-US-iphone69.mp4': 'IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE',
-    'en-US-ipad13.mp4': 'IPAD_129_PROFILE',
+    'en-US-ipad13.mp4': 'IPAD_13_PROFILE',  # the group the iPad 13" screenshots use
 }
 LOCALES = ['en-US', 'en-GB', 'en-AU', 'en-CA']
 
